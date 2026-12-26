@@ -10,8 +10,8 @@ export default async function HomePage() {
     <>
       {/* Hero Section (Split Editorial Layout) */}
       <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-studio px-4 lg:px-6 py-10 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="mx-auto max-w-studio px-4 lg:px-6 py-8 lg:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column: Editorial Statement & Actions */}
             <div className="lg:col-span-5 flex flex-col gap-6">
               <div className="flex flex-col gap-4">
@@ -48,43 +48,42 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: 2-Image Editorial Collage */}
-            <div className="lg:col-span-7 grid grid-cols-12 gap-4 lg:gap-6 items-end">
-              <figure className="col-span-7 flex flex-col gap-1">
+            {/* Right Column: Equal-Height 50/50 Editorial Pair */}
+            <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 items-start">
+              <figure className="flex flex-col gap-1.5">
                 <Link
                   href="/products/indie-bookshop-botanical-tee"
-                  className="relative aspect-[3/4] w-full overflow-hidden rounded-sm border border-border bg-surface-alt block group"
+                  className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt block group"
                 >
                   <Image
                     src="/images/demo/hero-bookshop-forest.webp"
                     alt="Person wearing a forest-green illustrated bookshop graphic tee in warm window light"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 58vw, 34vw"
+                    sizes="(max-width: 1023px) 48vw, 28vw"
                     className="object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
                   />
                 </Link>
                 <figcaption className="font-label text-label-sm uppercase text-on-surface-muted">
-                  Edition 014 · Indie Bookshop Botanical (Forest)
+                  Edition 014 · Bookish Botanical (Forest)
                 </figcaption>
               </figure>
 
-              <figure className="col-span-5 flex flex-col gap-1">
+              <figure className="flex flex-col gap-1.5">
                 <Link
                   href="/products/point-pleasant-mothman-field-guide-tee"
-                  className="relative aspect-[3/4] w-full overflow-hidden rounded-sm border border-border bg-surface-alt block group"
+                  className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt block group"
                 >
                   <Image
-                    src="/images/demo/macro-water-based-ink.webp"
-                    alt="Macro close-up of matte water-based screen-print ink texture on 240 GSM combed cotton"
+                    src="/images/demo/mothman-pdp-model.webp"
+                    alt="Model outdoors near misty pine trees wearing a washed-charcoal heavyweight tee with a cream linocut Mothman field-guide illustration"
                     fill
-                    priority
-                    sizes="(max-width: 1024px) 42vw, 24vw"
+                    sizes="(max-width: 1023px) 48vw, 28vw"
                     className="object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
                   />
                 </Link>
                 <figcaption className="font-label text-label-sm uppercase text-on-surface-muted">
-                  240 GSM Combed Jersey · Water-Based Ink
+                  Edition 001 · Point Pleasant Mothman (Charcoal)
                 </figcaption>
               </figure>
             </div>
