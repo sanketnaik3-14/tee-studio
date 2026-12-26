@@ -290,6 +290,8 @@ export const COLLECTION_FILTER_COLORS: ShirtColorFamily[] = [
   "forest-green",
   "navy",
   "rust",
+  "washed-charcoal",
+  "faded-espresso",
 ];
 
 export const DEFAULT_COLLECTION_FAQS: CollectionFaq[] = [
@@ -307,7 +309,7 @@ export const DEFAULT_COLLECTION_FAQS: CollectionFaq[] = [
   },
   {
     id: "faq-gift",
-    question: "Do you offer gift-ready packaging for book clubs?",
+    question: "Do you offer gift-ready packaging for group gifts or clubs?",
     answer:
       "Yes. Every order ships wrapped in archival kraft tissue with a studio edition card—zero price tags inside—and you can add a printed gift note at checkout.",
   },

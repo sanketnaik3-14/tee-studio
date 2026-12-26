@@ -8,10 +8,10 @@ import {
   type CollectionRecord,
 } from "@/lib/catalog-types";
 import {
-  PRODUCTS,
+  getAllActiveProducts,
   getFlagshipCollections,
   getParentHubs,
-} from "@/lib/mock-catalog";
+} from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "All Niche Themes & Collections",
@@ -33,9 +33,12 @@ const ALL_THEMES_COLLECTION: CollectionRecord = {
   faqs: DEFAULT_COLLECTION_FAQS,
 };
 
-export default function AllCollectionsPage() {
-  const hubs = getParentHubs();
-  const flagships = getFlagshipCollections();
+export default async function AllCollectionsPage() {
+  const [hubs, flagships, products] = await Promise.all([
+    getParentHubs(),
+    getFlagshipCollections(),
+    getAllActiveProducts(),
+  ]);
 
   return (
     <>
@@ -45,7 +48,7 @@ export default function AllCollectionsPage() {
           <div className="flex items-baseline justify-between gap-4">
             <div>
               <span className="font-label text-label-sm uppercase text-tertiary">
-                7 Subject Hubs
+                {hubs.length} Subject Hubs
               </span>
               <h2 className="font-headline text-headline-md text-on-surface">
                 Browse by Subject Hub
@@ -88,7 +91,7 @@ export default function AllCollectionsPage() {
         <CollectionView
           collection={ALL_THEMES_COLLECTION}
           siblingCollections={flagships}
-          products={PRODUCTS}
+          products={products}
         />
       </React.Suspense>
     </>

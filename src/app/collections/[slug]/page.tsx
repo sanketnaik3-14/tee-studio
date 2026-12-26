@@ -3,22 +3,20 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CollectionView } from "@/components/collection/CollectionView";
 import {
-  COLLECTIONS,
-  PRODUCTS,
   getCollectionBySlug,
+  getLiveCollectionsForStaticParams,
+  getLiveSiblingCollections,
   getParentCollection,
   getProductsByCollectionSlug,
-} from "@/lib/mock-catalog";
+} from "@/lib/catalog";
 
 interface CollectionPageProps {
   params: Promise<{ slug: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-export function generateStaticParams() {
-  return COLLECTIONS.filter((c) => c.status === "live").map((c) => ({
-    slug: c.slug,
-  }));
+export async function generateStaticParams() {
+  return getLiveCollectionsForStaticParams();
 }
 
 export async function generateMetadata({
@@ -27,14 +25,16 @@ export async function generateMetadata({
 }: CollectionPageProps): Promise<Metadata> {
   const { slug } = await params;
   const resolvedSearch = await searchParams;
-  const collection = getCollectionBySlug(slug);
+  const collection = await getCollectionBySlug(slug);
 
   if (!collection) {
     return { title: "Collection Not Found" };
   }
 
   const filterKeys = ["color", "format", "style", "mood", "fit", "subtheme"];
-  const hasActiveFilters = filterKeys.some((key) => Boolean(resolvedSearch[key]));
+  const hasActiveFilters = filterKeys.some((key) =>
+    Boolean(resolvedSearch[key])
+  );
 
   return {
     title: collection.name,
@@ -52,28 +52,17 @@ async function CollectionPageContent({
   paramsPromise: Promise<{ slug: string }>;
 }) {
   const { slug } = await paramsPromise;
-  const collection = getCollectionBySlug(slug);
+  const collection = await getCollectionBySlug(slug);
 
   if (!collection) {
     notFound();
   }
 
-  const parentCollection = getParentCollection(collection);
-  const directProducts = getProductsByCollectionSlug(collection.slug);
-  // DEMO-ONLY: remove once PostgreSQL enforces status = 'live' AND product_count >= 6
-  const products =
-    directProducts.length >= 6
-      ? directProducts
-      : [
-          ...directProducts,
-          ...PRODUCTS.filter(
-            (p) => !directProducts.some((d) => d.id === p.id)
-          ),
-        ].slice(0, Math.max(6, directProducts.length));
-
-  const siblingCollections = (collection.siblingSlugs ?? [])
-    .map((s) => getCollectionBySlug(s))
-    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const [parentCollection, products, siblingCollections] = await Promise.all([
+    getParentCollection(collection),
+    getProductsByCollectionSlug(collection.slug),
+    getLiveSiblingCollections(collection.siblingSlugs ?? []),
+  ]);
 
   return (
     <CollectionView

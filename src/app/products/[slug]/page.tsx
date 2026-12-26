@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetailView } from "@/components/pdp/ProductDetailView";
 import {
-  PRODUCTS,
+  getActiveProductSlugsForStaticParams,
   getCollectionBySlug,
   getParentCollection,
   getProductBySlug,
   getSimilarProducts,
-} from "@/lib/mock-catalog";
+} from "@/lib/catalog";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -18,15 +18,15 @@ const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 ).replace(/\/$/, "");
 
-export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return getActiveProductSlugsForStaticParams();
 }
 
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     return { title: "Product Not Found" };
@@ -47,17 +47,20 @@ async function ProductPageContent({
   paramsPromise: Promise<{ slug: string }>;
 }) {
   const { slug } = await paramsPromise;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     notFound();
   }
 
-  const primaryCollection = getCollectionBySlug(product.primaryCollectionSlug);
+  const [primaryCollection, similarProducts] = await Promise.all([
+    getCollectionBySlug(product.primaryCollectionSlug),
+    getSimilarProducts(product),
+  ]);
+
   const parentCollection = primaryCollection
-    ? getParentCollection(primaryCollection)
+    ? await getParentCollection(primaryCollection)
     : undefined;
-  const similarProducts = getSimilarProducts(product);
 
   const jsonLd = {
     "@context": "https://schema.org",

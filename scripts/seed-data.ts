@@ -1,5 +1,3 @@
-import "server-only";
-
 import {
   ALL_SIZES,
   DEFAULT_COLLECTION_FAQS,
@@ -8,20 +6,20 @@ import {
   type ProductRecord,
   type ProductReview,
   type ProductSpecs,
-  type SearchResponse,
-} from "@/lib/catalog-types";
+} from "../src/lib/catalog-types";
 
 /**
- * Field & Press Studio — Server-Only Mock Catalog
- * Structured cleanly to mirror future PostgreSQL + Drizzle ORM tables:
- *   - collections (2-tier flat URLs via parentId: null | string)
- *   - products (with controlled enums for faceted filtering & SEO)
- *   - productCollections (many-to-many join)
- *   - productReviews (verified buyer reviews + fit ratings)
+ * Canonical seed fixture data for Field & Press Studio.
+ * Used exclusively by scripts/seed.ts to populate Neon PostgreSQL idempotently.
  */
 
-export const COLLECTIONS: CollectionRecord[] = [
-  // --- 7 PARENT HUBS ---
+export const SEED_COLLECTIONS: (CollectionRecord & {
+  isFeaturedNav: boolean;
+  sortOrder: number;
+  seoTitle?: string;
+  metaDesc?: string;
+})[] = [
+  // --- 7 PARENT HUBS (all live with >= 6 active products via direct + child roll-up) ---
   {
     id: "hub-hobbies",
     slug: "hobbies",
@@ -29,12 +27,16 @@ export const COLLECTIONS: CollectionRecord[] = [
     navLabel: "Hobbies",
     parentId: null,
     status: "live",
+    isFeaturedNav: true,
+    featuredOnHome: false,
+    sortOrder: 1,
     tagline: "Bookish, analog craft, studio pastimes & quiet clubs",
     description:
       "Original small-batch tees celebrating indie bookstores, tabletop clubs, botanical study, and slow weekend crafts on 240 GSM garment-dyed cotton.",
     heroImage: "/images/demo/collection-bookish-oatmeal.webp",
     heroAlt:
       "Model wearing an oatmeal botanical bookshop graphic tee near wooden bookshelves",
+    siblingSlugs: ["outdoors", "folklore-art", "food-drink"],
   },
   {
     id: "hub-outdoors",
@@ -43,11 +45,15 @@ export const COLLECTIONS: CollectionRecord[] = [
     navLabel: "Outdoors",
     parentId: null,
     status: "live",
+    isFeaturedNav: true,
+    featuredOnHome: false,
+    sortOrder: 2,
     tagline: "National park trails, Pacific Northwest pines & desert mesas",
     description:
       "Field-guide illustrations and trail engravings inspired by state parks, backcountry camps, and regional flora.",
     heroImage: "/images/demo/similar-yosemite-pine.webp",
     heroAlt: "Model wearing Yosemite Pine Linocut Tee on a sunlit trail",
+    siblingSlugs: ["folklore-art", "americana", "animals"],
   },
   {
     id: "hub-animals",
@@ -56,11 +62,15 @@ export const COLLECTIONS: CollectionRecord[] = [
     navLabel: "Animals",
     parentId: null,
     status: "live",
+    isFeaturedNav: true,
+    featuredOnHome: false,
+    sortOrder: 3,
     tagline: "Natural-history plates, birding clubs & desert wildlife",
     description:
       "Detailed zoological engravings and woodland wildlife editions printed in matte water-based ink.",
     heroImage: "/images/demo/similar-appalachian-moth.webp",
     heroAlt: "Model wearing Appalachian Trail Moth Tee in navy cotton",
+    siblingSlugs: ["outdoors", "folklore-art", "hobbies"],
   },
   {
     id: "hub-folklore-art",
@@ -69,12 +79,16 @@ export const COLLECTIONS: CollectionRecord[] = [
     navLabel: "Folklore & Art",
     parentId: null,
     status: "live",
+    isFeaturedNav: true,
+    featuredOnHome: false,
+    sortOrder: 4,
     tagline: "Regional cryptids, Appalachian legends & linocut prints",
     description:
       "Point Pleasant Mothman plates, Pacific Northwest field sightings, and woodblock print editions.",
     heroImage: "/images/demo/collection-mothman-slate.webp",
     heroAlt:
       "Model wearing a slate-charcoal field-guide engraving Mothman graphic tee in misty pine forest",
+    siblingSlugs: ["outdoors", "americana", "hobbies"],
   },
   {
     id: "hub-food-drink",
@@ -83,11 +97,15 @@ export const COLLECTIONS: CollectionRecord[] = [
     navLabel: "Food & Drink",
     parentId: null,
     status: "live",
+    isFeaturedNav: true,
+    featuredOnHome: false,
+    sortOrder: 5,
     tagline: "Pour-over coffee rituals, sourdough loaves & neighborhood cafes",
     description:
       "Warm cafe typography and vintage provisions illustrations crafted for home brewers and pastry regulars.",
     heroImage: "/images/demo/bookish-rainy-bookshop.webp",
     heroAlt: "Model wearing a dark illustrated cafe and bookshop graphic tee",
+    siblingSlugs: ["hobbies", "identity", "americana"],
   },
   {
     id: "hub-identity",
@@ -96,11 +114,15 @@ export const COLLECTIONS: CollectionRecord[] = [
     navLabel: "Identity",
     parentId: null,
     status: "live",
+    isFeaturedNav: true,
+    featuredOnHome: false,
+    sortOrder: 6,
     tagline: "Quiet clubs, regional pride & dry-humor typography",
     description:
       "Understated editorial emblems for introverted readers, night owls, and independent creatives.",
     heroImage: "/images/demo/bookish-quiet-readers.webp",
     heroAlt: "Model wearing Quiet Readers Club Woodblock Tee in forest green",
+    siblingSlugs: ["hobbies", "folklore-art", "food-drink"],
   },
   {
     id: "hub-americana",
@@ -109,21 +131,28 @@ export const COLLECTIONS: CollectionRecord[] = [
     navLabel: "Americana",
     parentId: null,
     status: "live",
+    isFeaturedNav: true,
+    featuredOnHome: false,
+    sortOrder: 7,
     tagline: "Desert Americana, vintage rodeo posters & roadside signs",
     description:
       "Sun-washed terracotta and espresso blanks printed with heritage Western illustration and hand-drawn lettering.",
     heroImage: "/images/demo/collection-western-rodeo.webp",
     heroAlt:
       "Model wearing a terracotta desert Americana vintage rodeo graphic tee in golden-hour light",
+    siblingSlugs: ["outdoors", "folklore-art", "hobbies"],
   },
 
-  // --- NICHE COLLECTIONS (FLAGSHIPS + SIBLINGS) ---
+  // --- LIVE FLAGSHIP NICHE COLLECTIONS (each has >= 6 direct active products) ---
   {
     id: "col-bookish-shirts",
     slug: "bookish-shirts",
     name: "Bookish Shirts",
     parentId: "hub-hobbies",
     status: "live",
+    isFeaturedNav: false,
+    featuredOnHome: true,
+    sortOrder: 10,
     tagline: "Botanical, fantasy & indie bookstore art",
     description:
       "Every edition features original botanical and literary illustration created with independent printmakers for indie bookstore regulars and fantasy readers. Screen-printed in small batches on garment-dyed 240 GSM combed cotton.",
@@ -131,7 +160,6 @@ export const COLLECTIONS: CollectionRecord[] = [
     heroAlt:
       "Model wearing an oatmeal botanical bookshop graphic tee near wooden bookshelves",
     displayCount: 14,
-    featuredOnHome: true,
     subThemes: [
       {
         slug: "all",
@@ -163,12 +191,7 @@ export const COLLECTIONS: CollectionRecord[] = [
       },
     ],
     faqs: DEFAULT_COLLECTION_FAQS,
-    siblingSlugs: [
-      "coffee-shirts",
-      "sourdough-shirts",
-      "mahjong-shirts",
-      "birding-shirts",
-    ],
+    siblingSlugs: ["food-drink", "identity", "folklore-art", "outdoors"],
   },
   {
     id: "col-western-graphic-tees",
@@ -176,6 +199,9 @@ export const COLLECTIONS: CollectionRecord[] = [
     name: "Western Graphic Tees",
     parentId: "hub-americana",
     status: "live",
+    isFeaturedNav: false,
+    featuredOnHome: true,
+    sortOrder: 11,
     tagline: "Desert Americana & vintage rodeo prints",
     description:
       "Sun-faded heavyweight tees inspired by mid-century desert rodeo broadsides, canyon trail markers, and Southwest folklore engravings. Screen-printed in small runs on 240 GSM combed cotton.",
@@ -183,7 +209,6 @@ export const COLLECTIONS: CollectionRecord[] = [
     heroAlt:
       "Model wearing a terracotta desert Americana vintage rodeo graphic tee in golden-hour light",
     displayCount: 12,
-    featuredOnHome: true,
     faqs: DEFAULT_COLLECTION_FAQS,
     siblingSlugs: ["mothman-shirts", "outdoors", "bookish-shirts"],
   },
@@ -193,6 +218,9 @@ export const COLLECTIONS: CollectionRecord[] = [
     name: "Mothman & Cryptids",
     parentId: "hub-folklore-art",
     status: "live",
+    isFeaturedNav: false,
+    featuredOnHome: true,
+    sortOrder: 12,
     tagline: "Point Pleasant folklore & field-guide engravings",
     description:
       "Archival natural-history plates and linocut field guides dedicated to Point Pleasant Mothman lore, Pacific Northwest sightings, and Appalachian woodland legends.",
@@ -200,61 +228,74 @@ export const COLLECTIONS: CollectionRecord[] = [
     heroAlt:
       "Model wearing a slate-charcoal field-guide engraving Mothman graphic tee in misty pine forest",
     displayCount: 10,
-    featuredOnHome: true,
     faqs: DEFAULT_COLLECTION_FAQS,
     siblingSlugs: ["western-graphic-tees", "outdoors", "bookish-shirts"],
   },
+
+  // --- DRAFT NICHE COLLECTIONS (< 6 linked products; excluded by live SQL gate) ---
   {
     id: "col-coffee-shirts",
     slug: "coffee-shirts",
     name: "Coffee Shirts",
     parentId: "hub-food-drink",
-    status: "live",
+    status: "draft",
+    isFeaturedNav: false,
+    featuredOnHome: false,
+    sortOrder: 20,
     tagline: "Morning pour-over & independent roastery art",
     description:
       "Small-batch coffeehouse editions for espresso regulars, slow-baristas, and weekend bookshop browsers.",
     heroImage: "/images/demo/bookish-rainy-bookshop.webp",
     heroAlt: "Model wearing an illustrated cafe and bookshop graphic tee",
-    siblingSlugs: ["bookish-shirts", "sourdough-shirts", "birding-shirts"],
+    siblingSlugs: ["bookish-shirts", "food-drink"],
   },
   {
     id: "col-sourdough-shirts",
     slug: "sourdough-shirts",
     name: "Sourdough Shirts",
     parentId: "hub-food-drink",
-    status: "live",
+    status: "draft",
+    isFeaturedNav: false,
+    featuredOnHome: false,
+    sortOrder: 21,
     tagline: "Heirloom grain botanicals & hearth baker prints",
     description:
       "Editorial botanical grain plates and bakery press typography printed on warm cream and forest heavyweight blanks.",
     heroImage: "/images/demo/bookish-pressed-ferns.webp",
     heroAlt: "Model wearing a warm-cream botanical study graphic tee",
-    siblingSlugs: ["coffee-shirts", "bookish-shirts", "mahjong-shirts"],
+    siblingSlugs: ["bookish-shirts", "food-drink"],
   },
   {
     id: "col-mahjong-shirts",
     slug: "mahjong-shirts",
     name: "Mahjong Shirts",
     parentId: "hub-hobbies",
-    status: "live",
+    status: "draft",
+    isFeaturedNav: false,
+    featuredOnHome: false,
+    sortOrder: 22,
     tagline: "Carved tile engravings & tabletop club editions",
     description:
       "Woodblock-inspired tabletop club graphics printed in crisp archival ink on garment-dyed cotton.",
     heroImage: "/images/demo/bookish-quiet-readers.webp",
     heroAlt: "Model wearing a forest-green woodblock club tee",
-    siblingSlugs: ["bookish-shirts", "birding-shirts", "coffee-shirts"],
+    siblingSlugs: ["bookish-shirts", "hobbies"],
   },
   {
     id: "col-birding-shirts",
     slug: "birding-shirts",
     name: "Birding Shirts",
     parentId: "hub-animals",
-    status: "live",
+    status: "draft",
+    isFeaturedNav: false,
+    featuredOnHome: false,
+    sortOrder: 23,
     tagline: "Field ornithology plates & woodland watchers",
     description:
       "Vintage field-guide engravings for early-morning trail walkers and backyard ornithologists.",
     heroImage: "/images/demo/similar-appalachian-moth.webp",
     heroAlt: "Model wearing a field-guide natural history graphic tee",
-    siblingSlugs: ["mothman-shirts", "outdoors", "bookish-shirts"],
+    siblingSlugs: ["mothman-shirts", "outdoors"],
   },
 ];
 
@@ -365,10 +406,6 @@ const WESTERN_OUTDOORS_REVIEWS: ProductReview[] = [
   },
 ];
 
-/**
- * Standard 3-image gallery for tees without a dedicated fit-loop video
- * (avoids showing unrelated Mothman forest footage on Bookish/Western tees).
- */
 function makeEditorialGallery(
   primaryImage: string,
   primaryAlt: string,
@@ -394,9 +431,6 @@ function makeEditorialGallery(
   ];
 }
 
-/**
- * 4-image gallery with matching 5s Mothman/folklore fit loop in Slot #2.
- */
 function makeMothmanLoopGallery(
   primaryImage: string,
   primaryAlt: string,
@@ -427,17 +461,19 @@ function makeMothmanLoopGallery(
   ];
 }
 
-export const PRODUCTS: ProductRecord[] = [
-  // =========================================================================
-  // FEATURED PDP: POINT PLEASANT MOTHMAN FIELD GUIDE TEE
-  // =========================================================================
+export const SEED_PRODUCTS: (ProductRecord & {
+  gmcTitle?: string;
+  videoLoopUrl?: string | null;
+})[] = [
   {
     id: "prod-mothman-field-guide",
     slug: "point-pleasant-mothman-field-guide-tee",
     title: "Point Pleasant Mothman Field Guide Tee",
+    gmcTitle:
+      "Point Pleasant Mothman Field Guide Graphic Tee — 240 GSM Heavyweight Cotton",
     priceCents: 3200,
     primaryCollectionSlug: "mothman-shirts",
-    collectionSlugs: ["mothman-shirts", "folklore-art", "outdoors"],
+    collectionSlugs: ["mothman-shirts", "folklore-art", "outdoors", "animals"],
     designFormat: "graphic_and_text",
     artStyle: "woodblock-engraving",
     moods: ["dark-folklore"],
@@ -456,6 +492,7 @@ export const PRODUCTS: ProductRecord[] = [
       "Model outdoors near misty pine trees wearing a washed-charcoal heavyweight tee with a cream linocut Mothman field-guide illustration",
       'Model is 5\'10" wearing size L (Boxy Fit)'
     ),
+    videoLoopUrl: null,
     modelNote: 'Model is 5\'10" wearing size L (Boxy Fit)',
     rating: 4.9,
     reviewCount: 18,
@@ -477,10 +514,6 @@ export const PRODUCTS: ProductRecord[] = [
     createdAt: "2026-11-28",
     featuredRank: 1,
   },
-
-  // =========================================================================
-  // BOOKISH SHIRTS — 14 DESIGNS (EXACT MATCH TO SCREEN.PNG FACET COUNTS)
-  // =========================================================================
   {
     id: "prod-midnight-apothecary",
     slug: "midnight-apothecary-library-tee",
@@ -532,7 +565,7 @@ export const PRODUCTS: ProductRecord[] = [
     title: "Pressed Ferns & First Editions Tee",
     priceCents: 2900,
     primaryCollectionSlug: "bookish-shirts",
-    collectionSlugs: ["bookish-shirts", "hobbies", "sourdough-shirts"],
+    collectionSlugs: ["bookish-shirts", "hobbies", "sourdough-shirts", "food-drink"],
     subThemeSlug: "botanical-library",
     designFormat: "graphic_only",
     artStyle: "botanical-field-guide",
@@ -577,7 +610,13 @@ export const PRODUCTS: ProductRecord[] = [
     title: "Quiet Readers Club Woodblock Tee",
     priceCents: 3400,
     primaryCollectionSlug: "bookish-shirts",
-    collectionSlugs: ["bookish-shirts", "hobbies", "identity", "mahjong-shirts"],
+    collectionSlugs: [
+      "bookish-shirts",
+      "hobbies",
+      "identity",
+      "mahjong-shirts",
+      "animals",
+    ],
     subThemeSlug: "botanical-library",
     designFormat: "graphic_only",
     artStyle: "woodblock-engraving",
@@ -601,7 +640,7 @@ export const PRODUCTS: ProductRecord[] = [
     fitConsensus: "True to Size",
     designConceptHeading: "Carved Linoleum Emblem",
     designConceptBody:
-      "Hand-carved botanical framing around an open hardcover volume, printed in warm unbleached cream ink on deep forest jersey.",
+      "Hand-carved botanical owl framing around an open hardcover volume, printed in warm unbleached cream ink on deep forest jersey.",
     whoItsForHeading: "For Silent Book Clubs & Library Regulars",
     whoItsForBody:
       "Heavyweight 240 GSM cotton with a thick 1-inch ribbed collar engineered to keep its shape wash after wash.",
@@ -751,7 +790,6 @@ export const PRODUCTS: ProductRecord[] = [
     createdAt: "2026-11-16",
     featuredRank: 6,
   },
-  // --- Remaining 8 Bookish designs (5 graphic_and_text + 3 text_only) ---
   {
     id: "prod-indie-bookshop-botanical",
     slug: "indie-bookshop-botanical-tee",
@@ -804,7 +842,7 @@ export const PRODUCTS: ProductRecord[] = [
     title: "Flora & Folio Herbarium Tee",
     priceCents: 3200,
     primaryCollectionSlug: "bookish-shirts",
-    collectionSlugs: ["bookish-shirts", "hobbies", "sourdough-shirts"],
+    collectionSlugs: ["bookish-shirts", "hobbies", "sourdough-shirts", "food-drink"],
     subThemeSlug: "botanical-library",
     designFormat: "graphic_and_text",
     artStyle: "botanical-field-guide",
@@ -1117,10 +1155,6 @@ export const PRODUCTS: ProductRecord[] = [
     createdAt: "2026-11-04",
     featuredRank: 14,
   },
-
-  // =========================================================================
-  // MOTHMAN & CRYPTIDS / OUTDOORS / WESTERN (SIMILAR + FLAGSHIP DEPTH >= 6)
-  // =========================================================================
   {
     id: "prod-bigfoot-field",
     slug: "pacific-northwest-bigfoot-field-tee",
@@ -1316,7 +1350,7 @@ export const PRODUCTS: ProductRecord[] = [
     title: "Desert Rodeo Heritage Broadside Tee",
     priceCents: 3400,
     primaryCollectionSlug: "western-graphic-tees",
-    collectionSlugs: ["western-graphic-tees", "americana", "outdoors"],
+    collectionSlugs: ["western-graphic-tees", "americana", "outdoors", "animals"],
     designFormat: "graphic_and_text",
     artStyle: "retro-70s-90s",
     moods: ["cozy-wholesome", "dry-humor"],
@@ -1583,104 +1617,3 @@ export const PRODUCTS: ProductRecord[] = [
     featuredRank: 7,
   },
 ];
-
-// =========================================================================
-// SERVER QUERY HELPERS (DESIGNED FOR 1:1 DRIZZLE / POSTGRESQL REPLACEMENT)
-// =========================================================================
-
-export function getParentHubs(): CollectionRecord[] {
-  return COLLECTIONS.filter((c) => c.parentId === null && c.status === "live");
-}
-
-export function getFlagshipCollections(): CollectionRecord[] {
-  return COLLECTIONS.filter((c) => c.featuredOnHome && c.status === "live");
-}
-
-export function getCollectionBySlug(slug: string): CollectionRecord | undefined {
-  return COLLECTIONS.find((c) => c.slug === slug && c.status === "live");
-}
-
-export function getParentCollection(
-  collection: CollectionRecord
-): CollectionRecord | undefined {
-  if (!collection.parentId) return undefined;
-  return COLLECTIONS.find((c) => c.id === collection.parentId);
-}
-
-export function getChildCollections(parentId: string): CollectionRecord[] {
-  return COLLECTIONS.filter((c) => c.parentId === parentId && c.status === "live");
-}
-
-export function getProductsByCollectionSlug(slug: string): ProductRecord[] {
-  const direct = PRODUCTS.filter((p) => p.collectionSlugs.includes(slug));
-  if (direct.length > 0) {
-    return [...direct].sort((a, b) => a.featuredRank - b.featuredRank);
-  }
-  const hub = getCollectionBySlug(slug);
-  if (hub && hub.parentId === null) {
-    const childSlugs = getChildCollections(hub.id).map((c) => c.slug);
-    const viaChildren = PRODUCTS.filter((p) =>
-      p.collectionSlugs.some((cs) => cs === slug || childSlugs.includes(cs))
-    );
-    return [...viaChildren].sort((a, b) => a.featuredRank - b.featuredRank);
-  }
-  return [];
-}
-
-export function getProductBySlug(slug: string): ProductRecord | undefined {
-  return PRODUCTS.find((p) => p.slug === slug);
-}
-
-export function getSimilarProducts(product: ProductRecord): ProductRecord[] {
-  const mapped = product.similarSlugs
-    .map((slug) => getProductBySlug(slug))
-    .filter((p): p is ProductRecord => Boolean(p));
-  if (mapped.length >= 4) return mapped.slice(0, 4);
-  const fallback = PRODUCTS.filter(
-    (p) => p.slug !== product.slug && !mapped.some((m) => m.slug === p.slug)
-  );
-  return [...mapped, ...fallback].slice(0, 4);
-}
-
-export function searchCatalog(query: string): SearchResponse {
-  const q = query.trim().toLowerCase();
-  const matchedCollections = !q
-    ? getFlagshipCollections()
-    : COLLECTIONS.filter(
-        (c) =>
-          c.status === "live" &&
-          (c.name.toLowerCase().includes(q) ||
-            c.tagline.toLowerCase().includes(q) ||
-            c.slug.toLowerCase().includes(q))
-      ).slice(0, 4);
-
-  const matchedProducts = !q
-    ? PRODUCTS.slice(0, 4)
-    : PRODUCTS.filter(
-        (p) =>
-          p.title.toLowerCase().includes(q) ||
-          p.primaryCollectionSlug.toLowerCase().includes(q) ||
-          p.designConceptHeading.toLowerCase().includes(q) ||
-          p.artStyle.toLowerCase().includes(q) ||
-          p.moods.some((m) => m.toLowerCase().includes(q))
-      ).slice(0, 6);
-
-  return {
-    collections: matchedCollections.map((c) => ({
-      id: c.id,
-      slug: c.slug,
-      name: c.name,
-      tagline: c.tagline,
-      heroImage: c.heroImage,
-      heroAlt: c.heroAlt,
-    })),
-    products: matchedProducts.map((p) => ({
-      id: p.id,
-      slug: p.slug,
-      title: p.title,
-      priceCents: p.priceCents,
-      primaryImage: p.primaryImage,
-      primaryImageAlt: p.primaryImageAlt,
-    })),
-  };
-}

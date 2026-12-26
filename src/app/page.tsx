@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DESIGN_FORMAT_OPTIONS, MOOD_OPTIONS } from "@/lib/catalog-types";
-import { getFlagshipCollections } from "@/lib/mock-catalog";
+import { getFlagshipCollections } from "@/lib/catalog";
 
-export default function HomePage() {
-  const flagships = getFlagshipCollections();
+export default async function HomePage() {
+  const flagships = await getFlagshipCollections();
 
   return (
     <>
@@ -135,7 +135,7 @@ export default function HomePage() {
                       {collection.name}
                     </h3>
                     <span className="font-label text-label-sm uppercase text-on-surface-muted tabular-nums shrink-0">
-                      {collection.displayCount ?? 10} Original Designs
+                      {collection.displayCount ?? 6} Original Designs
                     </span>
                   </div>
                   <p className="font-body text-body-sm text-on-surface-muted">
