@@ -1,0 +1,301 @@
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useCart } from "@/components/cart/CartProvider";
+import { useEstimatedDeliveryRange } from "@/components/shared/useEstimatedDeliveryRange";
+import { ProductGallery } from "@/components/pdp/ProductGallery";
+import { ProductBuyBox } from "@/components/pdp/ProductBuyBox";
+import { ProductReviews } from "@/components/pdp/ProductReviews";
+import { SizeGuideModal } from "@/components/pdp/SizeGuideModal";
+import {
+  COLOR_SWATCHES,
+  formatArtStyleLabel,
+  formatPrice,
+  type CollectionRecord,
+  type ProductRecord,
+  type ShirtColorFamily,
+  type SizeCode,
+} from "@/lib/catalog-types";
+
+interface ProductDetailViewProps {
+  product: ProductRecord;
+  primaryCollection?: CollectionRecord;
+  parentCollection?: CollectionRecord;
+  similarProducts: ProductRecord[];
+}
+
+export function ProductDetailView({
+  product,
+  primaryCollection,
+  parentCollection,
+  similarProducts,
+}: ProductDetailViewProps) {
+  const searchParams = useSearchParams();
+  const { addItem } = useCart();
+  const estimatedDelivery = useEstimatedDeliveryRange();
+
+  const initialColorParam = searchParams.get("color") as ShirtColorFamily | null;
+  const validInitialColor =
+    initialColorParam && product.colors.includes(initialColorParam)
+      ? initialColorParam
+      : product.defaultColor;
+
+  const [selectedColor, setSelectedColor] =
+    React.useState<ShirtColorFamily>(validInitialColor);
+  const [selectedSize, setSelectedSize] = React.useState<SizeCode>("L");
+  const [sizeGuideOpen, setSizeGuideOpen] = React.useState<boolean>(false);
+
+  const selectedColorMeta =
+    COLOR_SWATCHES[selectedColor] ?? COLOR_SWATCHES[product.defaultColor];
+
+  const handleAddToCart = React.useCallback(() => {
+    addItem({
+      productId: product.id,
+      slug: product.slug,
+      title: product.title,
+      priceCents: product.priceCents,
+      color: selectedColor,
+      colorLabel: selectedColorMeta.label,
+      size: selectedSize,
+      image: product.primaryImage,
+      imageAlt: product.primaryImageAlt,
+    });
+  }, [
+    addItem,
+    product.id,
+    product.slug,
+    product.title,
+    product.priceCents,
+    product.primaryImage,
+    product.primaryImageAlt,
+    selectedColor,
+    selectedColorMeta.label,
+    selectedSize,
+  ]);
+
+  const similarEyebrow = parentCollection?.name ?? "Studio Archive";
+  const artStyleLabel = formatArtStyleLabel(product.artStyle);
+
+  return (
+    <div className="pb-20 lg:pb-0">
+      {/* Breadcrumb Bar */}
+      <div className="mx-auto max-w-studio px-4 lg:px-6 pt-6 pb-4">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-1 font-label text-label-sm uppercase text-on-surface-muted"
+        >
+          <Link
+            href="/"
+            className="hover:text-tertiary transition-colors duration-state-change"
+          >
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          {parentCollection && (
+            <>
+              <Link
+                href={`/collections/${parentCollection.slug}`}
+                className="hover:text-tertiary transition-colors duration-state-change"
+              >
+                {parentCollection.name}
+              </Link>
+              <span aria-hidden="true">/</span>
+            </>
+          )}
+          {primaryCollection && (
+            <>
+              <Link
+                href={`/collections/${primaryCollection.slug}`}
+                className="hover:text-tertiary transition-colors duration-state-change"
+              >
+                {primaryCollection.name}
+              </Link>
+              <span aria-hidden="true">/</span>
+            </>
+          )}
+          <span className="text-on-surface" aria-current="page">
+            {product.title}
+          </span>
+        </nav>
+      </div>
+
+      {/* Above-the-Fold 2-Column Split (60% Left Media Gallery / 40% Right Sticky Buy Box) */}
+      <section className="border-b border-border bg-surface">
+        <div className="mx-auto max-w-studio px-4 lg:px-6 pb-10 lg:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <ProductGallery gallery={product.gallery} />
+
+            <ProductBuyBox
+              product={product}
+              primaryCollection={primaryCollection}
+              selectedColor={selectedColor}
+              selectedSize={selectedSize}
+              onSelectColor={setSelectedColor}
+              onSelectSize={setSelectedSize}
+              onOpenSizeGuide={() => setSizeGuideOpen(true)}
+              onAddToCart={handleAddToCart}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Structured Editorial Details Section */}
+      <section className="bg-surface border-b border-border">
+        <div className="mx-auto max-w-studio px-4 lg:px-6 py-10 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <div className="flex flex-col gap-2">
+              <span className="font-label text-label-sm uppercase text-tertiary">
+                01 · The Design Concept
+              </span>
+              <h2 className="font-headline text-headline-md text-on-surface">
+                {product.designConceptHeading}
+              </h2>
+              <p className="font-body text-body-md text-on-surface-muted text-pretty">
+                {product.designConceptBody}
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <span className="font-label text-label-sm uppercase text-tertiary">
+                02 · Who It&apos;s For &amp; Fit
+              </span>
+              <h2 className="font-headline text-headline-md text-on-surface">
+                {product.whoItsForHeading}
+              </h2>
+              <p className="font-body text-body-md text-on-surface-muted text-pretty">
+                {product.whoItsForBody}
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <span className="font-label text-label-sm uppercase text-tertiary">
+                03 · Garment Specs &amp; Care
+              </span>
+              <h2 className="font-headline text-headline-md text-on-surface">
+                Technical Blank Specification
+              </h2>
+              <dl className="border-t border-border divide-y divide-border font-body text-body-sm">
+                <div className="py-2 grid grid-cols-2 gap-2">
+                  <dt className="text-on-surface-muted">Fabric Weight</dt>
+                  <dd className="text-on-surface font-semibold">
+                    {product.specs.fabricWeight}
+                  </dd>
+                </div>
+                <div className="py-2 grid grid-cols-2 gap-2">
+                  <dt className="text-on-surface-muted">Silhouette</dt>
+                  <dd className="text-on-surface font-semibold">
+                    {product.specs.silhouette}
+                  </dd>
+                </div>
+                <div className="py-2 grid grid-cols-2 gap-2">
+                  <dt className="text-on-surface-muted">Print Method</dt>
+                  <dd className="text-on-surface font-semibold">
+                    {product.specs.printMethod}
+                  </dd>
+                </div>
+                <div className="py-2 grid grid-cols-2 gap-2">
+                  <dt className="text-on-surface-muted">Care</dt>
+                  <dd className="text-on-surface font-semibold">
+                    {product.specs.care}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews & Fit Scale Module */}
+      <ProductReviews
+        rating={product.rating}
+        reviewCount={product.reviewCount}
+        fitConsensus={product.fitConsensus}
+        reviews={product.reviews}
+      />
+
+      {/* Visually Similar Tees Shelf */}
+      <section className="bg-surface">
+        <div className="mx-auto max-w-studio px-4 lg:px-6 py-10 lg:py-16">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-10">
+            <div className="flex flex-col gap-1">
+              <span className="font-label text-label-sm uppercase text-on-surface-muted">
+                {similarEyebrow}
+              </span>
+              <h2 className="font-headline text-headline-lg text-on-surface">
+                Visually Similar Tees
+              </h2>
+            </div>
+            <Link
+              href={`/collections/${
+                primaryCollection?.slug ?? "mothman-shirts"
+              }?style=${product.artStyle}`}
+              className="font-label text-label-md uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change"
+            >
+              View All {artStyleLabel} →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
+            {similarProducts.map((sim) => (
+              <Link
+                key={sim.id}
+                href={`/products/${sim.slug}`}
+                className="group flex flex-col gap-2 h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+              >
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                  <Image
+                    src={sim.primaryImage}
+                    alt={sim.primaryImageAlt}
+                    fill
+                    sizes="(max-width: 640px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="font-body text-body-sm sm:text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change text-balance">
+                    {sim.title}
+                  </h3>
+                  <span className="font-body text-body-sm text-on-surface tabular-nums shrink-0">
+                    {formatPrice(sim.priceCents)}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sticky Mobile Add-to-Cart Bar (visible on < lg / 390px viewports) */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-border bg-surface/95 backdrop-blur-xs px-4 py-3 shadow-sm">
+        <div className="mx-auto max-w-studio flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate font-body text-body-sm font-semibold text-on-surface">
+              {selectedColorMeta.label} · Size {selectedSize}
+            </p>
+            <p className="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">
+              {formatPrice(product.priceCents)} · Est. {estimatedDelivery}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="shrink-0 rounded-sm bg-primary px-5 py-3 font-label text-label-md uppercase tracking-wider text-on-primary hover:bg-tertiary transition-colors duration-state-change"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      {/* Accessible Native <dialog> Size Guide Modal */}
+      <SizeGuideModal
+        open={sizeGuideOpen}
+        onClose={() => setSizeGuideOpen(false)}
+        blankFit={product.blankFit}
+        modelNote={product.modelNote}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Point Pleasant Mothman Field Guide Tee — Field &amp; Press Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#18181B',
+        'on-primary': '#FAF9F6',
+        'secondary': '#52525B',
+        'on-secondary': '#FAF9F6',
+        'tertiary': '#8C3B2B',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#FAF9F6',
+        'surface-alt': '#F2EFE9',
+        'surface-card': '#FFFFFF',
+        'on-surface': '#18181B',
+        'on-surface-muted': '#52525B',
+        'border': '#E4E0D8',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'md': '6px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '40px',
+        'xxl': '64px',
+        'gutter': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['44px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'headline-display-mobile': ['32px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '1.15', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '1.2', letterSpacing: '0.06em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.2', letterSpacing: '0.08em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-surface-alt selection:text-tertiary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Sticky Navigation Bar (Shell Parity with Homepage & Collection) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="mx-auto px-md lg:px-gutter flex items-center justify-between gap-lg py-md" style="max-width: 1360px;">
+        <a href="../field-press-home/FieldPressStudioHome.html" class="font-headline text-headline-md text-on-surface hover:text-tertiary transition-colors duration-state-change ease-state-change shrink-0">
+          <span data-design-text-token="headline-md">Field &amp; Press</span>
+        </a>
+
+        <nav aria-label="Primary Collections" class="hidden lg:flex items-center gap-lg">
+          <a href="../bookish-shirts/BookishShirtsCollection.html" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Hobbies</a>
+          <a href="#outdoors" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Outdoors</a>
+          <a href="#animals" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Animals</a>
+          <a href="#folklore" class="font-body text-body-sm font-semibold text-tertiary transition-colors duration-state-change">Folklore &amp; Art</a>
+          <a href="#food-drink" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Food &amp; Drink</a>
+          <a href="#identity" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Identity</a>
+          <a href="#all-themes" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">All Themes</a>
+        </nav>
+
+        <div class="flex items-center gap-xs shrink-0">
+          <button id="search-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open instant search" aria-expanded="false" aria-controls="instant-search-panel" class="inline-flex items-center justify-center w-xl h-xl rounded-sm text-on-surface hover:text-tertiary hover:bg-surface-alt transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md">search</span>
+          </button>
+
+          <a href="#account" aria-label="Account" class="inline-flex items-center justify-center w-xl h-xl rounded-sm text-on-surface hover:text-tertiary hover:bg-surface-alt transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md">person</span>
+          </a>
+
+          <button type="button" aria-label="Shopping bag with 2 items" class="relative inline-flex items-center justify-center gap-xs px-sm h-xl rounded-sm text-on-surface hover:text-tertiary hover:bg-surface-alt transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md">shopping_bag</span>
+            <span id="cart-count-badge" class="font-label text-label-sm tabular-nums bg-primary text-on-primary px-xs rounded-full">2</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Instant Search Drawer (hidden by default) -->
+      <div id="instant-search-panel" hidden class="border-t border-border bg-surface-alt">
+        <div class="mx-auto px-md lg:px-gutter py-lg" style="max-width: 1360px;">
+          <div class="max-w-2xl mx-auto">
+            <form data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" class="relative">
+              <div class="flex items-center bg-surface-card border border-border rounded-sm focus-within:border-primary transition-colors duration-state-change">
+                <input id="instant-search-input" type="search" aria-label="Search Field &amp; Press prints" placeholder="Search 100+ niche themes (e.g. Bookish, Mothman, Rodeo)..." class="w-full bg-transparent border-none px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+                <button type="submit" aria-label="Submit search" class="px-md py-sm text-on-surface-muted hover:text-tertiary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md">search</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Breadcrumb Bar -->
+      <div class="mx-auto px-md lg:px-gutter pt-lg pb-md" style="max-width: 1360px;">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-xs font-label text-label-sm uppercase text-on-surface-muted">
+          <a href="../field-press-home/FieldPressStudioHome.html" class="hover:text-tertiary transition-colors duration-state-change">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="#folklore-art" class="hover:text-tertiary transition-colors duration-state-change">Folklore &amp; Art</a>
+          <span aria-hidden="true">/</span>
+          <a href="#mothman-cryptids" class="hover:text-tertiary transition-colors duration-state-change">Mothman &amp; Cryptids</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-on-surface" aria-current="page">Point Pleasant Mothman Field Guide Tee</span>
+        </nav>
+      </div>
+
+      <!-- Above-the-Fold 2-Column Split (60% Left Media Gallery / 40% Right Sticky Buy Box) -->
+      <section class="border-b border-border bg-surface">
+        <div class="mx-auto px-md lg:px-gutter pb-xl lg:pb-xxl" style="max-width: 1360px;">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+            <!-- Left Column: Media Gallery (2-column editorial stack + thumbnail strip) -->
+            <div class="lg:col-span-7 flex flex-col gap-md">
+              <!-- Thumbnail Strip -->
+              <div class="grid grid-cols-4 gap-sm" aria-label="Gallery thumbnails">
+                <a href="#gallery-slot-1" class="aspect-[4/5] rounded-sm overflow-hidden border-2 border-primary bg-surface-alt">
+                  <img src="images/image_1.png" alt="View on model" class="w-full h-full object-cover">
+                </a>
+                <a href="#gallery-slot-2" class="aspect-[4/5] rounded-sm overflow-hidden border border-border hover:border-primary bg-surface-alt transition-colors duration-state-change">
+                  <img src="images/image_2.png" alt="View 5s fit loop" class="w-full h-full object-cover">
+                </a>
+                <a href="#gallery-slot-3" class="aspect-[4/5] rounded-sm overflow-hidden border border-border hover:border-primary bg-surface-alt transition-colors duration-state-change">
+                  <img src="images/image_3.png" alt="View print ink texture" class="w-full h-full object-cover">
+                </a>
+                <a href="#gallery-slot-4" class="aspect-[4/5] rounded-sm overflow-hidden border border-border hover:border-primary bg-surface-alt transition-colors duration-state-change">
+                  <img src="images/image_4.png" alt="View collar and seam detail" class="w-full h-full object-cover">
+                </a>
+              </div>
+
+              <!-- 2-Column Editorial Gallery Stack -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <!-- Slot #1 (Primary Hero Image) -->
+                <figure id="gallery-slot-1" class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                  <img src="images/image_1.png" alt="Model outdoors near misty pine trees wearing a washed-charcoal heavyweight tee with a cream linocut Mothman field-guide illustration" class="w-full h-full object-cover">
+                  <figcaption class="absolute bottom-sm left-sm right-sm sm:right-auto px-sm py-xs rounded-sm bg-surface text-on-surface border border-border font-body text-body-sm">
+                    Model is 5&#39;10&#34; wearing size L (Boxy Fit)
+                  </figcaption>
+                </figure>
+
+                <!-- Slot #2 (Lifestyle Video Loop Card) -->
+                <figure id="gallery-slot-2" class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                  <img src="images/image_2.png" alt="5-second lifestyle fit loop showing boxy heavyweight cotton drape in motion" class="w-full h-full object-cover">
+                  <div class="absolute bottom-sm right-sm flex items-center gap-xs px-sm py-xs rounded-full bg-surface text-on-surface border border-border">
+                    <span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">play_circle</span>
+                    <button id="loop-toggle-btn" type="button" class="font-label text-label-sm uppercase hover:text-tertiary transition-colors duration-state-change">
+                      5s Fit Loop · Pause / Mute
+                    </button>
+                  </div>
+                </figure>
+
+                <!-- Slot #3 (Close-up Macro Print Texture) -->
+                <figure id="gallery-slot-3" class="aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                  <img src="images/image_3.png" alt="Close-up macro photograph of matte water-based chest print ink texture on 240 GSM combed cotton" class="w-full h-full object-cover">
+                </figure>
+
+                <!-- Slot #4 (Flat-lay Collar Ribbing & Back Seam) -->
+                <figure id="gallery-slot-4" class="aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                  <img src="images/image_4.png" alt="Flat-lay garment detail showing thick ribbed collar and reinforced back neck seam" class="w-full h-full object-cover">
+                </figure>
+              </div>
+            </div>
+
+            <!-- Right Column: Sticky Buy Box -->
+            <div class="lg:col-span-5 lg:sticky lg:top-xxl flex flex-col gap-lg">
+
+              <!-- Title, Micro-tags, Price & Rating -->
+              <div class="flex flex-col gap-sm border-b border-border pb-lg">
+                <span class="font-label text-label-sm uppercase text-tertiary">
+                  MOTHMAN &amp; CRYPTIDS · GRAPHIC + TEXT · WOODBLOCK ENGRAVING
+                </span>
+
+                <h1 class="font-headline text-headline-lg text-on-surface text-balance">
+                  Point Pleasant Mothman Field Guide Tee
+                </h1>
+
+                <div class="flex flex-wrap items-center justify-between gap-sm pt-xs">
+                  <span class="font-body text-headline-md font-semibold text-on-surface tabular-nums">$32.00</span>
+                  <a href="#reviews" class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface-muted hover:text-tertiary transition-colors duration-state-change">
+                    <span class="text-on-surface font-semibold tabular-nums">4.9 ★</span>
+                    <span>(18 reviews) · True to Size</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Shirt Color Picker -->
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm font-semibold text-on-surface">
+                    Color: <span id="selected-color-label" class="font-normal text-on-surface-muted">Washed Charcoal</span>
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-sm" role="radiogroup" aria-label="Select shirt color">
+                  <button type="button" data-color-swatch="Washed Charcoal" aria-label="Washed Charcoal" aria-checked="true" role="radio" class="w-lg h-lg rounded-full bg-primary border border-primary ring-2 ring-primary ring-offset-2 transition-all duration-state-change"></button>
+                  <button type="button" data-color-swatch="Forest Green" aria-label="Forest Green" aria-checked="false" role="radio" class="w-lg h-lg rounded-full bg-success border border-border hover:border-primary transition-all duration-state-change"></button>
+                  <button type="button" data-color-swatch="Warm Cream" aria-label="Warm Cream" aria-checked="false" role="radio" class="w-lg h-lg rounded-full bg-surface-alt border border-secondary hover:border-primary transition-all duration-state-change"></button>
+                  <button type="button" data-color-swatch="Faded Espresso" aria-label="Faded Espresso" aria-checked="false" role="radio" class="w-lg h-lg rounded-full bg-tertiary border border-border hover:border-primary transition-all duration-state-change"></button>
+                </div>
+              </div>
+
+              <!-- Clickable Size Selector (5 rectangular buttons in a single row) -->
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm font-semibold text-on-surface">Select Size</span>
+                  <button id="size-guide-open-btn" type="button" class="font-body text-body-sm text-on-surface underline underline-offset-4 hover:text-tertiary transition-colors duration-state-change">
+                    Size Guide (in / cm)
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-5 gap-sm" role="radiogroup" aria-label="Select size">
+                  <button type="button" data-size-btn="S" role="radio" aria-checked="false" class="py-md rounded-sm border border-border bg-surface-card text-on-surface hover:border-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">S</button>
+                  <button type="button" data-size-btn="M" role="radio" aria-checked="false" class="py-md rounded-sm border border-border bg-surface-card text-on-surface hover:border-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">M</button>
+                  <button type="button" data-size-btn="L" role="radio" aria-checked="true" class="py-md rounded-sm border border-primary bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">L</button>
+                  <button type="button" data-size-btn="XL" role="radio" aria-checked="false" class="py-md rounded-sm border border-border bg-surface-card text-on-surface hover:border-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">XL</button>
+                  <button type="button" data-size-btn="2XL" role="radio" aria-checked="false" class="py-md rounded-sm border border-border bg-surface-card text-on-surface hover:border-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">2XL</button>
+                </div>
+              </div>
+
+              <!-- Primary CTA & Express Trust Checkout -->
+              <div class="flex flex-col gap-sm">
+                <!-- COMPONENT: button-primary -->
+                <button id="add-to-cart-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-tertiary hover:text-on-tertiary px-lg py-md rounded-sm font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-md">Add to Cart — $32.00</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-sm">
+                  <button type="button" class="py-sm px-md rounded-sm border border-border bg-surface-card hover:border-primary font-label text-label-md text-on-surface transition-colors duration-state-change">
+                    Apple Pay
+                  </button>
+                  <button type="button" class="py-sm px-md rounded-sm border border-border bg-surface-card hover:border-primary font-label text-label-md text-on-surface transition-colors duration-state-change">
+                    Google Pay
+                  </button>
+                </div>
+
+                <p class="text-center font-body text-body-sm text-on-surface-muted">
+                  Guest checkout available · Secure encrypted payment
+                </p>
+              </div>
+
+              <!-- Upfront Shipping & Returns Box -->
+              <div class="bg-surface-alt border border-border rounded-sm p-md flex flex-col gap-sm">
+                <div class="flex items-start gap-sm">
+                  <span class="material-symbols-outlined text-body-lg text-on-surface shrink-0" aria-hidden="true">local_shipping</span>
+                  <div class="flex flex-col gap-xs font-body text-body-sm">
+                    <p class="text-on-surface font-semibold">US Shipping: $4.95 <span class="font-normal text-success">(Free over $50)</span></p>
+                    <p class="text-on-surface">Estimated Delivery: <span class="font-semibold">Jan 4 – Jan 8</span> <span class="text-on-surface-muted">(Printed to order in the US)</span></p>
+                  </div>
+                </div>
+                <div class="pt-sm border-t border-border flex items-center gap-sm font-body text-body-sm text-on-surface">
+                  <span class="material-symbols-outlined text-body-lg text-on-surface shrink-0" aria-hidden="true">swap_horiz</span>
+                  <span>30-Day Easy Returns &amp; Free Size Exchanges</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Structured Editorial Details Section -->
+      <section class="bg-surface border-b border-border">
+        <div class="mx-auto px-md lg:px-gutter py-xl lg:py-xxl" style="max-width: 1360px;">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+
+            <!-- Part 1: The Design Concept -->
+            <div class="flex flex-col gap-sm">
+              <span class="font-label text-label-sm uppercase text-tertiary">01 · The Design Concept</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Field Notes from Point Pleasant</h2>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                Inspired by 1960s West Virginia state-park trail pamphlets and regional natural-history plates. Our illustrator carved the original Mothman specimen study using fine linocut engraving linework before transferring it to screen. Every detail—from wing venation to the Silver Bridge horizon—is rendered in matte archival cream ink.
+              </p>
+            </div>
+
+            <!-- Part 2: Who It's For & Fit -->
+            <div class="flex flex-col gap-sm">
+              <span class="font-label text-label-sm uppercase text-tertiary">02 · Who It&#39;s For &amp; Fit</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Built for Lore Fans &amp; Trail Days</h2>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                Designed for Appalachian cryptid lore enthusiasts, weekend hikers, and collectors of substantial vintage-weight tees. The boxy garment-dyed silhouette sits cleanly at the hip with a structured ribbed collar that never bacon-necks. Size up one if you prefer an oversized drape.
+              </p>
+            </div>
+
+            <!-- Part 3: Garment Specs & Care -->
+            <div class="flex flex-col gap-sm">
+              <span class="font-label text-label-sm uppercase text-tertiary">03 · Garment Specs &amp; Care</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Technical Blank Specification</h2>
+              <dl class="border-t border-border divide-y divide-border font-body text-body-sm">
+                <div class="py-sm grid grid-cols-2 gap-sm">
+                  <dt class="text-on-surface-muted">Fabric Weight</dt>
+                  <dd class="text-on-surface font-semibold">240 GSM 100% Ring-Spun Combed Cotton</dd>
+                </div>
+                <div class="py-sm grid grid-cols-2 gap-sm">
+                  <dt class="text-on-surface-muted">Silhouette</dt>
+                  <dd class="text-on-surface font-semibold">Garment-Dyed Boxy Fit</dd>
+                </div>
+                <div class="py-sm grid grid-cols-2 gap-sm">
+                  <dt class="text-on-surface-muted">Print Method</dt>
+                  <dd class="text-on-surface font-semibold">Water-Based DTG Print</dd>
+                </div>
+                <div class="py-sm grid grid-cols-2 gap-sm">
+                  <dt class="text-on-surface-muted">Care</dt>
+                  <dd class="text-on-surface font-semibold">Pre-Shrunk · Wash Cold Inside Out</dd>
+                </div>
+              </dl>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews & Fit Scale Module -->
+      <section id="reviews" class="bg-surface-alt border-b border-border">
+        <div class="mx-auto px-md lg:px-gutter py-xl lg:py-xxl" style="max-width: 1360px;">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+            <!-- Fit Scale Summary -->
+            <div class="lg:col-span-4 flex flex-col gap-md bg-surface-card border border-border rounded-sm p-lg">
+              <div class="flex items-baseline justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface">Customer Fit &amp; Reviews</h2>
+                <span class="font-label text-label-md uppercase text-on-surface tabular-nums">4.9 ★ (18)</span>
+              </div>
+
+              <div class="flex flex-col gap-sm pt-xs">
+                <span class="font-label text-label-sm uppercase text-on-surface-muted">Fit Scale</span>
+                <div class="relative flex items-center justify-between py-sm">
+                  <div class="absolute left-0 right-0 h-px bg-border" aria-hidden="true"></div>
+                  <span class="relative w-sm h-sm rounded-full bg-border" aria-hidden="true"></span>
+                  <span class="relative w-md h-md rounded-full bg-primary ring-2 ring-surface-card" title="True to Size"></span>
+                  <span class="relative w-sm h-sm rounded-full bg-border" aria-hidden="true"></span>
+                </div>
+                <div class="flex items-center justify-between font-label text-label-sm text-on-surface-muted">
+                  <span>Runs Small</span>
+                  <span class="text-on-surface font-semibold">True to Size</span>
+                  <span>Runs Large</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2 Verified Buyer Review Cards -->
+            <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter items-stretch">
+              <article class="bg-surface-card border border-border rounded-sm p-lg flex flex-col justify-between gap-md h-full">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span class="font-label text-label-sm uppercase text-success">Verified Buyer</span>
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums">Size L · Boxy Fit</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface text-pretty">
+                    &#34;The 240 GSM cotton has real heft without feeling stiff, and the linocut Mothman print looks like an actual field-guide etching up close.&#34;
+                  </p>
+                </div>
+                <div class="flex items-center gap-md pt-sm border-t border-border">
+                  <img src="images/image_5.png" alt="Customer fit photo" class="w-xl h-xl rounded-sm object-cover border border-border shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-body text-body-sm font-semibold text-on-surface">Hannah R.</span>
+                    <span class="font-body text-body-sm text-on-surface-muted">Charleston, WV · 5&#39;9&#34;</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="bg-surface-card border border-border rounded-sm p-lg flex flex-col justify-between gap-md h-full">
+                <div class="flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span class="font-label text-label-sm uppercase text-success">Verified Buyer</span>
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums">Size M · True to Size</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface text-pretty">
+                    &#34;Washed it four times already and the collar still sits flat. Zero cracking on the cream ink—easily my favorite folklore tee.&#34;
+                  </p>
+                </div>
+                <div class="flex items-center gap-md pt-sm border-t border-border">
+                  <img src="images/image_2.png" alt="Customer fit photo" class="w-xl h-xl rounded-sm object-cover border border-border shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-body text-body-sm font-semibold text-on-surface">Devon K.</span>
+                    <span class="font-body text-body-sm text-on-surface-muted">Asheville, NC · 5&#39;10&#34;</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Visually Similar Tees Shelf -->
+      <section class="bg-surface border-b border-border">
+        <div class="mx-auto px-md lg:px-gutter py-xl lg:py-xxl" style="max-width: 1360px;">
+          <div class="flex items-baseline justify-between gap-md mb-xl">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">Folklore &amp; Outdoors</span>
+              <h2 class="font-headline text-headline-lg text-on-surface">Visually Similar Tees</h2>
+            </div>
+            <a href="#all-engravings" class="font-label text-label-md uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change">
+              View All Engravings →
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter items-stretch">
+            <a href="#bigfoot-field" class="group flex flex-col gap-sm h-full">
+              <div class="aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                <img src="images/image_6.png" alt="Pacific Northwest Bigfoot Field Tee" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+              </div>
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-body text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change text-balance">Pacific Northwest Bigfoot Field Tee</h3>
+                <span class="font-body text-body-sm text-on-surface tabular-nums shrink-0">$32.00</span>
+              </div>
+            </a>
+
+            <a href="#yosemite-pine" class="group flex flex-col gap-sm h-full">
+              <div class="aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                <img src="images/image_7.png" alt="Yosemite Pine Linocut Tee" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+              </div>
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-body text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change text-balance">Yosemite Pine Linocut Tee</h3>
+                <span class="font-body text-body-sm text-on-surface tabular-nums shrink-0">$29.00</span>
+              </div>
+            </a>
+
+            <a href="#appalachian-moth" class="group flex flex-col gap-sm h-full">
+              <div class="aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                <img src="images/image_8.png" alt="Appalachian Trail Moth Tee" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+              </div>
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-body text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change text-balance">Appalachian Trail Moth Tee</h3>
+                <span class="font-body text-body-sm text-on-surface tabular-nums shrink-0">$32.00</span>
+              </div>
+            </a>
+
+            <a href="#desert-jackalope" class="group flex flex-col gap-sm h-full">
+              <div class="aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                <img src="images/image_9.png" alt="Desert Jackalope Engraving Tee" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+              </div>
+              <div class="flex items-baseline justify-between gap-sm">
+                <h3 class="font-body text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change text-balance">Desert Jackalope Engraving Tee</h3>
+                <span class="font-body text-body-sm text-on-surface tabular-nums shrink-0">$32.00</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Structured 4-Column Footer (Shell Parity) -->
+    <footer class="bg-surface-alt">
+      <div class="mx-auto px-md lg:px-gutter py-xl lg:py-xxl" style="max-width: 1360px;">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl pb-xl border-b border-border">
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">Collections Directory</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="../bookish-shirts/BookishShirtsCollection.html" class="hover:text-tertiary transition-colors duration-state-change">Bookish Shirts</a></li>
+              <li><a href="#western-graphic-tees" class="hover:text-tertiary transition-colors duration-state-change">Western Graphic Tees</a></li>
+              <li><a href="#mothman-cryptids" class="hover:text-tertiary transition-colors duration-state-change">Mothman &amp; Cryptids</a></li>
+              <li><a href="#all-themes" class="hover:text-tertiary transition-colors duration-state-change">All 100+ Niche Themes</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">Fabric &amp; Sizing</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="#blank-standard" class="hover:text-tertiary transition-colors duration-state-change">240 GSM Combed Jersey</a></li>
+              <li><a href="#size-guide" class="hover:text-tertiary transition-colors duration-state-change">Flat Garment Measurements</a></li>
+              <li><a href="#fit-notes" class="hover:text-tertiary transition-colors duration-state-change">Relaxed vs. Boxy Fit Guide</a></li>
+              <li><a href="#care" class="hover:text-tertiary transition-colors duration-state-change">Water-Based Ink Care</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">Shipping &amp; 30-Day Returns</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="#shipping" class="hover:text-tertiary transition-colors duration-state-change">US Production &amp; Dispatch</a></li>
+              <li><a href="#delivery" class="hover:text-tertiary transition-colors duration-state-change">Estimated Delivery Dates</a></li>
+              <li><a href="#exchanges" class="hover:text-tertiary transition-colors duration-state-change">30-Day Fit Exchanges</a></li>
+              <li><a href="#track" class="hover:text-tertiary transition-colors duration-state-change">Track an Edition</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">About the Studio</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="#illustrators" class="hover:text-tertiary transition-colors duration-state-change">Independent Illustrators</a></li>
+              <li><a href="#press" class="hover:text-tertiary transition-colors duration-state-change">Our Print Studio</a></li>
+              <li><a href="mailto:support@fieldandpress.com" class="text-on-surface hover:text-tertiary transition-colors duration-state-change">support@fieldandpress.com</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="pt-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+          <p class="font-body text-body-sm text-on-surface-muted">
+            © 2026 Field &amp; Press Studio. Independent Print Apparel.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm" aria-label="Express Checkout methods">
+            <span class="font-label text-label-sm uppercase text-on-surface-muted mr-xs">Express Checkout</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Apple Pay</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Google Pay</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Visa</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Mastercard</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Size Guide Modal (Hidden by default) -->
+  <div id="size-guide-modal" hidden role="dialog" aria-modal="true" aria-labelledby="size-guide-title" class="fixed inset-0 z-50 flex items-center justify-center p-md bg-primary/40">
+    <div class="bg-surface-card border border-border rounded-md max-w-lg w-full p-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between border-b border-border pb-sm">
+        <h3 id="size-guide-title" class="font-headline text-headline-md text-on-surface">Boxy Heavyweight Size Guide (in / cm)</h3>
+        <button id="size-guide-close-btn" type="button" aria-label="Close size guide" class="text-on-surface-muted hover:text-tertiary">
+          <span class="material-symbols-outlined text-headline-md">close</span>
+        </button>
+      </div>
+      <table class="w-full text-left font-body text-body-sm border-collapse">
+        <thead>
+          <tr class="border-b border-border font-label text-label-sm uppercase text-on-surface-muted">
+            <th class="py-sm">Size</th>
+            <th class="py-sm">Chest Width</th>
+            <th class="py-sm">Body Length</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border tabular-nums">
+          <tr><td class="py-sm font-semibold">S</td><td class="py-sm">20.5&#34; / 52 cm</td><td class="py-sm">27.5&#34; / 70 cm</td></tr>
+          <tr><td class="py-sm font-semibold">M</td><td class="py-sm">22.0&#34; / 56 cm</td><td class="py-sm">28.5&#34; / 72 cm</td></tr>
+          <tr><td class="py-sm font-semibold">L</td><td class="py-sm">23.5&#34; / 60 cm</td><td class="py-sm">29.5&#34; / 75 cm</td></tr>
+          <tr><td class="py-sm font-semibold">XL</td><td class="py-sm">25.0&#34; / 64 cm</td><td class="py-sm">30.5&#34; / 77 cm</td></tr>
+          <tr><td class="py-sm font-semibold">2XL</td><td class="py-sm">26.5&#34; / 67 cm</td><td class="py-sm">31.5&#34; / 80 cm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var searchBtn = document.getElementById('search-toggle-btn');
+      var searchPanel = document.getElementById('instant-search-panel');
+      var searchInput = document.getElementById('instant-search-input');
+      if (searchBtn && searchPanel) {
+        searchBtn.addEventListener('click', function () {
+          var isHidden = searchPanel.hasAttribute('hidden');
+          if (isHidden) {
+            searchPanel.removeAttribute('hidden');
+            searchBtn.setAttribute('aria-expanded', 'true');
+            if (searchInput) searchInput.focus();
+          } else {
+            searchPanel.setAttribute('hidden', '');
+            searchBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var colorLabel = document.getElementById('selected-color-label');
+      var swatches = document.querySelectorAll('[data-color-swatch]');
+      swatches.forEach(function (swatch) {
+        swatch.addEventListener('click', function () {
+          swatches.forEach(function (s) {
+            s.setAttribute('aria-checked', 'false');
+            s.classList.remove('ring-2', 'ring-primary', 'ring-offset-2');
+          });
+          swatch.setAttribute('aria-checked', 'true');
+          swatch.classList.add('ring-2', 'ring-primary', 'ring-offset-2');
+          if (colorLabel) colorLabel.textContent = swatch.getAttribute('data-color-swatch');
+        });
+      });
+
+      var sizeBtns = document.querySelectorAll('[data-size-btn]');
+      sizeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sizeBtns.forEach(function (b) {
+            b.setAttribute('aria-checked', 'false');
+            b.classList.remove('border-primary', 'bg-primary', 'text-on-primary');
+            b.classList.add('border-border', 'bg-surface-card', 'text-on-surface');
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.classList.remove('border-border', 'bg-surface-card', 'text-on-surface');
+          btn.classList.add('border-primary', 'bg-primary', 'text-on-primary');
+        });
+      });
+
+      var sizeGuideModal = document.getElementById('size-guide-modal');
+      var sizeGuideOpen = document.getElementById('size-guide-open-btn');
+      var sizeGuideClose = document.getElementById('size-guide-close-btn');
+      if (sizeGuideModal && sizeGuideOpen && sizeGuideClose) {
+        sizeGuideOpen.addEventListener('click', function () { sizeGuideModal.removeAttribute('hidden'); });
+        sizeGuideClose.addEventListener('click', function () { sizeGuideModal.setAttribute('hidden', ''); });
+      }
+    })();
+  </script>
+
+
+</body></html>

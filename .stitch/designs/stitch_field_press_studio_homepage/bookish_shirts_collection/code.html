@@ -1,0 +1,745 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookish Shirts — Field &amp; Press Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#18181B',
+        'on-primary': '#FAF9F6',
+        'secondary': '#52525B',
+        'on-secondary': '#FAF9F6',
+        'tertiary': '#8C3B2B',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#FAF9F6',
+        'surface-alt': '#F2EFE9',
+        'surface-card': '#FFFFFF',
+        'on-surface': '#18181B',
+        'on-surface-muted': '#52525B',
+        'border': '#E4E0D8',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'md': '6px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '40px',
+        'xxl': '64px',
+        'gutter': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['44px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'headline-display-mobile': ['32px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '1.15', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '1.2', letterSpacing: '0.06em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.2', letterSpacing: '0.08em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-surface-alt selection:text-tertiary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Sticky Navigation Bar (Shell Parity with Homepage) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="mx-auto px-md lg:px-gutter flex items-center justify-between gap-lg py-md" style="max-width: 1360px;">
+        <!-- Left: Serif Wordmark -->
+        <a href="../field-press-home/FieldPressStudioHome.html" class="font-headline text-headline-md text-on-surface hover:text-tertiary transition-colors duration-state-change ease-state-change shrink-0">
+          <span data-design-text-token="headline-md">Field &amp; Press</span>
+        </a>
+
+        <!-- Center: 7 Top-Level Subject Hubs -->
+        <nav aria-label="Primary Collections" class="hidden lg:flex items-center gap-lg">
+          <a href="#hobbies" class="font-body text-body-sm font-semibold text-tertiary transition-colors duration-state-change">Hobbies</a>
+          <a href="#outdoors" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Outdoors</a>
+          <a href="#animals" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Animals</a>
+          <a href="#folklore" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Folklore &amp; Art</a>
+          <a href="#food-drink" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Food &amp; Drink</a>
+          <a href="#identity" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Identity</a>
+          <a href="#all-themes" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">All Themes</a>
+        </nav>
+
+        <!-- Right: Search, Account, Cart (2) -->
+        <div class="flex items-center gap-xs shrink-0">
+          <button id="search-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open instant search" aria-expanded="false" aria-controls="instant-search-panel" class="inline-flex items-center justify-center w-xl h-xl rounded-sm text-on-surface hover:text-tertiary hover:bg-surface-alt transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md">search</span>
+          </button>
+
+          <a href="#account" aria-label="Account" class="inline-flex items-center justify-center w-xl h-xl rounded-sm text-on-surface hover:text-tertiary hover:bg-surface-alt transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md">person</span>
+          </a>
+
+          <button type="button" aria-label="Shopping bag with 2 items" class="relative inline-flex items-center justify-center gap-xs px-sm h-xl rounded-sm text-on-surface hover:text-tertiary hover:bg-surface-alt transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md">shopping_bag</span>
+            <span class="font-label text-label-sm tabular-nums bg-primary text-on-primary px-xs rounded-full">2</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Instant Search Drawer (hidden by default) -->
+      <div id="instant-search-panel" hidden class="border-t border-border bg-surface-alt">
+        <div class="mx-auto px-md lg:px-gutter py-lg" style="max-width: 1360px;">
+          <div class="max-w-2xl mx-auto">
+            <!-- COMPONENT: searchbar-with-suggestions -->
+            <form data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" class="relative">
+              <div class="flex items-center bg-surface-card border border-border rounded-sm focus-within:border-primary transition-colors duration-state-change">
+                <input id="instant-search-input" type="search" aria-label="Search Field &amp; Press prints" placeholder="Search 100+ niche themes (e.g. Bookish, Mothman, Rodeo)..." role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="instant-search-suggestions" class="w-full bg-transparent border-none px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+                <button type="submit" aria-label="Submit search" class="px-md py-sm text-on-surface-muted hover:text-tertiary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md">search</span>
+                </button>
+              </div>
+              <ul id="instant-search-suggestions" role="listbox" aria-label="Popular themes" class="mt-xs bg-surface-card border border-border rounded-md p-sm flex flex-wrap gap-sm">
+                <li role="option" data-design-text-token="body-sm" class="px-sm py-xs rounded-sm bg-surface-alt hover:text-tertiary font-body text-body-sm text-on-surface cursor-pointer">Bookish Shirts · 14 Designs</li>
+                <li role="option" data-design-text-token="body-sm" class="px-sm py-xs rounded-sm bg-surface-alt hover:text-tertiary font-body text-body-sm text-on-surface cursor-pointer">Western Graphic Tees · 12 Designs</li>
+                <li role="option" data-design-text-token="body-sm" class="px-sm py-xs rounded-sm bg-surface-alt hover:text-tertiary font-body text-body-sm text-on-surface cursor-pointer">Mothman &amp; Cryptids · 10 Designs</li>
+              </ul>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Breadcrumb & Collection Header -->
+      <section class="border-b border-border bg-surface">
+        <div class="mx-auto px-md lg:px-gutter pt-lg pb-xl flex flex-col gap-lg" style="max-width: 1360px;">
+
+          <!-- Breadcrumb Trail -->
+          <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-label text-label-sm uppercase text-on-surface-muted">
+            <a href="../field-press-home/FieldPressStudioHome.html" class="hover:text-tertiary transition-colors duration-state-change">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="#hobbies-craft" class="hover:text-tertiary transition-colors duration-state-change">Hobbies &amp; Craft</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface" aria-current="page">Bookish Shirts</span>
+          </nav>
+
+          <!-- Collection Title & Intro -->
+          <div class="flex flex-col gap-sm max-w-prose">
+            <div class="flex items-center gap-md">
+              <h1 class="font-headline text-headline-display-mobile lg:text-headline-display text-on-surface">Bookish Shirts</h1>
+              <span class="font-label text-label-md uppercase text-on-surface-muted tabular-nums">(14 designs)</span>
+            </div>
+            <p class="font-body text-body-lg text-on-surface-muted text-pretty">
+              Every edition features original botanical and literary illustration created with independent printmakers for indie bookstore regulars and fantasy readers. Screen-printed in small batches on garment-dyed 240 GSM combed cotton.
+            </p>
+          </div>
+
+          <!-- Visual Sub-Theme Strip -->
+          <div class="flex flex-wrap items-center gap-md pt-xs" role="region" aria-label="Sub-themes in Bookish Shirts">
+            <button type="button" data-subtheme aria-pressed="true" class="inline-flex items-center gap-sm pr-md p-xs rounded-sm border border-primary bg-primary text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img src="images/image_1.png" alt class="w-xl h-xl object-cover rounded-sm shrink-0">
+              <span class="font-label text-label-md whitespace-nowrap">All Bookish <span class="tabular-nums opacity-80">(14)</span></span>
+            </button>
+
+            <button type="button" data-subtheme aria-pressed="false" class="inline-flex items-center gap-sm pr-md p-xs rounded-sm border border-border bg-surface-card text-on-surface hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img src="images/image_2.png" alt class="w-xl h-xl object-cover rounded-sm shrink-0">
+              <span class="font-label text-label-md whitespace-nowrap">Fantasy &amp; Dark Academia <span class="tabular-nums text-on-surface-muted">(5)</span></span>
+            </button>
+
+            <button type="button" data-subtheme aria-pressed="false" class="inline-flex items-center gap-sm pr-md p-xs rounded-sm border border-border bg-surface-card text-on-surface hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img src="images/image_3.png" alt class="w-xl h-xl object-cover rounded-sm shrink-0">
+              <span class="font-label text-label-md whitespace-nowrap">Botanical Library <span class="tabular-nums text-on-surface-muted">(5)</span></span>
+            </button>
+
+            <button type="button" data-subtheme aria-pressed="false" class="inline-flex items-center gap-sm pr-md p-xs rounded-sm border border-border bg-surface-card text-on-surface hover:border-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img src="images/image_4.png" alt class="w-xl h-xl object-cover rounded-sm shrink-0">
+              <span class="font-label text-label-md whitespace-nowrap">Coffee &amp; Reading <span class="tabular-nums text-on-surface-muted">(4)</span></span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Main 2-Column Catalog Layout -->
+      <section class="bg-surface border-b border-border">
+        <div class="mx-auto px-md lg:px-gutter py-xl flex flex-col lg:flex-row gap-xl items-start" style="max-width: 1360px;">
+
+          <!-- Left Filter Sidebar (260px wide) -->
+          <aside aria-label="Filter collection" class="w-full lg:shrink-0 bg-surface-alt border border-border rounded-sm p-lg flex flex-col gap-lg" style="max-width: 260px;">
+            <div class="flex items-center justify-between border-b border-border pb-sm">
+              <h2 class="font-label text-label-md uppercase text-on-surface">Filters</h2>
+              <span class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">6 Shown</span>
+            </div>
+
+            <!-- Accordion 1: Shirt Color -->
+            <div class="border-b border-border pb-md">
+              <button type="button" data-accordion-btn="filter-color" aria-expanded="true" class="w-full flex items-center justify-between font-label text-label-md uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change">
+                <span>Shirt Color</span>
+                <span class="material-symbols-outlined text-body-lg">expand_less</span>
+              </button>
+              <div id="filter-color" class="mt-md flex flex-col gap-sm">
+                <label class="flex items-center justify-between gap-sm cursor-pointer group">
+                  <span class="flex items-center gap-sm">
+                    <span class="w-md h-md rounded-full bg-primary border border-border shrink-0" aria-hidden="true"></span>
+                    <span class="font-body text-body-sm text-on-surface group-hover:text-tertiary">Washed Black</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(9)</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-sm cursor-pointer group">
+                  <span class="flex items-center gap-sm">
+                    <span class="w-md h-md rounded-full bg-surface-alt border border-secondary shrink-0" aria-hidden="true"></span>
+                    <span class="font-body text-body-sm text-on-surface group-hover:text-tertiary">Warm Cream</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(8)</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-sm cursor-pointer group">
+                  <span class="flex items-center gap-sm">
+                    <span class="w-md h-md rounded-full bg-success border border-border shrink-0" aria-hidden="true"></span>
+                    <span class="font-body text-body-sm text-on-surface group-hover:text-tertiary">Forest Green</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(6)</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-sm cursor-pointer group">
+                  <span class="flex items-center gap-sm">
+                    <span class="w-md h-md rounded-full border border-border shrink-0" style="background-color: #1E293B;" aria-hidden="true"></span>
+                    <span class="font-body text-body-sm text-on-surface group-hover:text-tertiary">Navy</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(4)</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-sm cursor-pointer group">
+                  <span class="flex items-center gap-sm">
+                    <span class="w-md h-md rounded-full bg-tertiary border border-border shrink-0" aria-hidden="true"></span>
+                    <span class="font-body text-body-sm text-on-surface group-hover:text-tertiary">Rust</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(3)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Accordion 2: Design Format -->
+            <div class="border-b border-border pb-md">
+              <button type="button" data-accordion-btn="filter-format" aria-expanded="true" class="w-full flex items-center justify-between font-label text-label-md uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change">
+                <span>Design Format</span>
+                <span class="material-symbols-outlined text-body-lg">expand_less</span>
+              </button>
+              <div id="filter-format" class="mt-md flex flex-col gap-sm">
+                <label class="flex items-center justify-between gap-sm cursor-pointer">
+                  <span class="flex items-center gap-sm">
+                    <input type="checkbox" checked class="rounded-sm border-border text-primary focus:ring-primary bg-surface-card">
+                    <span class="font-body text-body-sm text-on-surface">Graphic Only</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(6)</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-sm cursor-pointer">
+                  <span class="flex items-center gap-sm">
+                    <input type="checkbox" class="rounded-sm border-border text-primary focus:ring-primary bg-surface-card">
+                    <span class="font-body text-body-sm text-on-surface">Graphic + Text</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(5)</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-sm cursor-pointer">
+                  <span class="flex items-center gap-sm">
+                    <input type="checkbox" class="rounded-sm border-border text-primary focus:ring-primary bg-surface-card">
+                    <span class="font-body text-body-sm text-on-surface">Text Only</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(3)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Accordion 3: Art Style -->
+            <div class="border-b border-border pb-md">
+              <button type="button" data-accordion-btn="filter-style" aria-expanded="true" class="w-full flex items-center justify-between font-label text-label-md uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change">
+                <span>Art Style</span>
+                <span class="material-symbols-outlined text-body-lg">expand_less</span>
+              </button>
+              <div id="filter-style" class="mt-md flex flex-col gap-sm">
+                <label class="flex items-center justify-between gap-sm cursor-pointer">
+                  <span class="flex items-center gap-sm">
+                    <input type="checkbox" class="rounded-sm border-border text-primary focus:ring-primary bg-surface-card">
+                    <span class="font-body text-body-sm text-on-surface">Botanical / Field Guide</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(7)</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-sm cursor-pointer">
+                  <span class="flex items-center gap-sm">
+                    <input type="checkbox" class="rounded-sm border-border text-primary focus:ring-primary bg-surface-card">
+                    <span class="font-body text-body-sm text-on-surface">Woodblock Engraving</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(4)</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-sm cursor-pointer">
+                  <span class="flex items-center gap-sm">
+                    <input type="checkbox" class="rounded-sm border-border text-primary focus:ring-primary bg-surface-card">
+                    <span class="font-body text-body-sm text-on-surface">Retro 70s–90s</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(3)</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-sm cursor-not-allowed">
+                  <span class="flex items-center gap-sm">
+                    <input type="checkbox" disabled class="rounded-sm border-border bg-surface-alt opacity-50 cursor-not-allowed">
+                    <span class="font-body text-body-sm text-on-surface-muted">Minimalist Line Art</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(0)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Accordion 4: Mood / Vibe (Collapsed by default) -->
+            <div class="border-b border-border pb-md">
+              <button type="button" data-accordion-btn="filter-mood" aria-expanded="false" class="w-full flex items-center justify-between font-label text-label-md uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change">
+                <span>Mood / Vibe</span>
+                <span class="material-symbols-outlined text-body-lg">expand_more</span>
+              </button>
+              <div id="filter-mood" hidden class="mt-md flex flex-col gap-sm">
+                <label class="flex items-center gap-sm cursor-pointer">
+                  <input type="checkbox" class="rounded-sm border-border text-primary focus:ring-primary bg-surface-card">
+                  <span class="font-body text-body-sm text-on-surface">Cozy &amp; Wholesome</span>
+                </label>
+                <label class="flex items-center gap-sm cursor-pointer">
+                  <input type="checkbox" class="rounded-sm border-border text-primary focus:ring-primary bg-surface-card">
+                  <span class="font-body text-body-sm text-on-surface">Dry / Sarcastic</span>
+                </label>
+                <label class="flex items-center gap-sm cursor-pointer">
+                  <input type="checkbox" class="rounded-sm border-border text-primary focus:ring-primary bg-surface-card">
+                  <span class="font-body text-body-sm text-on-surface">Dark &amp; Mysterious</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Accordion 5: Blank Fit -->
+            <div>
+              <button type="button" data-accordion-btn="filter-fit" aria-expanded="true" class="w-full flex items-center justify-between font-label text-label-md uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change">
+                <span>Blank Fit</span>
+                <span class="material-symbols-outlined text-body-lg">expand_less</span>
+              </button>
+              <div id="filter-fit" class="mt-md flex flex-col gap-sm">
+                <label class="flex items-center justify-between gap-sm cursor-pointer">
+                  <span class="flex items-center gap-sm">
+                    <input type="checkbox" class="rounded-sm border-border text-primary focus:ring-primary bg-surface-card">
+                    <span class="font-body text-body-sm text-on-surface">Boxy Heavyweight</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(10)</span>
+                </label>
+
+                <label class="flex items-center justify-between gap-sm cursor-pointer">
+                  <span class="flex items-center gap-sm">
+                    <input type="checkbox" class="rounded-sm border-border text-primary focus:ring-primary bg-surface-card">
+                    <span class="font-body text-body-sm text-on-surface">Relaxed Unisex</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">(4)</span>
+                </label>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Product Catalog Column -->
+          <div class="flex-1 w-full flex flex-col gap-lg">
+
+            <!-- Top Utility Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-border">
+              <div class="flex flex-wrap items-center gap-sm">
+                <!-- COMPONENT: chip-input -->
+                <span id="active-filter-pill" data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-surface-alt text-on-surface border border-border font-label text-label-md">
+                  <span data-design-text-token="label-md">Format: Graphic Only</span>
+                  <button id="dismiss-filter-btn" type="button" aria-label="Remove Format: Graphic Only filter" class="inline-flex items-center text-on-surface-muted hover:text-tertiary">
+                    <span class="material-symbols-outlined text-body-md">close</span>
+                  </button>
+                </span>
+                <button type="button" class="font-body text-body-sm text-on-surface-muted hover:text-tertiary underline underline-offset-4 transition-colors duration-state-change">
+                  Clear all
+                </button>
+              </div>
+
+              <div class="flex items-center gap-sm">
+                <label for="sort-select" class="font-label text-label-sm uppercase text-on-surface-muted">Sort by:</label>
+                <select id="sort-select" class="bg-surface-card border border-border rounded-sm py-xs pl-sm pr-xl font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+                  <option value="featured" selected>Featured</option>
+                  <option value="newest">Newest Editions</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 3-Column Product Card Grid (6 cards) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter items-stretch">
+
+              <!-- Card 1 -->
+              <article class="group flex flex-col gap-sm bg-surface h-full">
+                <a href="#midnight-apothecary" class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt block">
+                  <img src="images/image_2.png" alt="Model wearing Midnight Apothecary Library Tee in Washed Black" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                  <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-surface text-on-surface border border-border font-label text-label-sm uppercase">
+                    Graphic Only
+                  </span>
+                </a>
+                <div class="flex flex-col gap-xs pt-xs">
+                  <div class="flex items-baseline justify-between gap-sm">
+                    <h3 class="font-body text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change text-balance">
+                      <a href="#midnight-apothecary">Midnight Apothecary Library Tee</a>
+                    </h3>
+                    <span class="font-body text-body-md text-on-surface tabular-nums shrink-0">$32.00</span>
+                  </div>
+                  <div class="flex items-center gap-xs pt-xs" aria-label="Available shirt colors">
+                    <button type="button" aria-label="Washed Black" class="w-md h-md rounded-full bg-primary border border-primary ring-1 ring-primary ring-offset-1"></button>
+                    <button type="button" aria-label="Forest Green" class="w-md h-md rounded-full bg-success border border-border hover:border-primary"></button>
+                    <button type="button" aria-label="Warm Cream" class="w-md h-md rounded-full bg-surface-alt border border-secondary hover:border-primary"></button>
+                    <button type="button" aria-label="Navy" class="w-md h-md rounded-full border border-border hover:border-primary" style="background-color: #1E293B;"></button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="group flex flex-col gap-sm bg-surface h-full">
+                <a href="#pressed-ferns" class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt block">
+                  <img src="images/image_3.png" alt="Model wearing Pressed Ferns and First Editions Tee in Warm Cream" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                  <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-surface text-on-surface border border-border font-label text-label-sm uppercase">
+                    Graphic Only
+                  </span>
+                </a>
+                <div class="flex flex-col gap-xs pt-xs">
+                  <div class="flex items-baseline justify-between gap-sm">
+                    <h3 class="font-body text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change text-balance">
+                      <a href="#pressed-ferns">Pressed Ferns &amp; First Editions Tee</a>
+                    </h3>
+                    <span class="font-body text-body-md text-on-surface tabular-nums shrink-0">$29.00</span>
+                  </div>
+                  <div class="flex items-center gap-xs pt-xs" aria-label="Available shirt colors">
+                    <button type="button" aria-label="Warm Cream" class="w-md h-md rounded-full bg-surface-alt border border-secondary ring-1 ring-primary ring-offset-1"></button>
+                    <button type="button" aria-label="Forest Green" class="w-md h-md rounded-full bg-success border border-border hover:border-primary"></button>
+                    <button type="button" aria-label="Rust" class="w-md h-md rounded-full bg-tertiary border border-border hover:border-primary"></button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article class="group flex flex-col gap-sm bg-surface h-full">
+                <a href="#quiet-readers" class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt block">
+                  <img src="images/image_5.png" alt="Model wearing Quiet Readers Club Woodblock Tee in Forest Green" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                  <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-surface text-on-surface border border-border font-label text-label-sm uppercase">
+                    Graphic Only
+                  </span>
+                </a>
+                <div class="flex flex-col gap-xs pt-xs">
+                  <div class="flex items-baseline justify-between gap-sm">
+                    <h3 class="font-body text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change text-balance">
+                      <a href="#quiet-readers">Quiet Readers Club Woodblock Tee</a>
+                    </h3>
+                    <span class="font-body text-body-md text-on-surface tabular-nums shrink-0">$34.00</span>
+                  </div>
+                  <div class="flex items-center gap-xs pt-xs" aria-label="Available shirt colors">
+                    <button type="button" aria-label="Forest Green" class="w-md h-md rounded-full bg-success border border-border ring-1 ring-primary ring-offset-1"></button>
+                    <button type="button" aria-label="Washed Black" class="w-md h-md rounded-full bg-primary border border-border hover:border-primary"></button>
+                    <button type="button" aria-label="Navy" class="w-md h-md rounded-full border border-border hover:border-primary" style="background-color: #1E293B;"></button>
+                    <button type="button" aria-label="Warm Cream" class="w-md h-md rounded-full bg-surface-alt border border-secondary hover:border-primary"></button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 4 -->
+              <article class="group flex flex-col gap-sm bg-surface h-full">
+                <a href="#annotated-margins" class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt block">
+                  <img src="images/image_6.png" alt="Model wearing Annotated Margins Manuscript Tee in Navy" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                  <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-surface text-on-surface border border-border font-label text-label-sm uppercase">
+                    Graphic Only
+                  </span>
+                </a>
+                <div class="flex flex-col gap-xs pt-xs">
+                  <div class="flex items-baseline justify-between gap-sm">
+                    <h3 class="font-body text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change text-balance">
+                      <a href="#annotated-margins">Annotated Margins Manuscript Tee</a>
+                    </h3>
+                    <span class="font-body text-body-md text-on-surface tabular-nums shrink-0">$32.00</span>
+                  </div>
+                  <div class="flex items-center gap-xs pt-xs" aria-label="Available shirt colors">
+                    <button type="button" aria-label="Navy" class="w-md h-md rounded-full border border-border ring-1 ring-primary ring-offset-1" style="background-color: #1E293B;"></button>
+                    <button type="button" aria-label="Warm Cream" class="w-md h-md rounded-full bg-surface-alt border border-secondary hover:border-primary"></button>
+                    <button type="button" aria-label="Washed Black" class="w-md h-md rounded-full bg-primary border border-border hover:border-primary"></button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 5 -->
+              <article class="group flex flex-col gap-sm bg-surface h-full">
+                <a href="#greenhouse-study" class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt block">
+                  <img src="images/image_7.png" alt="Model wearing Botanical Conservatory Study Tee in Rust" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                  <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-surface text-on-surface border border-border font-label text-label-sm uppercase">
+                    Graphic Only
+                  </span>
+                </a>
+                <div class="flex flex-col gap-xs pt-xs">
+                  <div class="flex items-baseline justify-between gap-sm">
+                    <h3 class="font-body text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change text-balance">
+                      <a href="#greenhouse-study">Botanical Conservatory Study Tee</a>
+                    </h3>
+                    <span class="font-body text-body-md text-on-surface tabular-nums shrink-0">$29.00</span>
+                  </div>
+                  <div class="flex items-center gap-xs pt-xs" aria-label="Available shirt colors">
+                    <button type="button" aria-label="Rust" class="w-md h-md rounded-full bg-tertiary border border-border ring-1 ring-primary ring-offset-1"></button>
+                    <button type="button" aria-label="Warm Cream" class="w-md h-md rounded-full bg-surface-alt border border-secondary hover:border-primary"></button>
+                    <button type="button" aria-label="Forest Green" class="w-md h-md rounded-full bg-success border border-border hover:border-primary"></button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 6 -->
+              <article class="group flex flex-col gap-sm bg-surface h-full">
+                <a href="#rainy-bookshop" class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt block">
+                  <img src="images/image_8.png" alt="Model wearing Rainy Day Indie Bookshop Tee in Washed Black" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+                  <span class="absolute top-sm left-sm px-sm py-xs rounded-sm bg-surface text-on-surface border border-border font-label text-label-sm uppercase">
+                    Graphic Only
+                  </span>
+                </a>
+                <div class="flex flex-col gap-xs pt-xs">
+                  <div class="flex items-baseline justify-between gap-sm">
+                    <h3 class="font-body text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change text-balance">
+                      <a href="#rainy-bookshop">Rainy Day Indie Bookshop Tee</a>
+                    </h3>
+                    <span class="font-body text-body-md text-on-surface tabular-nums shrink-0">$34.00</span>
+                  </div>
+                  <div class="flex items-center gap-xs pt-xs" aria-label="Available shirt colors">
+                    <button type="button" aria-label="Washed Black" class="w-md h-md rounded-full bg-primary border border-border ring-1 ring-primary ring-offset-1"></button>
+                    <button type="button" aria-label="Navy" class="w-md h-md rounded-full border border-border hover:border-primary" style="background-color: #1E293B;"></button>
+                    <button type="button" aria-label="Forest Green" class="w-md h-md rounded-full bg-success border border-border hover:border-primary"></button>
+                    <button type="button" aria-label="Rust" class="w-md h-md rounded-full bg-tertiary border border-border hover:border-primary"></button>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Below the Grid: Collapsible FAQ & Sibling Collection Strip -->
+      <section class="bg-surface border-b border-border">
+        <div class="mx-auto px-md lg:px-gutter py-xl lg:py-xxl flex flex-col gap-xl" style="max-width: 1360px;">
+
+          <!-- 3-Question Collapsible FAQ Accordion -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+            <div class="lg:col-span-4 flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-tertiary">Studio Notes</span>
+              <h2 class="font-headline text-headline-lg text-on-surface">Fabric, Care &amp; Gifting</h2>
+            </div>
+
+            <div class="lg:col-span-8 divide-y divide-border border-y border-border">
+              <div>
+                <button type="button" data-accordion-btn="faq-1" aria-expanded="true" class="w-full py-md flex items-center justify-between gap-md text-left font-body text-body-md font-semibold text-on-surface hover:text-tertiary transition-colors duration-state-change">
+                  <span>How do your heavyweight tees fit?</span>
+                  <span class="material-symbols-outlined text-body-lg shrink-0">expand_less</span>
+                </button>
+                <div id="faq-1" class="pb-md font-body text-body-sm text-on-surface-muted max-w-prose">
+                  Our 240 GSM combed cotton blanks are pre-shrunk and cut in either a slightly dropped-shoulder Boxy Heavyweight fit or a classic Relaxed Unisex silhouette. Both run true to size; size up only if you prefer an oversized drape.
+                </div>
+              </div>
+
+              <div>
+                <button type="button" data-accordion-btn="faq-2" aria-expanded="false" class="w-full py-md flex items-center justify-between gap-md text-left font-body text-body-md font-semibold text-on-surface hover:text-tertiary transition-colors duration-state-change">
+                  <span>Will the graphic print crack after washing?</span>
+                  <span class="material-symbols-outlined text-body-lg shrink-0">expand_more</span>
+                </button>
+                <div id="faq-2" hidden class="pb-md font-body text-body-sm text-on-surface-muted max-w-prose">
+                  No. We cure water-based screen-print inks directly into the cotton fibers rather than sitting heavy plastic on top, so the artwork stays breathable and softens naturally over years of cold-water washes.
+                </div>
+              </div>
+
+              <div>
+                <button type="button" data-accordion-btn="faq-3" aria-expanded="false" class="w-full py-md flex items-center justify-between gap-md text-left font-body text-body-md font-semibold text-on-surface hover:text-tertiary transition-colors duration-state-change">
+                  <span>Do you offer gift-ready packaging for book clubs?</span>
+                  <span class="material-symbols-outlined text-body-lg shrink-0">expand_more</span>
+                </button>
+                <div id="faq-3" hidden class="pb-md font-body text-body-sm text-on-surface-muted max-w-prose">
+                  Yes. Every order ships wrapped in archival kraft tissue with a studio edition card—zero price tags inside—and you can add a printed gift note at checkout.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- More in Hobbies & Craft Sibling Collection Strip -->
+          <div class="pt-md border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+            <span class="font-label text-label-md uppercase text-on-surface-muted">More in Hobbies &amp; Craft</span>
+            <div class="flex flex-wrap items-center gap-sm">
+              <a href="#coffee-shirts" class="px-md py-sm rounded-sm border border-border bg-surface-card hover:border-primary hover:text-tertiary font-body text-body-sm text-on-surface transition-colors duration-state-change">Coffee Shirts</a>
+              <a href="#sourdough-shirts" class="px-md py-sm rounded-sm border border-border bg-surface-card hover:border-primary hover:text-tertiary font-body text-body-sm text-on-surface transition-colors duration-state-change">Sourdough Shirts</a>
+              <a href="#mahjong-shirts" class="px-md py-sm rounded-sm border border-border bg-surface-card hover:border-primary hover:text-tertiary font-body text-body-sm text-on-surface transition-colors duration-state-change">Mahjong Shirts</a>
+              <a href="#birding-shirts" class="px-md py-sm rounded-sm border border-border bg-surface-card hover:border-primary hover:text-tertiary font-body text-body-sm text-on-surface transition-colors duration-state-change">Birding Shirts</a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Structured 4-Column Footer (Shell Parity with Homepage) -->
+    <footer class="bg-surface-alt">
+      <div class="mx-auto px-md lg:px-gutter py-xl lg:py-xxl" style="max-width: 1360px;">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl pb-xl border-b border-border">
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">Collections Directory</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="#bookish-shirts" class="hover:text-tertiary transition-colors duration-state-change">Bookish Shirts</a></li>
+              <li><a href="#western-graphic-tees" class="hover:text-tertiary transition-colors duration-state-change">Western Graphic Tees</a></li>
+              <li><a href="#mothman-cryptids" class="hover:text-tertiary transition-colors duration-state-change">Mothman &amp; Cryptids</a></li>
+              <li><a href="#all-themes" class="hover:text-tertiary transition-colors duration-state-change">All 100+ Niche Themes</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">Fabric &amp; Sizing</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="#blank-standard" class="hover:text-tertiary transition-colors duration-state-change">240 GSM Combed Jersey</a></li>
+              <li><a href="#size-guide" class="hover:text-tertiary transition-colors duration-state-change">Flat Garment Measurements</a></li>
+              <li><a href="#fit-notes" class="hover:text-tertiary transition-colors duration-state-change">Relaxed vs. Boxy Fit Guide</a></li>
+              <li><a href="#care" class="hover:text-tertiary transition-colors duration-state-change">Water-Based Ink Care</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">Shipping &amp; 30-Day Returns</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="#shipping" class="hover:text-tertiary transition-colors duration-state-change">US Production &amp; Dispatch</a></li>
+              <li><a href="#delivery" class="hover:text-tertiary transition-colors duration-state-change">Estimated Delivery Dates</a></li>
+              <li><a href="#exchanges" class="hover:text-tertiary transition-colors duration-state-change">30-Day Fit Exchanges</a></li>
+              <li><a href="#track" class="hover:text-tertiary transition-colors duration-state-change">Track an Edition</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">About the Studio</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="#illustrators" class="hover:text-tertiary transition-colors duration-state-change">Independent Illustrators</a></li>
+              <li><a href="#press" class="hover:text-tertiary transition-colors duration-state-change">Our Print Studio</a></li>
+              <li><a href="mailto:support@fieldandpress.com" class="text-on-surface hover:text-tertiary transition-colors duration-state-change">support@fieldandpress.com</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Bottom Bar: Copyright & Express Checkout Trust Strip -->
+        <div class="pt-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+          <p class="font-body text-body-sm text-on-surface-muted">
+            © 2026 Field &amp; Press Studio. Independent Print Apparel.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm" aria-label="Express Checkout methods">
+            <span class="font-label text-label-sm uppercase text-on-surface-muted mr-xs">Express Checkout</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Apple Pay</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Google Pay</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Visa</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Mastercard</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchBtn = document.getElementById('search-toggle-btn');
+      var searchPanel = document.getElementById('instant-search-panel');
+      var searchInput = document.getElementById('instant-search-input');
+      if (searchBtn && searchPanel) {
+        searchBtn.addEventListener('click', function () {
+          var isHidden = searchPanel.hasAttribute('hidden');
+          if (isHidden) {
+            searchPanel.removeAttribute('hidden');
+            searchBtn.setAttribute('aria-expanded', 'true');
+            if (searchInput) searchInput.focus();
+          } else {
+            searchPanel.setAttribute('hidden', '');
+            searchBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var accordionBtns = document.querySelectorAll('[data-accordion-btn]');
+      accordionBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-accordion-btn');
+          var target = document.getElementById(targetId);
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (!target) return;
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          if (expanded) {
+            target.setAttribute('hidden', '');
+            if (icon) icon.textContent = 'expand_more';
+          } else {
+            target.removeAttribute('hidden');
+            if (icon) icon.textContent = 'expand_less';
+          }
+        });
+      });
+
+      var dismissBtn = document.getElementById('dismiss-filter-btn');
+      var activePill = document.getElementById('active-filter-pill');
+      if (dismissBtn && activePill) {
+        dismissBtn.addEventListener('click', function () {
+          activePill.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

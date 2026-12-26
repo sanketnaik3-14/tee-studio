@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Field &amp; Press Studio — Original Illustrated Tees, Curated by Niche</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#18181B',
+        'on-primary': '#FAF9F6',
+        'secondary': '#52525B',
+        'on-secondary': '#FAF9F6',
+        'tertiary': '#8C3B2B',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#FAF9F6',
+        'surface-alt': '#F2EFE9',
+        'surface-card': '#FFFFFF',
+        'on-surface': '#18181B',
+        'on-surface-muted': '#52525B',
+        'border': '#E4E0D8',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'md': '6px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '40px',
+        'xxl': '64px',
+        'gutter': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-display': ['44px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'headline-display-mobile': ['32px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '1.15', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '1.2', letterSpacing: '0.06em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.2', letterSpacing: '0.08em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-surface-alt selection:text-tertiary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="mx-auto px-md lg:px-gutter flex items-center justify-between gap-lg py-md" style="max-width: 1360px;">
+        <!-- Left: Serif Wordmark -->
+        <a href="#top" class="font-headline text-headline-md text-on-surface hover:text-tertiary transition-colors duration-state-change ease-state-change shrink-0">
+          <span data-design-text-token="headline-md">Field &amp; Press</span>
+        </a>
+
+        <!-- Center: 7 Top-Level Subject Hubs -->
+        <nav aria-label="Primary Collections" class="hidden lg:flex items-center gap-lg">
+          <a href="#collections" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Hobbies</a>
+          <a href="#collections" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Outdoors</a>
+          <a href="#collections" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Animals</a>
+          <a href="#collections" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Folklore &amp; Art</a>
+          <a href="#collections" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Food &amp; Drink</a>
+          <a href="#collections" class="font-body text-body-sm text-on-surface hover:text-tertiary transition-colors duration-state-change">Identity</a>
+          <a href="#collections" class="font-body text-body-sm font-semibold text-on-surface hover:text-tertiary transition-colors duration-state-change">All Themes</a>
+        </nav>
+
+        <!-- Right: Search, Account, Cart (2) -->
+        <div class="flex items-center gap-xs shrink-0">
+          <button id="search-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open instant search" aria-expanded="false" aria-controls="instant-search-panel" class="inline-flex items-center justify-center w-xl h-xl rounded-sm text-on-surface hover:text-tertiary hover:bg-surface-alt transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md">search</span>
+          </button>
+
+          <a href="#account" aria-label="Account" class="inline-flex items-center justify-center w-xl h-xl rounded-sm text-on-surface hover:text-tertiary hover:bg-surface-alt transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md">person</span>
+          </a>
+
+          <button type="button" aria-label="Shopping bag with 2 items" class="relative inline-flex items-center justify-center gap-xs px-sm h-xl rounded-sm text-on-surface hover:text-tertiary hover:bg-surface-alt transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md">shopping_bag</span>
+            <span class="font-label text-label-sm tabular-nums bg-primary text-on-primary px-xs rounded-full">2</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Instant Search Drawer (hidden by default) -->
+      <div id="instant-search-panel" hidden class="border-t border-border bg-surface-alt">
+        <div class="mx-auto px-md lg:px-gutter py-lg" style="max-width: 1360px;">
+          <div class="max-w-2xl mx-auto">
+            <!-- COMPONENT: searchbar-with-suggestions -->
+            <form data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" class="relative">
+              <div class="flex items-center bg-surface-card border border-border rounded-sm focus-within:border-primary transition-colors duration-state-change">
+                <input id="instant-search-input" type="search" aria-label="Search Field &amp; Press prints" placeholder="Search 100+ niche themes (e.g. Bookish, Mothman, Rodeo)..." role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="instant-search-suggestions" class="w-full bg-transparent border-none px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+                <button type="submit" aria-label="Submit search" class="px-md py-sm text-on-surface-muted hover:text-tertiary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md">search</span>
+                </button>
+              </div>
+              <ul id="instant-search-suggestions" role="listbox" aria-label="Popular themes" class="mt-xs bg-surface-card border border-border rounded-md p-sm flex flex-wrap gap-sm">
+                <li role="option" data-design-text-token="body-sm" class="px-sm py-xs rounded-sm bg-surface-alt hover:text-tertiary font-body text-body-sm text-on-surface cursor-pointer">Bookish Shirts · 14 Designs</li>
+                <li role="option" data-design-text-token="body-sm" class="px-sm py-xs rounded-sm bg-surface-alt hover:text-tertiary font-body text-body-sm text-on-surface cursor-pointer">Western Graphic Tees · 12 Designs</li>
+                <li role="option" data-design-text-token="body-sm" class="px-sm py-xs rounded-sm bg-surface-alt hover:text-tertiary font-body text-body-sm text-on-surface cursor-pointer">Mothman &amp; Cryptids · 10 Designs</li>
+              </ul>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section (Split Editorial Layout) -->
+      <section class="border-b border-border bg-surface">
+        <div class="mx-auto px-md lg:px-gutter py-xl lg:py-xxl" style="max-width: 1360px;">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+
+            <!-- Left Column: Editorial Statement & Actions -->
+            <div class="lg:col-span-5 flex flex-col gap-lg">
+              <div class="flex flex-col gap-md">
+                <!-- COMPONENT: typography-label -->
+                <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-tertiary">INDEPENDENT PRINT STUDIO · HEAVYWEIGHT 240 GSM COTTON</span>
+
+                <!-- COMPONENT: typography-display -->
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-display" class="font-headline text-headline-display-mobile lg:text-headline-display text-on-surface text-balance">Original Illustrated Tees, Curated by Niche</h1>
+
+                <!-- COMPONENT: typography-body -->
+                <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">Every edition features small-batch original artwork created with independent illustrators, never stock clip art. Each piece is screen-printed in the US on garment-dyed 240 GSM combed cotton built to soften with every wash.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-md">
+                <!-- COMPONENT: button-primary -->
+                <a href="#collections" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-tertiary hover:text-on-tertiary px-lg py-md rounded-sm font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-md">Explore All Themes</span>
+                </a>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#blank-standard" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-surface-card text-on-surface border border-border hover:border-primary hover:bg-surface-alt px-lg py-md rounded-sm font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-md">Our Fabric Standard</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: 2-Image Editorial Collage -->
+            <div class="lg:col-span-7 grid grid-cols-12 gap-md lg:gap-lg items-end">
+              <figure class="col-span-7 flex flex-col gap-xs">
+                <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                  <img src="images/image_1.png" alt="Person wearing a forest-green illustrated bookshop graphic tee in warm window light" class="w-full h-full object-cover">
+                </div>
+                <figcaption class="font-label text-label-sm uppercase text-on-surface-muted">
+                  Edition 014 · Indie Bookshop Botanical (Forest)
+                </figcaption>
+              </figure>
+
+              <figure class="col-span-5 flex flex-col gap-xs">
+                <div class="aspect-[3/4] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                  <img src="images/image_2.png" alt="Macro close-up of matte water-based screen-print ink texture on 240 GSM combed cotton" class="w-full h-full object-cover">
+                </div>
+                <figcaption class="font-label text-label-sm uppercase text-on-surface-muted">
+                  240 GSM Combed Jersey · Water-Based Ink
+                </figcaption>
+              </figure>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Flagship Collections Section (Curated Exhibitions) -->
+      <section id="collections" class="bg-surface">
+        <div class="mx-auto px-md lg:px-gutter py-xl lg:py-xxl" style="max-width: 1360px;">
+
+          <div class="flex flex-wrap items-baseline justify-between gap-md mb-xl">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-on-surface-muted">Curated Exhibitions</span>
+              <h2 class="font-headline text-headline-lg text-on-surface">Flagship Collections</h2>
+            </div>
+
+            <a href="#all-themes" class="font-label text-label-md uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change">
+              Browse 100+ Niche Themes →
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter items-stretch">
+
+            <!-- Collection 1: Bookish Shirts -->
+            <!-- COMPONENT: card-elevated -->
+            <a href="#bookish-shirts" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col gap-md bg-surface h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <div class="aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                <img src="images/image_3.png" alt="Model wearing an oatmeal botanical bookshop graphic tee near wooden bookshelves" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+              </div>
+              <header class="flex flex-col gap-xs">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-tertiary transition-colors duration-state-change">Bookish Shirts</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums shrink-0">14 Original Designs</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Botanical, fantasy &amp; indie bookstore art</p>
+              </header>
+            </a>
+
+            <!-- Collection 2: Western Graphic Tees -->
+            <!-- COMPONENT: card-elevated -->
+            <a href="#western-graphic-tees" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col gap-md bg-surface h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <div class="aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                <img src="images/image_4.png" alt="Model wearing a terracotta desert Americana vintage rodeo graphic tee in golden-hour light" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+              </div>
+              <header class="flex flex-col gap-xs">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-tertiary transition-colors duration-state-change">Western Graphic Tees</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums shrink-0">12 Original Designs</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Desert Americana &amp; vintage rodeo prints</p>
+              </header>
+            </a>
+
+            <!-- Collection 3: Mothman & Cryptids -->
+            <!-- COMPONENT: card-elevated -->
+            <a href="#mothman-cryptids" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col gap-md bg-surface h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <div class="aspect-[4/5] w-full overflow-hidden rounded-sm border border-border bg-surface-alt">
+                <img src="images/image_5.png" alt="Model wearing a slate-charcoal field-guide engraving Mothman graphic tee in misty pine forest" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+              </div>
+              <header class="flex flex-col gap-xs">
+                <div class="flex items-baseline justify-between gap-sm">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-tertiary transition-colors duration-state-change">Mothman &amp; Cryptids</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums shrink-0">10 Original Designs</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Point Pleasant folklore &amp; field-guide engravings</p>
+              </header>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Browse by Design Format & Vibe Strip -->
+      <section aria-label="Browse by Design Format and Vibe" class="bg-surface-alt border-y border-border">
+        <div class="mx-auto px-md lg:px-gutter py-xl" style="max-width: 1360px;">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+
+            <div class="flex flex-col gap-xs shrink-0">
+              <h2 class="font-headline text-headline-md text-on-surface">Browse by Format &amp; Vibe</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Filter across all 100+ niches in one tap.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-lg">
+              <!-- Format Group -->
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="font-label text-label-sm uppercase text-on-surface-muted mr-xs">Format</span>
+                <!-- COMPONENT: chip-action -->
+                <button data-filter-chip data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-md py-sm rounded-full bg-surface-card text-on-surface border border-border hover:border-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-md">Graphic Only</span>
+                </button>
+                <button data-filter-chip data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-md py-sm rounded-full bg-surface-card text-on-surface border border-border hover:border-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-md">Graphic + Text</span>
+                </button>
+                <button data-filter-chip data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-md py-sm rounded-full bg-surface-card text-on-surface border border-border hover:border-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-md">Text Only</span>
+                </button>
+              </div>
+
+              <div class="hidden sm:block w-px h-lg bg-border" aria-hidden="true"></div>
+
+              <!-- Mood Group -->
+              <div class="flex flex-wrap items-center gap-sm">
+                <span class="font-label text-label-sm uppercase text-on-surface-muted mr-xs">Mood</span>
+                <button data-filter-chip data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-md py-sm rounded-full bg-surface-card text-on-surface border border-border hover:border-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-md">Cozy &amp; Wholesome</span>
+                </button>
+                <button data-filter-chip data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-md py-sm rounded-full bg-surface-card text-on-surface border border-border hover:border-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-md">Dry Humor</span>
+                </button>
+                <button data-filter-chip data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-md py-sm rounded-full bg-surface-card text-on-surface border border-border hover:border-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-md">Dark &amp; Folklore</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Studio Trust & Craft Section (The Blank Standard) -->
+      <section id="blank-standard" class="bg-surface border-b border-border">
+        <div class="mx-auto px-md lg:px-gutter py-xl" style="max-width: 1360px;">
+          <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+
+            <div class="py-md md:py-sm md:pr-xl flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-tertiary">01 · The Blank Standard</span>
+              <h3 class="font-headline text-headline-md text-on-surface">240 GSM Combed Cotton</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Pre-shrunk relaxed &amp; boxy fits cut from substantial garment-dyed jersey.</p>
+            </div>
+
+            <div class="py-md md:py-sm md:px-xl flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-tertiary">02 · Print Craft</span>
+              <h3 class="font-headline text-headline-md text-on-surface">Transparent US Printing</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Made to order in small runs, with real delivery dates shown before checkout.</p>
+            </div>
+
+            <div class="py-md md:py-sm md:pl-xl flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-tertiary">03 · Fit Guarantee</span>
+              <h3 class="font-headline text-headline-md text-on-surface">30-Day Hassle-Free Exchanges</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Easy fit swaps with prepaid return labels and zero restocking fees.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Structured 4-Column Footer -->
+    <footer class="bg-surface-alt">
+      <div class="mx-auto px-md lg:px-gutter py-xl lg:py-xxl" style="max-width: 1360px;">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl pb-xl border-b border-border">
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">Collections Directory</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="#bookish-shirts" class="hover:text-tertiary transition-colors duration-state-change">Bookish Shirts</a></li>
+              <li><a href="#western-graphic-tees" class="hover:text-tertiary transition-colors duration-state-change">Western Graphic Tees</a></li>
+              <li><a href="#mothman-cryptids" class="hover:text-tertiary transition-colors duration-state-change">Mothman &amp; Cryptids</a></li>
+              <li><a href="#all-themes" class="hover:text-tertiary transition-colors duration-state-change">All 100+ Niche Themes</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">Fabric &amp; Sizing</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="#blank-standard" class="hover:text-tertiary transition-colors duration-state-change">240 GSM Combed Jersey</a></li>
+              <li><a href="#size-guide" class="hover:text-tertiary transition-colors duration-state-change">Flat Garment Measurements</a></li>
+              <li><a href="#fit-notes" class="hover:text-tertiary transition-colors duration-state-change">Relaxed vs. Boxy Fit Guide</a></li>
+              <li><a href="#care" class="hover:text-tertiary transition-colors duration-state-change">Water-Based Ink Care</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">Shipping &amp; 30-Day Returns</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="#shipping" class="hover:text-tertiary transition-colors duration-state-change">US Production &amp; Dispatch</a></li>
+              <li><a href="#delivery" class="hover:text-tertiary transition-colors duration-state-change">Estimated Delivery Dates</a></li>
+              <li><a href="#exchanges" class="hover:text-tertiary transition-colors duration-state-change">30-Day Fit Exchanges</a></li>
+              <li><a href="#track" class="hover:text-tertiary transition-colors duration-state-change">Track an Edition</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <h4 class="font-label text-label-md uppercase text-on-surface">About the Studio</h4>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-on-surface-muted">
+              <li><a href="#illustrators" class="hover:text-tertiary transition-colors duration-state-change">Independent Illustrators</a></li>
+              <li><a href="#press" class="hover:text-tertiary transition-colors duration-state-change">Our Print Studio</a></li>
+              <li><a href="mailto:support@fieldandpress.com" class="text-on-surface hover:text-tertiary transition-colors duration-state-change">support@fieldandpress.com</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Bottom Bar: Copyright & Express Checkout Trust Strip -->
+        <div class="pt-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+          <p class="font-body text-body-sm text-on-surface-muted">
+            © 2026 Field &amp; Press Studio. Independent Print Apparel.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-sm" aria-label="Express Checkout methods">
+            <span class="font-label text-label-sm uppercase text-on-surface-muted mr-xs">Express Checkout</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Apple Pay</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Google Pay</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Visa</span>
+            <span class="px-sm py-xs rounded-sm border border-border bg-surface-card font-label text-label-sm text-on-surface">Mastercard</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchBtn = document.getElementById('search-toggle-btn');
+      var searchPanel = document.getElementById('instant-search-panel');
+      var searchInput = document.getElementById('instant-search-input');
+      if (searchBtn && searchPanel) {
+        searchBtn.addEventListener('click', function () {
+          var isHidden = searchPanel.hasAttribute('hidden');
+          if (isHidden) {
+            searchPanel.removeAttribute('hidden');
+            searchBtn.setAttribute('aria-expanded', 'true');
+            if (searchInput) searchInput.focus();
+          } else {
+            searchPanel.setAttribute('hidden', '');
+            searchBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var filterChips = document.querySelectorAll('[data-filter-chip]');
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var pressed = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+          if (!pressed) {
+            chip.classList.remove('bg-surface-card', 'text-on-surface', 'border-border');
+            chip.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+          } else {
+            chip.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+            chip.classList.add('bg-surface-card', 'text-on-surface', 'border-border');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

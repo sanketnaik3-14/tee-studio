@@ -1,0 +1,96 @@
+import * as React from "react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { CollectionView } from "@/components/collection/CollectionView";
+import {
+  DEFAULT_COLLECTION_FAQS,
+  type CollectionRecord,
+} from "@/lib/catalog-types";
+import {
+  PRODUCTS,
+  getFlagshipCollections,
+  getParentHubs,
+} from "@/lib/mock-catalog";
+
+export const metadata: Metadata = {
+  title: "All Niche Themes & Collections",
+  description:
+    "Browse all 7 subject hubs and small-batch graphic tee collections printed on 240 GSM combed cotton.",
+};
+
+const ALL_THEMES_COLLECTION: CollectionRecord = {
+  id: "col-all",
+  slug: "all",
+  name: "All Studio Editions",
+  parentId: null,
+  status: "live",
+  tagline: "Filter across every niche collection in one view",
+  description:
+    "Explore small-batch original illustrations across Bookish Shirts, Western Graphic Tees, Mothman & Cryptids, Outdoors, and Food & Drink—all printed in the US on 240 GSM combed cotton.",
+  heroImage: "/images/demo/hero-bookshop-forest.webp",
+  heroAlt: "Field and Press Studio illustrated tees",
+  faqs: DEFAULT_COLLECTION_FAQS,
+};
+
+export default function AllCollectionsPage() {
+  const hubs = getParentHubs();
+  const flagships = getFlagshipCollections();
+
+  return (
+    <>
+      {/* Subject Hubs Directory Strip */}
+      <section className="border-b border-border bg-surface-alt">
+        <div className="mx-auto max-w-studio px-4 lg:px-6 py-8 flex flex-col gap-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <div>
+              <span className="font-label text-label-sm uppercase text-tertiary">
+                7 Subject Hubs
+              </span>
+              <h2 className="font-headline text-headline-md text-on-surface">
+                Browse by Subject Hub
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+            {hubs.map((hub) => (
+              <Link
+                key={hub.id}
+                href={`/collections/${hub.slug}`}
+                className="group flex flex-col gap-2 rounded-sm border border-border bg-surface-card p-2 transition-colors duration-state-change hover:border-primary"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-surface-alt">
+                  <Image
+                    src={hub.heroImage}
+                    alt={hub.heroAlt}
+                    fill
+                    sizes="(max-width: 640px) 50vw, 15vw"
+                    className="object-cover transition-transform duration-surface-enter group-hover:scale-105"
+                  />
+                </div>
+                <span className="font-label text-label-sm uppercase text-on-surface group-hover:text-tertiary">
+                  {hub.navLabel ?? hub.name}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <React.Suspense
+        fallback={
+          <div className="mx-auto max-w-studio px-4 lg:px-6 py-16 font-body text-body-md text-on-surface-muted">
+            Loading editions...
+          </div>
+        }
+      >
+        <CollectionView
+          collection={ALL_THEMES_COLLECTION}
+          siblingCollections={flagships}
+          products={PRODUCTS}
+        />
+      </React.Suspense>
+    </>
+  );
+}

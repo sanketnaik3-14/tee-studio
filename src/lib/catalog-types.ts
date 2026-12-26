@@ -1,0 +1,362 @@
+/**
+ * Lightweight client-safe types, filter options, swatches, size specs, and pure formatters.
+ * NEVER import heavy catalog arrays or server queries here.
+ */
+
+export type DesignFormat = "graphic_only" | "graphic_and_text" | "text_only";
+
+export type ShirtColorFamily =
+  | "washed-black"
+  | "warm-cream"
+  | "forest-green"
+  | "navy"
+  | "rust"
+  | "washed-charcoal"
+  | "faded-espresso";
+
+export type ArtStyle =
+  | "botanical-field-guide"
+  | "woodblock-engraving"
+  | "retro-70s-90s"
+  | "minimalist-line-art";
+
+export type Mood = "cozy-wholesome" | "dry-humor" | "dark-folklore";
+
+export type BlankFit = "boxy-heavyweight" | "relaxed-unisex";
+
+export type SizeCode = "S" | "M" | "L" | "XL" | "2XL";
+
+export interface ColorSwatchMeta {
+  id: ShirtColorFamily;
+  label: string;
+  /** Dynamic garment dye swatch hex (permitted per DESIGN.md data exception) */
+  hex: string;
+  lightSwatch?: boolean;
+}
+
+export interface SubTheme {
+  slug: string;
+  label: string;
+  thumbnail: string;
+  thumbnailAlt: string;
+}
+
+export interface CollectionFaq {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface CollectionRecord {
+  id: string;
+  slug: string;
+  name: string;
+  navLabel?: string;
+  parentId: string | null;
+  status: "live" | "draft";
+  tagline: string;
+  description: string;
+  heroImage: string;
+  heroAlt: string;
+  displayCount?: number;
+  featuredOnHome?: boolean;
+  subThemes?: SubTheme[];
+  faqs?: CollectionFaq[];
+  siblingSlugs?: string[];
+}
+
+export interface ProductGalleryImage {
+  src: string;
+  alt: string;
+  kind: "on-model" | "fit-loop" | "macro" | "detail";
+  caption?: string;
+}
+
+export interface ProductReview {
+  id: string;
+  author: string;
+  location: string;
+  height: string;
+  sizePurchased: SizeCode;
+  fitLabel: string;
+  rating: number;
+  quote: string;
+  photoSrc: string;
+  photoAlt: string;
+  verified: boolean;
+}
+
+export interface ProductSpecs {
+  fabricWeight: string;
+  silhouette: string;
+  printMethod: string;
+  care: string;
+}
+
+export interface ProductRecord {
+  id: string;
+  slug: string;
+  title: string;
+  priceCents: number;
+  primaryCollectionSlug: string;
+  collectionSlugs: string[];
+  subThemeSlug?: string;
+  designFormat: DesignFormat;
+  artStyle: ArtStyle;
+  moods: Mood[];
+  blankFit: BlankFit;
+  colors: ShirtColorFamily[];
+  defaultColor: ShirtColorFamily;
+  sizes: SizeCode[];
+  primaryImage: string;
+  primaryImageAlt: string;
+  hoverImage: string;
+  hoverImageAlt: string;
+  gallery: ProductGalleryImage[];
+  modelNote: string;
+  rating: number;
+  reviewCount: number;
+  fitConsensus: "Runs Small" | "True to Size" | "Runs Large";
+  designConceptHeading: string;
+  designConceptBody: string;
+  whoItsForHeading: string;
+  whoItsForBody: string;
+  specs: ProductSpecs;
+  reviews: ProductReview[];
+  similarSlugs: string[];
+  createdAt: string;
+  featuredRank: number;
+}
+
+export interface SizeMeasurement {
+  size: SizeCode;
+  chestIn: string;
+  chestCm: number;
+  lengthIn: string;
+  lengthCm: number;
+}
+
+export interface SearchCollectionSummary {
+  id: string;
+  slug: string;
+  name: string;
+  tagline: string;
+  heroImage: string;
+  heroAlt: string;
+}
+
+export interface SearchProductSummary {
+  id: string;
+  slug: string;
+  title: string;
+  priceCents: number;
+  primaryImage: string;
+  primaryImageAlt: string;
+}
+
+export interface SearchResponse {
+  collections: SearchCollectionSummary[];
+  products: SearchProductSummary[];
+}
+
+export interface SubjectHubNavItem {
+  slug: string;
+  label: string;
+  href: string;
+  childSlugs: readonly string[];
+}
+
+/**
+ * Single source of truth for top-level Subject Hub navigation
+ * shared across Header and /collections.
+ */
+export const SUBJECT_HUB_NAV: readonly SubjectHubNavItem[] = [
+  {
+    slug: "hobbies",
+    label: "Hobbies",
+    href: "/collections/hobbies",
+    childSlugs: ["bookish-shirts", "mahjong-shirts"],
+  },
+  {
+    slug: "outdoors",
+    label: "Outdoors",
+    href: "/collections/outdoors",
+    childSlugs: [],
+  },
+  {
+    slug: "animals",
+    label: "Animals",
+    href: "/collections/animals",
+    childSlugs: ["birding-shirts"],
+  },
+  {
+    slug: "folklore-art",
+    label: "Folklore & Art",
+    href: "/collections/folklore-art",
+    childSlugs: ["mothman-shirts"],
+  },
+  {
+    slug: "food-drink",
+    label: "Food & Drink",
+    href: "/collections/food-drink",
+    childSlugs: ["coffee-shirts", "sourdough-shirts"],
+  },
+  {
+    slug: "identity",
+    label: "Identity",
+    href: "/collections/identity",
+    childSlugs: [],
+  },
+  {
+    slug: "americana",
+    label: "Americana",
+    href: "/collections/americana",
+    childSlugs: ["western-graphic-tees"],
+  },
+] as const;
+
+export const FREE_SHIPPING_THRESHOLD_CENTS = 5000;
+export const STANDARD_SHIPPING_CENTS = 495;
+
+export const ALL_SIZES: SizeCode[] = ["S", "M", "L", "XL", "2XL"];
+
+export const SIZE_GUIDE_MEASUREMENTS: Record<BlankFit, SizeMeasurement[]> = {
+  "boxy-heavyweight": [
+    { size: "S", chestIn: '20.5"', chestCm: 52, lengthIn: '27.5"', lengthCm: 70 },
+    { size: "M", chestIn: '22.0"', chestCm: 56, lengthIn: '28.5"', lengthCm: 72 },
+    { size: "L", chestIn: '23.5"', chestCm: 60, lengthIn: '29.5"', lengthCm: 75 },
+    { size: "XL", chestIn: '25.0"', chestCm: 64, lengthIn: '30.5"', lengthCm: 77 },
+    { size: "2XL", chestIn: '26.5"', chestCm: 67, lengthIn: '31.5"', lengthCm: 80 },
+  ],
+  "relaxed-unisex": [
+    { size: "S", chestIn: '19.5"', chestCm: 50, lengthIn: '27.0"', lengthCm: 69 },
+    { size: "M", chestIn: '21.0"', chestCm: 53, lengthIn: '28.0"', lengthCm: 71 },
+    { size: "L", chestIn: '22.5"', chestCm: 57, lengthIn: '29.0"', lengthCm: 74 },
+    { size: "XL", chestIn: '24.0"', chestCm: 61, lengthIn: '30.0"', lengthCm: 76 },
+    { size: "2XL", chestIn: '25.5"', chestCm: 65, lengthIn: '31.0"', lengthCm: 79 },
+  ],
+};
+
+export const COLOR_SWATCHES: Record<ShirtColorFamily, ColorSwatchMeta> = {
+  "washed-black": { id: "washed-black", label: "Washed Black", hex: "#18181B" },
+  "warm-cream": {
+    id: "warm-cream",
+    label: "Warm Cream",
+    hex: "#F2EFE9",
+    lightSwatch: true,
+  },
+  "forest-green": { id: "forest-green", label: "Forest Green", hex: "#166534" },
+  navy: { id: "navy", label: "Navy", hex: "#1E293B" },
+  rust: { id: "rust", label: "Rust", hex: "#8C3B2B" },
+  "washed-charcoal": {
+    id: "washed-charcoal",
+    label: "Washed Charcoal",
+    hex: "#27272A",
+  },
+  "faded-espresso": {
+    id: "faded-espresso",
+    label: "Faded Espresso",
+    hex: "#6B3A2C",
+  },
+};
+
+export const DESIGN_FORMAT_OPTIONS: { value: DesignFormat; label: string }[] = [
+  { value: "graphic_only", label: "Graphic Only" },
+  { value: "graphic_and_text", label: "Graphic + Text" },
+  { value: "text_only", label: "Text Only" },
+];
+
+export const ART_STYLE_OPTIONS: { value: ArtStyle; label: string }[] = [
+  { value: "botanical-field-guide", label: "Botanical / Field Guide" },
+  { value: "woodblock-engraving", label: "Woodblock Engraving" },
+  { value: "retro-70s-90s", label: "Retro 70s–90s" },
+  { value: "minimalist-line-art", label: "Minimalist Line Art" },
+];
+
+export const MOOD_OPTIONS: { value: Mood; label: string; shortLabel: string }[] = [
+  { value: "cozy-wholesome", label: "Cozy & Wholesome", shortLabel: "Cozy & Wholesome" },
+  { value: "dry-humor", label: "Dry / Sarcastic", shortLabel: "Dry Humor" },
+  { value: "dark-folklore", label: "Dark & Mysterious", shortLabel: "Dark & Folklore" },
+];
+
+export const BLANK_FIT_OPTIONS: { value: BlankFit; label: string }[] = [
+  { value: "boxy-heavyweight", label: "Boxy Heavyweight" },
+  { value: "relaxed-unisex", label: "Relaxed Unisex" },
+];
+
+export const COLLECTION_FILTER_COLORS: ShirtColorFamily[] = [
+  "washed-black",
+  "warm-cream",
+  "forest-green",
+  "navy",
+  "rust",
+];
+
+export const DEFAULT_COLLECTION_FAQS: CollectionFaq[] = [
+  {
+    id: "faq-fit",
+    question: "How do your heavyweight tees fit?",
+    answer:
+      "Our 240 GSM combed cotton blanks are pre-shrunk and cut in either a slightly dropped-shoulder Boxy Heavyweight fit or a classic Relaxed Unisex silhouette. Both run true to size; size up only if you prefer an oversized drape.",
+  },
+  {
+    id: "faq-print",
+    question: "Will the graphic print crack after washing?",
+    answer:
+      "No. We cure water-based screen-print inks directly into the cotton fibers rather than sitting heavy plastic on top, so the artwork stays breathable and softens naturally over years of cold-water washes.",
+  },
+  {
+    id: "faq-gift",
+    question: "Do you offer gift-ready packaging for book clubs?",
+    answer:
+      "Yes. Every order ships wrapped in archival kraft tissue with a studio edition card—zero price tags inside—and you can add a printed gift note at checkout.",
+  },
+];
+
+export function formatPrice(cents: number): string {
+  return `$${(cents / 100).toFixed(2)}`;
+}
+
+export function formatDesignFormatLabel(format: DesignFormat): string {
+  const match = DESIGN_FORMAT_OPTIONS.find((opt) => opt.value === format);
+  return match ? match.label : format;
+}
+
+export function formatArtStyleLabel(style: ArtStyle): string {
+  const match = ART_STYLE_OPTIONS.find((opt) => opt.value === style);
+  return match ? match.label : style;
+}
+
+export function formatBlankFitLabel(fit: BlankFit): string {
+  const match = BLANK_FIT_OPTIONS.find((opt) => opt.value === fit);
+  return match ? match.label : fit;
+}
+
+function addBusinessDays(start: Date, businessDays: number): Date {
+  const date = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+  let added = 0;
+  while (added < businessDays) {
+    date.setDate(date.getDate() + 1);
+    const day = date.getDay();
+    if (day !== 0 && day !== 6) {
+      added += 1;
+    }
+  }
+  return date;
+}
+
+const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+});
+
+/**
+ * Computes a real estimated delivery window: today + 7 to today + 11 business days.
+ * Call only on the client (e.g. via useEstimatedDeliveryRange) so Next.js 16
+ * cacheComponents prerendering never reads wall-clock time at build time.
+ */
+export function getEstimatedDeliveryRange(baseDate: Date = new Date()): string {
+  const minDate = addBusinessDays(baseDate, 7);
+  const maxDate = addBusinessDays(baseDate, 11);
+  return `${SHORT_DATE_FORMATTER.format(minDate)} – ${SHORT_DATE_FORMATTER.format(maxDate)}`;
+}
