@@ -41,8 +41,74 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductSlugPage({ params }: ProductPageProps) {
-  const { slug } = await params;
+function ProductPageSkeleton() {
+  return (
+    <div aria-busy="true" aria-label="Loading edition">
+      <div className="mx-auto max-w-studio px-4 lg:px-6 pt-6 pb-4">
+        <div className="h-3.5 w-64 rounded-sm bg-surface-alt animate-pulse" />
+      </div>
+
+      <section className="border-b border-border bg-surface">
+        <div className="mx-auto max-w-studio px-4 lg:px-6 pb-10 lg:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-7 grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <div
+                  key={i}
+                  className={`aspect-[4/5] w-full rounded-sm border border-border bg-surface-alt animate-pulse ${
+                    i === 0 ? "block" : "hidden lg:block"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col gap-6">
+              <div className="flex flex-col gap-3 border-b border-border pb-6">
+                <div className="h-3.5 w-56 rounded-sm bg-surface-alt animate-pulse" />
+                <div className="h-9 w-4/5 rounded-sm bg-surface-alt animate-pulse" />
+                <div className="h-6 w-24 rounded-sm bg-surface-alt animate-pulse" />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <div className="h-4 w-32 rounded-sm bg-surface-alt animate-pulse" />
+                <div className="flex gap-2.5">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="w-6 h-6 rounded-full bg-surface-alt animate-pulse"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <div className="h-4 w-full rounded-sm bg-surface-alt animate-pulse" />
+                <div className="grid grid-cols-5 gap-2">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="h-11 rounded-sm border border-border bg-surface-alt animate-pulse"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="h-14 w-full rounded-sm bg-surface-alt animate-pulse" />
+              <div className="h-24 w-full rounded-sm border border-border bg-surface-alt animate-pulse" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+async function ProductPageContent({
+  paramsPromise,
+}: {
+  paramsPromise: Promise<{ slug: string }>;
+}) {
+  const { slug } = await paramsPromise;
   const product = await getProductBySlug(slug);
 
   if (!product) {
@@ -94,20 +160,20 @@ export default async function ProductSlugPage({ params }: ProductPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd }}
       />
-      <React.Suspense
-        fallback={
-          <div className="mx-auto max-w-studio px-4 lg:px-6 py-16 font-body text-body-md text-on-surface-muted">
-            Loading edition...
-          </div>
-        }
-      >
-        <ProductDetailView
-          product={product}
-          primaryCollection={primaryCollection}
-          parentCollection={parentCollection}
-          similarProducts={similarProducts}
-        />
-      </React.Suspense>
+      <ProductDetailView
+        product={product}
+        primaryCollection={primaryCollection}
+        parentCollection={parentCollection}
+        similarProducts={similarProducts}
+      />
     </>
+  );
+}
+
+export default function ProductSlugPage({ params }: ProductPageProps) {
+  return (
+    <React.Suspense fallback={<ProductPageSkeleton />}>
+      <ProductPageContent paramsPromise={params} />
+    </React.Suspense>
   );
 }
