@@ -40,6 +40,9 @@ interface CollectionFiltersProps {
 }
 
 interface CheckboxFacetRowProps {
+  id: string;
+  name: string;
+  value: string;
   label: string;
   count: number;
   checked: boolean;
@@ -47,6 +50,9 @@ interface CheckboxFacetRowProps {
 }
 
 function CheckboxFacetRow({
+  id,
+  name,
+  value,
   label,
   count,
   checked,
@@ -55,12 +61,16 @@ function CheckboxFacetRow({
   const disabled = count === 0 && !checked;
   return (
     <label
+      htmlFor={id}
       className={`flex items-center justify-between gap-2 ${
         disabled ? "cursor-not-allowed" : "cursor-pointer"
       }`}
     >
       <span className="flex items-center gap-2">
         <input
+          id={id}
+          name={name}
+          value={value}
           type="checkbox"
           checked={checked}
           disabled={disabled}
@@ -95,6 +105,8 @@ export function CollectionFilters({
   onToggleMood,
   onToggleFit,
 }: CollectionFiltersProps) {
+  const baseId = React.useId();
+
   const [openSections, setOpenSections] = React.useState({
     color: true,
     format: true,
@@ -119,9 +131,11 @@ export function CollectionFilters({
           const count = facetCounts.colors[colorId] ?? 0;
           const checked = selectedColors.includes(colorId);
           const disabled = count === 0 && !checked;
+          const inputId = `${baseId}-color-${colorId}`;
           return (
             <label
               key={colorId}
+              htmlFor={inputId}
               className={`flex items-center justify-between gap-2 ${
                 disabled
                   ? "cursor-not-allowed opacity-50"
@@ -130,6 +144,9 @@ export function CollectionFilters({
             >
               <span className="flex items-center gap-2">
                 <input
+                  id={inputId}
+                  name="color"
+                  value={colorId}
                   type="checkbox"
                   checked={checked}
                   disabled={disabled}
@@ -175,6 +192,9 @@ export function CollectionFilters({
         {DESIGN_FORMAT_OPTIONS.map((opt) => (
           <CheckboxFacetRow
             key={opt.value}
+            id={`${baseId}-format-${opt.value}`}
+            name="format"
+            value={opt.value}
             label={opt.label}
             count={facetCounts.formats[opt.value] ?? 0}
             checked={selectedFormats.includes(opt.value)}
@@ -191,6 +211,9 @@ export function CollectionFilters({
         {ART_STYLE_OPTIONS.map((opt) => (
           <CheckboxFacetRow
             key={opt.value}
+            id={`${baseId}-style-${opt.value}`}
+            name="style"
+            value={opt.value}
             label={opt.label}
             count={facetCounts.styles[opt.value] ?? 0}
             checked={selectedStyles.includes(opt.value)}
@@ -207,6 +230,9 @@ export function CollectionFilters({
         {MOOD_OPTIONS.map((opt) => (
           <CheckboxFacetRow
             key={opt.value}
+            id={`${baseId}-mood-${opt.value}`}
+            name="mood"
+            value={opt.value}
             label={opt.label}
             count={facetCounts.moods[opt.value] ?? 0}
             checked={selectedMoods.includes(opt.value)}
@@ -224,6 +250,9 @@ export function CollectionFilters({
         {BLANK_FIT_OPTIONS.map((opt) => (
           <CheckboxFacetRow
             key={opt.value}
+            id={`${baseId}-fit-${opt.value}`}
+            name="fit"
+            value={opt.value}
             label={opt.label}
             count={facetCounts.fits[opt.value] ?? 0}
             checked={selectedFits.includes(opt.value)}

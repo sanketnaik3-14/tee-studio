@@ -126,6 +126,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           />
           <input
             ref={inputRef}
+            id="studio-search-input"
+            name="q"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

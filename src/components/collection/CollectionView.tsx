@@ -592,6 +592,7 @@ export function CollectionView({
                   </label>
                   <select
                     id="collection-sort-select"
+                    name="sort"
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as SortOption)}
                     className="bg-surface-card border border-border rounded-sm py-1.5 pl-2.5 pr-8 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none"

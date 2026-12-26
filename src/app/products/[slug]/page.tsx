@@ -29,7 +29,7 @@ export async function generateMetadata({
   const product = await getProductBySlug(slug);
 
   if (!product) {
-    return { title: "Product Not Found" };
+    notFound();
   }
 
   return {
@@ -41,12 +41,8 @@ export async function generateMetadata({
   };
 }
 
-async function ProductPageContent({
-  paramsPromise,
-}: {
-  paramsPromise: Promise<{ slug: string }>;
-}) {
-  const { slug } = await paramsPromise;
+export default async function ProductSlugPage({ params }: ProductPageProps) {
+  const { slug } = await params;
   const product = await getProductBySlug(slug);
 
   if (!product) {
@@ -98,26 +94,20 @@ async function ProductPageContent({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd }}
       />
-      <ProductDetailView
-        product={product}
-        primaryCollection={primaryCollection}
-        parentCollection={parentCollection}
-        similarProducts={similarProducts}
-      />
+      <React.Suspense
+        fallback={
+          <div className="mx-auto max-w-studio px-4 lg:px-6 py-16 font-body text-body-md text-on-surface-muted">
+            Loading edition...
+          </div>
+        }
+      >
+        <ProductDetailView
+          product={product}
+          primaryCollection={primaryCollection}
+          parentCollection={parentCollection}
+          similarProducts={similarProducts}
+        />
+      </React.Suspense>
     </>
-  );
-}
-
-export default function ProductSlugPage({ params }: ProductPageProps) {
-  return (
-    <React.Suspense
-      fallback={
-        <div className="mx-auto max-w-studio px-4 lg:px-6 py-16 font-body text-body-md text-on-surface-muted">
-          Loading edition...
-        </div>
-      }
-    >
-      <ProductPageContent paramsPromise={params} />
-    </React.Suspense>
   );
 }

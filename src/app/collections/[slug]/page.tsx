@@ -24,13 +24,13 @@ export async function generateMetadata({
   searchParams,
 }: CollectionPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const resolvedSearch = await searchParams;
   const collection = await getCollectionBySlug(slug);
 
   if (!collection) {
-    return { title: "Collection Not Found" };
+    notFound();
   }
 
+  const resolvedSearch = await searchParams;
   const filterKeys = ["color", "format", "style", "mood", "fit", "subtheme"];
   const hasActiveFilters = filterKeys.some((key) =>
     Boolean(resolvedSearch[key])
@@ -46,12 +46,10 @@ export async function generateMetadata({
   };
 }
 
-async function CollectionPageContent({
-  paramsPromise,
-}: {
-  paramsPromise: Promise<{ slug: string }>;
-}) {
-  const { slug } = await paramsPromise;
+export default async function CollectionSlugPage({
+  params,
+}: CollectionPageProps) {
+  const { slug } = await params;
   const collection = await getCollectionBySlug(slug);
 
   if (!collection) {
@@ -65,17 +63,6 @@ async function CollectionPageContent({
   ]);
 
   return (
-    <CollectionView
-      collection={collection}
-      parentCollection={parentCollection}
-      siblingCollections={siblingCollections}
-      products={products}
-    />
-  );
-}
-
-export default function CollectionSlugPage({ params }: CollectionPageProps) {
-  return (
     <React.Suspense
       fallback={
         <div className="mx-auto max-w-studio px-4 lg:px-6 py-16 font-body text-body-md text-on-surface-muted">
@@ -83,7 +70,12 @@ export default function CollectionSlugPage({ params }: CollectionPageProps) {
         </div>
       }
     >
-      <CollectionPageContent paramsPromise={params} />
+      <CollectionView
+        collection={collection}
+        parentCollection={parentCollection}
+        siblingCollections={siblingCollections}
+        products={products}
+      />
     </React.Suspense>
   );
 }
