@@ -60,17 +60,21 @@ export function ProductBuyBox({
           <span className="font-body text-headline-md font-semibold text-on-surface tabular-nums">
             {formatPrice(product.priceCents)}
           </span>
-          <a
-            href="#reviews"
-            className="inline-flex items-center gap-1 font-body text-body-sm text-on-surface-muted hover:text-tertiary transition-colors duration-state-change"
-          >
-            <span className="text-on-surface font-semibold tabular-nums">
-              {product.rating.toFixed(1)} ★
-            </span>
-            <span>
-              ({product.reviewCount} reviews) · {product.fitConsensus}
-            </span>
-          </a>
+          {product.reviewCount > 0 && (
+            <a
+              href="#reviews"
+              className="inline-flex items-center gap-1 font-body text-body-sm text-on-surface-muted hover:text-tertiary transition-colors duration-state-change"
+            >
+              <span className="text-on-surface font-semibold tabular-nums">
+                {product.rating.toFixed(1)} ★
+              </span>
+              <span>
+                ({product.reviewCount}{" "}
+                {product.reviewCount === 1 ? "review" : "reviews"}) ·{" "}
+                {product.fitConsensus}
+              </span>
+            </a>
+          )}
         </div>
       </div>
 

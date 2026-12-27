@@ -26,6 +26,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: `${SITE_URL}/shop`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${SITE_URL}/size-guide`,
       changeFrequency: "monthly",
       priority: 0.6,
@@ -49,6 +54,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/contact`,
       changeFrequency: "monthly",
       priority: 0.5,
+    },
+    {
+      url: `${SITE_URL}/track-order`,
+      changeFrequency: "monthly",
+      priority: 0.4,
     },
     {
       url: `${SITE_URL}/privacy`,

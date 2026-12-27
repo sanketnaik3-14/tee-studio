@@ -1,4 +1,19 @@
+import fs from "node:fs";
+import path from "node:path";
+import { neon } from "@neondatabase/serverless";
 import { expect, test } from "@playwright/test";
+
+function readDatabaseUrl(): string | undefined {
+  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
+  try {
+    const envPath = path.join(process.cwd(), ".env.local");
+    const content = fs.readFileSync(envPath, "utf8");
+    const match = content.match(/^DATABASE_URL=["']?([^"'\r\n]+)["']?/m);
+    return match?.[1];
+  } catch {
+    return undefined;
+  }
+}
 
 test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
   test("GET /robots.txt explicitly allows GMC feed and points to sitemap", async ({
@@ -32,11 +47,13 @@ test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
     ).toBe(true);
 
     for (const staticPath of [
+      "/shop",
       "/size-guide",
       "/shipping",
       "/returns",
       "/about",
       "/contact",
+      "/track-order",
       "/privacy",
       "/terms",
     ]) {
@@ -156,13 +173,15 @@ test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
     expect(hobbiesHtml).toContain("Collections in Hobbies &amp; Craft");
     expect(hobbiesHtml).toContain("Bookish Shirts");
 
-    // All 7 static info & policy pages return HTTP 200
+    // All static info, policy & track-order pages return HTTP 200
     for (const infoRoute of [
+      "/shop",
       "/size-guide",
       "/shipping",
       "/returns",
       "/about",
       "/contact",
+      "/track-order",
       "/privacy",
       "/terms",
     ]) {
@@ -206,6 +225,25 @@ test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
     );
     expect(filteredHtml).toMatch(/<meta[^>]*name="robots"[^>]*noindex/);
 
+    // /shop clean canonical vs filtered noindex
+    const cleanShopRes = await request.get("/shop");
+    expect(cleanShopRes.status()).toBe(200);
+    const cleanShopHtml = await cleanShopRes.text();
+    expect(cleanShopHtml).toMatch(
+      /<link[^>]*rel="canonical"[^>]*href="[^"]*\/shop"/
+    );
+    expect(cleanShopHtml).not.toMatch(/<meta[^>]*name="robots"[^>]*noindex/);
+
+    const filteredShopRes = await request.get(
+      "/shop?format=graphic_only&color=forest-green"
+    );
+    expect(filteredShopRes.status()).toBe(200);
+    const filteredShopHtml = await filteredShopRes.text();
+    expect(filteredShopHtml).toMatch(
+      /<link[^>]*rel="canonical"[^>]*href="[^"]*\/shop"/
+    );
+    expect(filteredShopHtml).toMatch(/<meta[^>]*name="robots"[^>]*noindex/);
+
     // PDP JSON-LD schema check
     const pdpRes = await request.get(
       "/products/point-pleasant-mothman-field-guide-tee"
@@ -227,5 +265,89 @@ test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
     for (const imgUrl of jsonLd.image) {
       expect(imgUrl).toMatch(/^https?:\/\//);
     }
+  });
+
+  test("POST /api/reviews, /api/contact, and /api/orders/track validate and clean up writes", async ({
+    request,
+  }) => {
+    const databaseUrl = readDatabaseUrl();
+    const sql = databaseUrl ? neon(databaseUrl) : null;
+
+    // 1. /api/reviews: 400 validation
+    const badRevRes = await request.post("/api/reviews", {
+      data: { productId: "prod-mothman-field-guide", authorName: "A" },
+    });
+    expect(badRevRes.status()).toBe(400);
+
+    // 1b. /api/reviews: 201 real pending insert (cleaned up immediately)
+    let createdReviewId: string | null = null;
+    try {
+      const goodRevRes = await request.post("/api/reviews", {
+        data: {
+          productId: "prod-mothman-field-guide",
+          authorName: "Playwright Tester",
+          reviewerEmail: "playwright-test@example.com",
+          rating: 5,
+          fitRating: "true_to_size",
+          sizePurchased: "L",
+          body: "Automated E2E verification review checking Neon persistence and cleanup.",
+          website: "",
+        },
+      });
+      expect(goodRevRes.status()).toBe(201);
+      const revJson = (await goodRevRes.json()) as { ok: boolean; id: string };
+      expect(revJson.ok).toBe(true);
+      expect(revJson.id).toBeTruthy();
+      createdReviewId = revJson.id;
+    } finally {
+      if (sql && createdReviewId) {
+        await sql`DELETE FROM reviews WHERE id = ${createdReviewId}`;
+      }
+    }
+
+    // 2. /api/contact: 400 validation
+    const badContactRes = await request.post("/api/contact", {
+      data: { name: "X", email: "not-an-email" },
+    });
+    expect(badContactRes.status()).toBe(400);
+
+    // 2b. /api/contact: 201 real insert (cleaned up immediately)
+    let createdMessageId: string | null = null;
+    try {
+      const goodContactRes = await request.post("/api/contact", {
+        data: {
+          name: "Playwright Tester",
+          email: "playwright-test@example.com",
+          topic: "Sizing & Fit",
+          message: "Automated E2E verification contact message checking Neon write.",
+          website: "",
+        },
+      });
+      expect(goodContactRes.status()).toBe(201);
+      const contactJson = (await goodContactRes.json()) as {
+        ok: boolean;
+        id: string;
+      };
+      expect(contactJson.ok).toBe(true);
+      expect(contactJson.id).toBeTruthy();
+      createdMessageId = contactJson.id;
+    } finally {
+      if (sql && createdMessageId) {
+        await sql`DELETE FROM contact_messages WHERE id = ${createdMessageId}`;
+      }
+    }
+
+    // 3. /api/orders/track: 400 validation + 404 lookup
+    const badTrackRes = await request.post("/api/orders/track", {
+      data: { orderNumber: "1", email: "bad" },
+    });
+    expect(badTrackRes.status()).toBe(400);
+
+    const missTrackRes = await request.post("/api/orders/track", {
+      data: { orderNumber: "FP-99999", email: "lookup@example.com" },
+    });
+    expect(missTrackRes.status()).toBe(404);
+    const missJson = (await missTrackRes.json()) as { found: boolean };
+    expect(missJson.found).toBe(false);
   });
 });

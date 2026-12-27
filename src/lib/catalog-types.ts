@@ -75,15 +75,16 @@ export interface ProductGalleryImage {
 export interface ProductReview {
   id: string;
   author: string;
-  location: string;
-  height: string;
+  location?: string;
+  height?: string;
   sizePurchased: SizeCode;
   fitLabel: string;
   rating: number;
   quote: string;
-  photoSrc: string;
-  photoAlt: string;
-  verified: boolean;
+  photoSrc?: string;
+  photoAlt?: string;
+  verifiedBuyer: boolean;
+  verified?: boolean;
 }
 
 export interface ProductSpecs {
@@ -100,6 +101,7 @@ export interface ProductRecord {
   priceCents: number;
   primaryCollectionSlug: string;
   collectionSlugs: string[];
+  categorySlugs: string[];
   subThemeSlug?: string;
   designFormat: DesignFormat;
   artStyle: ArtStyle;
@@ -128,6 +130,61 @@ export interface ProductRecord {
   similarSlugs: string[];
   createdAt: string;
   featuredRank: number;
+}
+
+export interface CategoryDirectoryCard {
+  id: string;
+  slug: string;
+  name: string;
+  navLabel?: string;
+  tagline: string;
+  description: string;
+  heroImage: string;
+  heroAlt: string;
+  liveChildCollectionCount: number;
+  activeProductCount: number;
+}
+
+export interface CollectionDirectoryCard {
+  id: string;
+  slug: string;
+  name: string;
+  parentId: string | null;
+  parentSlug?: string;
+  parentName?: string;
+  tagline: string;
+  description: string;
+  heroImage: string;
+  heroAlt: string;
+  activeProductCount: number;
+  subThemes?: SubTheme[];
+  artStyles: ArtStyle[];
+  moods: Mood[];
+  colors: ShirtColorFamily[];
+}
+
+export interface HomepageFacetCounts {
+  formats: Record<DesignFormat, number>;
+  moods: Record<Mood, number>;
+  colors: Record<ShirtColorFamily, number>;
+}
+
+/**
+ * Formats category live counts cleanly:
+ * Shows "X Collections · Y Designs" only when liveChildCollectionCount >= 2;
+ * otherwise shows "Y Designs" (never "0 Collections" or "1 Collection").
+ */
+export function formatCategoryCountLabel(
+  liveChildCollectionCount: number,
+  activeProductCount: number
+): string {
+  const designLabel = `${activeProductCount} ${
+    activeProductCount === 1 ? "Design" : "Designs"
+  }`;
+  if (liveChildCollectionCount >= 2) {
+    return `${liveChildCollectionCount} Collections · ${designLabel}`;
+  }
+  return designLabel;
 }
 
 export interface SizeMeasurement {
@@ -336,6 +393,11 @@ export function formatArtStyleLabel(style: ArtStyle): string {
 export function formatBlankFitLabel(fit: BlankFit): string {
   const match = BLANK_FIT_OPTIONS.find((opt) => opt.value === fit);
   return match ? match.label : fit;
+}
+
+export function formatMoodLabel(mood: Mood): string {
+  const match = MOOD_OPTIONS.find((opt) => opt.value === mood);
+  return match ? match.shortLabel : mood;
 }
 
 function addBusinessDays(start: Date, businessDays: number): Date {

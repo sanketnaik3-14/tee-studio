@@ -165,8 +165,8 @@ export const reviews = pgTable(
       .notNull()
       .references(() => products.id, { onDelete: "cascade" }),
     author: text("author").notNull(),
-    location: text("location").notNull(),
-    height: text("height").notNull(),
+    location: text("location"),
+    height: text("height"),
     sizePurchased: text("size_purchased").$type<SizeCode>().notNull(),
     fitLabel: text("fit_label").notNull(),
     fitRating: text("fit_rating")
@@ -175,17 +175,45 @@ export const reviews = pgTable(
       .default("true_to_size"),
     rating: integer("rating").notNull().default(5),
     quote: text("quote").notNull(),
-    photoSrc: text("photo_src").notNull(),
-    photoAlt: text("photo_alt").notNull(),
-    verified: boolean("verified").notNull().default(true),
+    photoSrc: text("photo_src"),
+    photoAlt: text("photo_alt"),
+    verified: boolean("verified").notNull().default(false),
+    verifiedBuyer: boolean("verified_buyer").notNull().default(false),
+    isDemo: boolean("is_demo").notNull().default(false),
+    status: text("status")
+      .$type<"pending" | "approved" | "rejected">()
+      .notNull()
+      .default("pending"),
+    orderNumber: text("order_number"),
+    reviewerEmail: text("reviewer_email"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),
   },
-  (table) => [index("reviews_product_id_idx").on(table.productId)]
+  (table) => [
+    index("reviews_product_id_idx").on(table.productId),
+    index("reviews_product_status_idx").on(table.productId, table.status),
+  ]
 );
+
+export const contactMessages = pgTable("contact_messages", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  orderNumber: text("order_number"),
+  topic: text("topic").notNull(),
+  message: text("message").notNull(),
+  status: text("status")
+    .$type<"new" | "in_progress" | "resolved">()
+    .notNull()
+    .default("new"),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
 
 export type CollectionRow = typeof collections.$inferSelect;
 export type ProductRow = typeof products.$inferSelect;
 export type ProductVariantRow = typeof productVariants.$inferSelect;
 export type ReviewRow = typeof reviews.$inferSelect;
+export type ContactMessageRow = typeof contactMessages.$inferSelect;

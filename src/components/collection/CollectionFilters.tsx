@@ -11,12 +11,14 @@ import {
   MOOD_OPTIONS,
   type ArtStyle,
   type BlankFit,
+  type CollectionRecord,
   type DesignFormat,
   type Mood,
   type ShirtColorFamily,
 } from "@/lib/catalog-types";
 
 export interface CollectionFacetCounts {
+  categories: Record<string, number>;
   colors: Record<string, number>;
   formats: Record<string, number>;
   styles: Record<string, number>;
@@ -26,12 +28,15 @@ export interface CollectionFacetCounts {
 }
 
 interface CollectionFiltersProps {
+  categories?: CollectionRecord[];
+  selectedCategories?: string[];
   selectedColors: ShirtColorFamily[];
   selectedFormats: DesignFormat[];
   selectedStyles: ArtStyle[];
   selectedMoods: Mood[];
   selectedFits: BlankFit[];
   facetCounts: CollectionFacetCounts;
+  onToggleCategory?: (slug: string) => void;
   onToggleColor: (value: ShirtColorFamily) => void;
   onToggleFormat: (value: DesignFormat) => void;
   onToggleStyle: (value: ArtStyle) => void;
@@ -93,12 +98,15 @@ function CheckboxFacetRow({
 }
 
 export function CollectionFilters({
+  categories,
+  selectedCategories = [],
   selectedColors,
   selectedFormats,
   selectedStyles,
   selectedMoods,
   selectedFits,
   facetCounts,
+  onToggleCategory,
   onToggleColor,
   onToggleFormat,
   onToggleStyle,
@@ -108,10 +116,11 @@ export function CollectionFilters({
   const baseId = React.useId();
 
   const [openSections, setOpenSections] = React.useState({
+    category: true,
     color: true,
     format: true,
     style: true,
-    mood: false,
+    mood: true,
     fit: true,
   });
 
@@ -121,6 +130,27 @@ export function CollectionFilters({
 
   return (
     <div className="flex flex-col gap-6">
+      {categories && categories.length > 0 && onToggleCategory && (
+        <FilterSection
+          title="Category"
+          isOpen={openSections.category}
+          onToggle={() => toggleSection("category")}
+        >
+          {categories.map((cat) => (
+            <CheckboxFacetRow
+              key={cat.slug}
+              id={`${baseId}-category-${cat.slug}`}
+              name="category"
+              value={cat.slug}
+              label={cat.navLabel ?? cat.name}
+              count={facetCounts.categories[cat.slug] ?? 0}
+              checked={selectedCategories.includes(cat.slug)}
+              onChange={() => onToggleCategory(cat.slug)}
+            />
+          ))}
+        </FilterSection>
+      )}
+
       <FilterSection
         title="Shirt Color"
         isOpen={openSections.color}

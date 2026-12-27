@@ -328,7 +328,8 @@ const MOTHMAN_REVIEWS: ProductReview[] = [
       "The 6.1 oz Comfort Colors cotton has real heft without feeling stiff, and the linocut Mothman print looks like an actual field-guide etching up close.",
     photoSrc: "/images/demo/collection-mothman-slate.webp",
     photoAlt: "Customer Hannah R. wearing the heavyweight field guide tee outdoors",
-    verified: true,
+    verifiedBuyer: false,
+    verified: false,
   },
   {
     id: "rev-devon",
@@ -342,7 +343,8 @@ const MOTHMAN_REVIEWS: ProductReview[] = [
       "Washed it four times already and the collar still sits flat. Zero cracking on the cream ink—easily my favorite folklore tee.",
     photoSrc: "/images/demo/mothman-pdp-loop.webp",
     photoAlt: "Customer Devon K. showing the relaxed drape and heavyweight cotton fit",
-    verified: true,
+    verifiedBuyer: false,
+    verified: false,
   },
 ];
 
@@ -359,7 +361,8 @@ const BOOKISH_REVIEWS: ProductReview[] = [
       "Wore this to our Sunday book club and three people asked where I found it. Substantial garment-dyed cotton jersey with zero plastic feel.",
     photoSrc: "/images/demo/collection-bookish-oatmeal.webp",
     photoAlt: "Customer Claire M. wearing a bookish graphic tee near bookshelves",
-    verified: true,
+    verifiedBuyer: false,
+    verified: false,
   },
   {
     id: "rev-marcus",
@@ -373,7 +376,8 @@ const BOOKISH_REVIEWS: ProductReview[] = [
       "The water-based ink feels woven right into the cotton and the ribbed collar holds its shape after multiple cold washes.",
     photoSrc: "/images/demo/hero-bookshop-forest.webp",
     photoAlt: "Customer Marcus T. browsing shelves in a heavyweight bookshop tee",
-    verified: true,
+    verifiedBuyer: false,
+    verified: false,
   },
 ];
 
@@ -390,7 +394,8 @@ const WESTERN_OUTDOORS_REVIEWS: ProductReview[] = [
       "The sun-washed garment dye looks lived-in right out of the package, and the heavyweight drape sits cleanly at the hip.",
     photoSrc: "/images/demo/collection-western-rodeo.webp",
     photoAlt: "Customer Elena S. wearing a terracotta Western graphic tee outdoors",
-    verified: true,
+    verifiedBuyer: false,
+    verified: false,
   },
   {
     id: "rev-noah",
@@ -404,7 +409,8 @@ const WESTERN_OUTDOORS_REVIEWS: ProductReview[] = [
       "Crisp linework with zero stiffness across the chest. Packed it for a week-long road trip and it softened even more after the first wash.",
     photoSrc: "/images/demo/similar-yosemite-pine.webp",
     photoAlt: "Customer Noah B. wearing a trail linocut tee outdoors",
-    verified: true,
+    verifiedBuyer: false,
+    verified: false,
   },
 ];
 
@@ -463,7 +469,7 @@ function makeMothmanLoopGallery(
   ];
 }
 
-export const SEED_PRODUCTS: (ProductRecord & {
+export const SEED_PRODUCTS: (Omit<ProductRecord, "categorySlugs"> & {
   gmcTitle?: string;
   videoLoopUrl?: string | null;
 })[] = [

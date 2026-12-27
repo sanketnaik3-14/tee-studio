@@ -13,6 +13,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { ProductCard } from "@/components/collection/ProductCard";
+import { CollectionDirectoryCardView } from "@/components/collection/CollectionDirectoryCardView";
 import {
   CollectionFilters,
   type CollectionFacetCounts,
@@ -28,6 +29,7 @@ import {
   MOOD_OPTIONS,
   type ArtStyle,
   type BlankFit,
+  type CollectionDirectoryCard,
   type CollectionRecord,
   type DesignFormat,
   type Mood,
@@ -36,14 +38,25 @@ import {
 } from "@/lib/catalog-types";
 
 type SortOption = "featured" | "newest" | "price-asc" | "price-desc";
-type FilterFacetKey = "subtheme" | "color" | "format" | "style" | "mood" | "fit";
+type FilterFacetKey =
+  | "category"
+  | "subtheme"
+  | "color"
+  | "format"
+  | "style"
+  | "mood"
+  | "fit";
+
+const PAGE_SIZE = 24;
 
 interface CollectionViewProps {
   collection: CollectionRecord;
   parentCollection?: CollectionRecord;
-  childCollections?: CollectionRecord[];
+  childCollectionCards?: CollectionDirectoryCard[];
+  categories?: CollectionRecord[];
   siblingCollections: CollectionRecord[];
   products: ProductRecord[];
+  compactHeader?: boolean;
 }
 
 function parseListParam<T extends string>(
@@ -63,20 +76,41 @@ function parseListParam<T extends string>(
 export function CollectionView({
   collection,
   parentCollection,
-  childCollections,
+  childCollectionCards,
+  categories,
   siblingCollections,
   products,
+  compactHeader = false,
 }: CollectionViewProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const paramsKey = searchParams.toString();
 
   const [mobileFiltersOpen, setMobileFiltersOpen] = React.useState(false);
+  const [paginationState, setPaginationState] = React.useState<{
+    key: string;
+    count: number;
+  }>({ key: paramsKey, count: PAGE_SIZE });
+
+  const visibleCount =
+    paginationState.key === paramsKey ? paginationState.count : PAGE_SIZE;
 
   const faqs = collection.faqs ?? DEFAULT_COLLECTION_FAQS;
 
   // Derive filter state strictly from URL search params
   const activeSubTheme = searchParams.get("subtheme") ?? "all";
+  const selectedCategories = React.useMemo(
+    () =>
+      categories && categories.length > 0
+        ? parseListParam<string>(
+            searchParams,
+            "category",
+            categories.map((c) => c.slug)
+          )
+        : [],
+    [searchParams, categories]
+  );
   const selectedColors = React.useMemo(
     () =>
       parseListParam<ShirtColorFamily>(
@@ -179,6 +213,7 @@ export function CollectionView({
 
   const clearAllFilters = React.useCallback(() => {
     updateParams((next) => {
+      next.delete("category");
       next.delete("subtheme");
       next.delete("color");
       next.delete("format");
@@ -191,6 +226,13 @@ export function CollectionView({
   // Filter predicate supporting excluding one facet group for live cross-facet counts
   const matchesFilters = React.useCallback(
     (product: ProductRecord, excludeFacet?: FilterFacetKey) => {
+      if (
+        excludeFacet !== "category" &&
+        selectedCategories.length > 0 &&
+        !selectedCategories.some((slug) => product.categorySlugs.includes(slug))
+      ) {
+        return false;
+      }
       if (
         excludeFacet !== "subtheme" &&
         activeSubTheme !== "all" &&
@@ -236,6 +278,7 @@ export function CollectionView({
       return true;
     },
     [
+      selectedCategories,
       activeSubTheme,
       selectedColors,
       selectedFormats,
@@ -261,12 +304,22 @@ export function CollectionView({
 
   // Live cross-facet counts (each dimension respects all active filters in OTHER dimensions)
   const facetCounts = React.useMemo<CollectionFacetCounts>(() => {
+    const categoryPool = products.filter((p) => matchesFilters(p, "category"));
     const subThemePool = products.filter((p) => matchesFilters(p, "subtheme"));
     const colorPool = products.filter((p) => matchesFilters(p, "color"));
     const formatPool = products.filter((p) => matchesFilters(p, "format"));
     const stylePool = products.filter((p) => matchesFilters(p, "style"));
     const moodPool = products.filter((p) => matchesFilters(p, "mood"));
     const fitPool = products.filter((p) => matchesFilters(p, "fit"));
+
+    const categoryCounts: Record<string, number> = {};
+    if (categories) {
+      for (const cat of categories) {
+        categoryCounts[cat.slug] = categoryPool.filter((p) =>
+          p.categorySlugs.includes(cat.slug)
+        ).length;
+      }
+    }
 
     const colors: Record<string, number> = {};
     for (const c of COLLECTION_FILTER_COLORS) {
@@ -310,12 +363,32 @@ export function CollectionView({
       }
     }
 
-    return { colors, formats, styles, moods, fits, subThemes };
-  }, [products, matchesFilters, collection.subThemes]);
+    return {
+      categories: categoryCounts,
+      colors,
+      formats,
+      styles,
+      moods,
+      fits,
+      subThemes,
+    };
+  }, [products, matchesFilters, collection.subThemes, categories]);
 
   // Active dismissible filter pills
   const activePills = React.useMemo(() => {
     const pills: { id: string; label: string; onRemove: () => void }[] = [];
+
+    if (categories) {
+      for (const catSlug of selectedCategories) {
+        const cat = categories.find((c) => c.slug === catSlug);
+        pills.push({
+          id: `category-${catSlug}`,
+          label: `Category: ${cat?.navLabel ?? cat?.name ?? catSlug}`,
+          onRemove: () =>
+            toggleMultiParam("category", catSlug, selectedCategories),
+        });
+      }
+    }
 
     if (activeSubTheme !== "all" && collection.subThemes) {
       const sub = collection.subThemes.find((s) => s.slug === activeSubTheme);
@@ -376,6 +449,8 @@ export function CollectionView({
     return pills;
   }, [
     activeSubTheme,
+    categories,
+    selectedCategories,
     collection.subThemes,
     selectedColors,
     selectedFormats,
@@ -387,12 +462,16 @@ export function CollectionView({
   ]);
 
   const filterPanelProps = {
+    categories,
+    selectedCategories,
     selectedColors,
     selectedFormats,
     selectedStyles,
     selectedMoods,
     selectedFits,
     facetCounts,
+    onToggleCategory: (v: string) =>
+      toggleMultiParam("category", v, selectedCategories),
     onToggleColor: (v: ShirtColorFamily) =>
       toggleMultiParam("color", v, selectedColors),
     onToggleFormat: (v: DesignFormat) =>
@@ -403,11 +482,18 @@ export function CollectionView({
     onToggleFit: (v: BlankFit) => toggleMultiParam("fit", v, selectedFits),
   };
 
+  const paginatedProducts = filteredProducts.slice(0, visibleCount);
+  const hasMoreProducts = filteredProducts.length > paginatedProducts.length;
+
   return (
     <>
       {/* Breadcrumb & Collection Header */}
       <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-studio px-4 lg:px-6 pt-6 pb-10 flex flex-col gap-6">
+        <div
+          className={`mx-auto max-w-studio px-4 lg:px-6 flex flex-col ${
+            compactHeader ? "pt-6 pb-6 gap-3" : "pt-6 pb-10 gap-6"
+          }`}
+        >
           <nav
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-1 font-label text-label-sm uppercase text-on-surface-muted"
@@ -436,7 +522,7 @@ export function CollectionView({
                     href="/collections"
                     className="hover:text-tertiary transition-colors duration-state-change"
                   >
-                    Shop All
+                    Collections
                   </Link>
                   <span aria-hidden="true">/</span>
                 </>
@@ -453,18 +539,24 @@ export function CollectionView({
                 {collection.name}
               </h1>
               <span className="font-label text-label-md uppercase text-on-surface-muted tabular-nums">
-                ({products.length} designs)
+                ({products.length} {products.length === 1 ? "design" : "designs"})
               </span>
             </div>
-            <p className="font-body text-body-md sm:text-body-lg text-on-surface-muted text-pretty">
-              {collection.description}
-            </p>
+            {!compactHeader ? (
+              <p className="font-body text-body-md sm:text-body-lg text-on-surface-muted text-pretty">
+                {collection.description}
+              </p>
+            ) : (
+              <p className="font-body text-body-md text-on-surface-muted text-pretty">
+                {collection.tagline}
+              </p>
+            )}
           </div>
 
           {/* Level 2 Child Collections Strip on Parent Category Pages */}
-          {childCollections && childCollections.length > 0 && (
+          {childCollectionCards && childCollectionCards.length > 0 && (
             <div
-              className="flex flex-col gap-3 pt-2 border-t border-border"
+              className="flex flex-col gap-4 pt-4 border-t border-border"
               role="region"
               aria-label={`Collections in ${collection.name}`}
             >
@@ -473,40 +565,15 @@ export function CollectionView({
                   Collections in {collection.name}
                 </h2>
                 <span className="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">
-                  {childCollections.length}{" "}
-                  {childCollections.length === 1 ? "Collection" : "Collections"}
+                  {childCollectionCards.length}{" "}
+                  {childCollectionCards.length === 1
+                    ? "Collection"
+                    : "Collections"}
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {childCollections.map((child) => (
-                  <Link
-                    key={child.id}
-                    href={`/collections/${child.slug}`}
-                    className="group flex items-center gap-4 rounded-sm border border-border bg-surface-card p-3 transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  >
-                    <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-sm border border-border bg-surface-alt">
-                      <Image
-                        src={child.heroImage}
-                        alt={child.heroAlt}
-                        fill
-                        sizes="56px"
-                        className="object-cover transition-transform duration-surface-enter group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="font-headline text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change truncate">
-                          {child.name}
-                        </span>
-                        <span className="font-label text-label-sm uppercase text-on-surface-muted tabular-nums shrink-0">
-                          {child.displayCount ?? 6} designs
-                        </span>
-                      </div>
-                      <p className="font-body text-body-sm text-on-surface-muted line-clamp-1">
-                        {child.tagline}
-                      </p>
-                    </div>
-                  </Link>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+                {childCollectionCards.map((card) => (
+                  <CollectionDirectoryCardView key={card.id} card={card} />
                 ))}
               </div>
             </div>
@@ -565,7 +632,19 @@ export function CollectionView({
 
       {/* Main 2-Column Catalog Layout */}
       <section className="bg-surface border-b border-border">
-        <div className="mx-auto max-w-studio px-4 lg:px-6 py-8 lg:py-10 flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
+        <div className="mx-auto max-w-studio px-4 lg:px-6 py-8 lg:py-10 flex flex-col gap-6">
+          {childCollectionCards && childCollectionCards.length > 0 && (
+            <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4">
+              <h2 className="font-headline text-headline-lg text-on-surface">
+                All {collection.name} Designs
+              </h2>
+              <span className="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">
+                {filteredProducts.length}{" "}
+                {filteredProducts.length === 1 ? "Design" : "Designs"}
+              </span>
+            </div>
+          )}
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
           {/* Desktop Left Filter Sidebar (260px wide) */}
           <aside
             aria-label="Filter collection"
@@ -690,15 +769,41 @@ export function CollectionView({
 
             {/* Product Card Grid: 2 columns on mobile (390px), 3 columns on desktop (1440px) */}
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 items-stretch">
-                {filteredProducts.map((product, index) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    priority={index < 3}
-                  />
-                ))}
-              </div>
+              <>
+                <div className="grid grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+                  {paginatedProducts.map((product, index) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      priority={index < 3}
+                    />
+                  ))}
+                </div>
+
+                {/* Pagination status & Load More (24 per page) */}
+                {(hasMoreProducts || filteredProducts.length > PAGE_SIZE) && (
+                  <div className="mt-4 flex flex-col items-center gap-3 border-t border-border pt-6">
+                    <p className="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">
+                      Showing 1–{paginatedProducts.length} of{" "}
+                      {filteredProducts.length} designs
+                    </p>
+                    {hasMoreProducts && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPaginationState({
+                            key: paramsKey,
+                            count: visibleCount + PAGE_SIZE,
+                          })
+                        }
+                        className="rounded-sm border border-border bg-surface-card px-6 py-3 font-label text-label-md uppercase tracking-wider text-on-surface transition-colors duration-state-change hover:border-primary hover:bg-surface-alt"
+                      >
+                        Load More Designs
+                      </button>
+                    )}
+                  </div>
+                )}
+              </>
             ) : (
               <div className="rounded-sm border border-border bg-surface-alt px-6 py-12 text-center flex flex-col items-center gap-3">
                 <p className="font-headline text-headline-md text-on-surface">
@@ -718,6 +823,7 @@ export function CollectionView({
               </div>
             )}
           </div>
+        </div>
         </div>
       </section>
 

@@ -40,7 +40,7 @@ export function Header() {
     return hub.childSlugs.some((slug) => pathname === `/collections/${slug}`);
   };
 
-  const isAllThemesActive = pathname === "/collections";
+  const isShopAllActive = pathname === "/shop";
 
   return (
     <>
@@ -88,10 +88,10 @@ export function Header() {
               );
             })}
             <Link
-              href="/collections"
-              aria-current={isAllThemesActive ? "page" : undefined}
+              href="/shop"
+              aria-current={isShopAllActive ? "page" : undefined}
               className={`font-body text-body-sm transition-colors duration-state-change whitespace-nowrap ${
-                isAllThemesActive
+                isShopAllActive
                   ? "font-semibold text-tertiary"
                   : pathname === "/"
                   ? "font-semibold text-on-surface hover:text-tertiary"
@@ -165,10 +165,10 @@ export function Header() {
               );
             })}
             <Link
-              href="/collections"
+              href="/shop"
               onClick={() => setMobileMenuOpen(false)}
               className={`rounded-sm px-3 py-2.5 font-body text-body-md transition-colors duration-state-change ${
-                isAllThemesActive
+                isShopAllActive
                   ? "bg-surface-alt font-semibold text-tertiary"
                   : "font-semibold text-on-surface hover:bg-surface-alt hover:text-tertiary"
               }`}

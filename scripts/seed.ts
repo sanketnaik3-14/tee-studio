@@ -281,16 +281,21 @@ async function main() {
       id: `${prod.id}-${rev.id}`,
       productId: prod.id,
       author: rev.author,
-      location: rev.location,
-      height: rev.height,
+      location: rev.location ?? null,
+      height: rev.height ?? null,
       sizePurchased: rev.sizePurchased,
       fitLabel: rev.fitLabel,
       fitRating: mapFitRating(rev.fitLabel),
       rating: rev.rating,
       quote: rev.quote,
-      photoSrc: rev.photoSrc,
-      photoAlt: rev.photoAlt,
-      verified: rev.verified,
+      photoSrc: rev.photoSrc ?? null,
+      photoAlt: rev.photoAlt ?? null,
+      verified: false,
+      verifiedBuyer: false,
+      isDemo: true,
+      status: "approved" as const,
+      orderNumber: null,
+      reviewerEmail: null,
     }))
   );
 
@@ -312,6 +317,9 @@ async function main() {
           photoSrc: sql`excluded.photo_src`,
           photoAlt: sql`excluded.photo_alt`,
           verified: sql`excluded.verified`,
+          verifiedBuyer: sql`excluded.verified_buyer`,
+          isDemo: sql`excluded.is_demo`,
+          status: sql`excluded.status`,
         },
       });
   }

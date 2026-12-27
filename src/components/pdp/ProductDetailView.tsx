@@ -142,88 +142,125 @@ export function ProductDetailView({
         </div>
       </section>
 
-      {/* 4-Part "Soul + Proof" Editorial Details Section */}
+      {/* 60/40 Asymmetric Editorial Story & Technical Proof Split */}
       <section className="bg-surface border-b border-border">
         <div className="mx-auto max-w-studio px-4 lg:px-6 py-10 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            <div className="flex flex-col gap-2">
-              <span className="font-label text-label-sm uppercase text-tertiary">
-                01 · The Story &amp; Inspiration
-              </span>
-              <h2 className="font-headline text-headline-md text-on-surface">
-                {product.designConceptHeading}
-              </h2>
-              <p className="font-body text-body-md text-on-surface-muted text-pretty">
-                {product.designConceptBody}
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Left 7 Columns: Editorial Story Placard */}
+            <div className="lg:col-span-7 flex flex-col divide-y divide-border">
+              <div className="pb-6 flex flex-col gap-2">
+                <span className="font-label text-label-sm uppercase text-tertiary">
+                  01 · The Story &amp; Inspiration
+                </span>
+                <h2 className="font-headline text-headline-md text-on-surface">
+                  {product.designConceptHeading}
+                </h2>
+                <p className="font-body text-body-md text-on-surface-muted text-pretty max-w-prose">
+                  {product.designConceptBody}
+                </p>
+              </div>
+
+              <div className="py-6 flex flex-col gap-2">
+                <span className="font-label text-label-sm uppercase text-tertiary">
+                  02 · How It Looks &amp; Feels
+                </span>
+                <h2 className="font-headline text-headline-md text-on-surface">
+                  {product.lookAndFeelHeading ??
+                    "Garment-Dyed 6.1 oz Cotton & Matte Water-Based Ink"}
+                </h2>
+                <p className="font-body text-body-md text-on-surface-muted text-pretty max-w-prose">
+                  {product.lookAndFeelBody ??
+                    "Printed to order in the US on 6.1 oz (207 GSM) ring-spun US cotton (Comfort Colors 1717) with matte water-based DTG inks that settle into the cotton weave rather than sitting heavy on top."}
+                </p>
+              </div>
+
+              <div className="pt-6 flex flex-col gap-2">
+                <span className="font-label text-label-sm uppercase text-tertiary">
+                  03 · Who It&apos;s For &amp; Styling
+                </span>
+                <h2 className="font-headline text-headline-md text-on-surface">
+                  {product.whoItsForHeading}
+                </h2>
+                <p className="font-body text-body-md text-on-surface-muted text-pretty max-w-prose">
+                  {product.whoItsForBody}
+                </p>
+              </div>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <span className="font-label text-label-sm uppercase text-tertiary">
-                02 · How It Looks &amp; Feels
-              </span>
-              <h2 className="font-headline text-headline-md text-on-surface">
-                {product.lookAndFeelHeading ??
-                  "Garment-Dyed 6.1 oz Cotton & Matte Water-Based Ink"}
-              </h2>
-              <p className="font-body text-body-md text-on-surface-muted text-pretty">
-                {product.lookAndFeelBody ??
-                  "Printed to order in the US on 6.1 oz (207 GSM) ring-spun US cotton (Comfort Colors 1717) with matte water-based DTG inks that settle into the cotton weave rather than sitting heavy on top."}
-              </p>
-            </div>
+            {/* Right 5 Columns: Technical Proof Card */}
+            <aside className="lg:col-span-5 rounded-sm border border-border bg-surface-alt p-6 flex flex-col gap-4">
+              <div className="flex flex-col gap-1">
+                <span className="font-label text-label-sm uppercase text-tertiary">
+                  Technical Proof
+                </span>
+                <h2 className="font-headline text-headline-md text-on-surface">
+                  Garment &amp; Print Specifications
+                </h2>
+              </div>
 
-            <div className="flex flex-col gap-2 pt-6 lg:pt-8 border-t border-border">
-              <span className="font-label text-label-sm uppercase text-tertiary">
-                03 · Who It&apos;s For &amp; Styling
-              </span>
-              <h2 className="font-headline text-headline-md text-on-surface">
-                {product.whoItsForHeading}
-              </h2>
-              <p className="font-body text-body-md text-on-surface-muted text-pretty">
-                {product.whoItsForBody}
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-2 pt-6 lg:pt-8 border-t border-border">
-              <span className="font-label text-label-sm uppercase text-tertiary">
-                04 · Garment Specs &amp; Care
-              </span>
-              <h2 className="font-headline text-headline-md text-on-surface">
-                Comfort Colors 1717 Blank Specification
-              </h2>
               <dl className="border-t border-border divide-y divide-border font-body text-body-sm">
-                <div className="py-2 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2">
-                  <dt className="text-on-surface-muted">Fabric Weight</dt>
-                  <dd className="sm:col-span-2 text-on-surface font-semibold">
-                    {product.specs.fabricWeight}
+                <div className="py-3 flex flex-col gap-0.5">
+                  <dt className="font-label text-label-sm uppercase text-on-surface-muted">
+                    Blank &amp; Weight
+                  </dt>
+                  <dd className="text-on-surface font-medium">
+                    Comfort Colors 1717 · 6.1 oz (207 GSM) 100% ring-spun US
+                    cotton
                   </dd>
                 </div>
-                <div className="py-2 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2">
-                  <dt className="text-on-surface-muted">Silhouette</dt>
-                  <dd className="sm:col-span-2 text-on-surface font-semibold">
-                    {product.specs.silhouette}
+                <div className="py-3 flex flex-col gap-0.5">
+                  <dt className="font-label text-label-sm uppercase text-on-surface-muted">
+                    Fit &amp; Shrinkage
+                  </dt>
+                  <dd className="text-on-surface font-medium">
+                    Garment-dyed relaxed unisex · Pre-shrunk (true to size)
                   </dd>
                 </div>
-                <div className="py-2 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2">
-                  <dt className="text-on-surface-muted">Print Method</dt>
-                  <dd className="sm:col-span-2 text-on-surface font-semibold">
-                    {product.specs.printMethod}
+                <div className="py-3 flex flex-col gap-0.5">
+                  <dt className="font-label text-label-sm uppercase text-on-surface-muted">
+                    Print &amp; Feel
+                  </dt>
+                  <dd className="text-on-surface font-medium">
+                    Water-based US DTG · Matte ink that softens into the cotton
                   </dd>
                 </div>
-                <div className="py-2 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2">
-                  <dt className="text-on-surface-muted">Care</dt>
-                  <dd className="sm:col-span-2 text-on-surface font-semibold">
-                    {product.specs.care}
+                <div className="py-3 flex flex-col gap-0.5">
+                  <dt className="font-label text-label-sm uppercase text-on-surface-muted">
+                    Print Scale
+                  </dt>
+                  <dd className="text-on-surface font-medium">
+                    Standard front chest graphic (approx. 10–12 in wide,
+                    proportional to size)
+                  </dd>
+                </div>
+                <div className="py-3 flex flex-col gap-0.5">
+                  <dt className="font-label text-label-sm uppercase text-on-surface-muted">
+                    Care
+                  </dt>
+                  <dd className="text-on-surface font-medium">
+                    Cold wash max 30°C/90°F inside out · No bleach · Tumble dry
+                    low
+                  </dd>
+                </div>
+                <div className="pt-3 flex flex-col gap-0.5">
+                  <dt className="font-label text-label-sm uppercase text-on-surface-muted">
+                    US Production
+                  </dt>
+                  <dd className="text-on-surface font-medium">
+                    Printed to order in the US · 30-Day Print &amp; Quality
+                    Guarantee
                   </dd>
                 </div>
               </dl>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
 
       {/* Reviews & Fit Scale Module */}
       <ProductReviews
+        productId={product.id}
+        productTitle={product.title}
         rating={product.rating}
         reviewCount={product.reviewCount}
         fitConsensus={product.fitConsensus}

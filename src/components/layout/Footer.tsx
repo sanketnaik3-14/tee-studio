@@ -39,7 +39,15 @@ export function Footer() {
                   href="/collections"
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
-                  Shop All
+                  All Collections
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/shop"
+                  className="hover:text-tertiary transition-colors duration-state-change"
+                >
+                  Shop All Tees
                 </Link>
               </li>
             </ul>
@@ -96,6 +104,14 @@ export function Footer() {
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
                   Returns &amp; Quality Guarantee
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/track-order"
+                  className="hover:text-tertiary transition-colors duration-state-change"
+                >
+                  Track Your Order
                 </Link>
               </li>
               <li>

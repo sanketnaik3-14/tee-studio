@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -40,73 +41,89 @@ export default function ContactPage() {
             </h1>
             <p className="font-body text-body-lg text-on-surface-muted text-pretty">
               Have a question about sizing, shipping timelines, or an existing
-              order? Email our team directly—every message is answered by a real
-              person within one business day (Monday–Friday).
+              order? Send us a note below or email our team directly—every
+              message is answered within one business day (Monday–Friday).
             </p>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto max-w-studio px-4 lg:px-6 py-10 lg:py-16 flex flex-col gap-10 max-w-prose">
-        <section className="rounded-sm border border-border bg-surface-card p-6 flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="font-label text-label-sm uppercase text-tertiary">
-              Monitored Support Email
-            </span>
-            <a
-              href="mailto:support@fieldandpress.com"
-              className="font-headline text-headline-md text-on-surface underline underline-offset-4 hover:text-tertiary transition-colors duration-state-change"
-            >
-              support@fieldandpress.com
-            </a>
+      <div className="mx-auto max-w-studio px-4 lg:px-6 py-10 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left 7 cols: Interactive Contact Form */}
+          <div className="lg:col-span-7">
+            <ContactForm />
           </div>
-          <p className="font-body text-body-sm text-on-surface-muted">
-            Response window: within 1 business day (Monday–Friday, US business
-            hours). For order issues or quality guarantee claims, please include
-            your order number and a clear photo of the item.
-          </p>
-        </section>
 
-        <section className="rounded-sm border border-border bg-surface-alt p-5 flex flex-col gap-2">
-          <span className="font-label text-label-sm uppercase text-on-surface-muted">
-            Studio Business Information
-          </span>
-          <p className="font-body text-body-sm text-on-surface">
-            [Registered Business Legal Name &amp; Address — update before
-            Stripe/GMC submission]
-          </p>
-          <p className="font-body text-body-sm text-on-surface-muted">
-            Please note: all apparel is printed to order and shipped directly
-            from our US fulfillment partners; do not send return packages to our
-            mailing address without contacting support first.
-          </p>
-        </section>
+          {/* Right 5 cols: Direct Email, Business Info & Quick Links */}
+          <aside className="lg:col-span-5 flex flex-col gap-6">
+            <section className="rounded-sm border border-border bg-surface-card p-6 flex flex-col gap-3">
+              <div className="flex flex-col gap-1">
+                <span className="font-label text-label-sm uppercase text-tertiary">
+                  Monitored Support Email
+                </span>
+                <a
+                  href="mailto:support@fieldandpress.com"
+                  className="font-headline text-headline-md text-on-surface underline underline-offset-4 hover:text-tertiary transition-colors duration-state-change"
+                >
+                  support@fieldandpress.com
+                </a>
+              </div>
+              <p className="font-body text-body-sm text-on-surface-muted">
+                Response window: within 1 business day (Monday–Friday, US
+                business hours). For quality guarantee claims, please include
+                your order number and a clear photo of the item.
+              </p>
+            </section>
 
-        <section className="flex flex-col gap-3 pt-4 border-t border-border">
-          <h2 className="font-headline text-headline-md text-on-surface">
-            Helpful Quick Links
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <Link
-              href="/shipping"
-              className="rounded-sm border border-border bg-surface-card p-4 font-body text-body-sm font-semibold text-on-surface hover:border-primary hover:text-tertiary transition-colors duration-state-change"
-            >
-              Shipping &amp; Delivery →
-            </Link>
-            <Link
-              href="/returns"
-              className="rounded-sm border border-border bg-surface-card p-4 font-body text-body-sm font-semibold text-on-surface hover:border-primary hover:text-tertiary transition-colors duration-state-change"
-            >
-              Returns &amp; Guarantee →
-            </Link>
-            <Link
-              href="/size-guide"
-              className="rounded-sm border border-border bg-surface-card p-4 font-body text-body-sm font-semibold text-on-surface hover:border-primary hover:text-tertiary transition-colors duration-state-change"
-            >
-              Size &amp; Fabric Guide →
-            </Link>
-          </div>
-        </section>
+            <section className="rounded-sm border border-border bg-surface-alt p-5 flex flex-col gap-2">
+              <span className="font-label text-label-sm uppercase text-on-surface-muted">
+                Studio Business Information
+              </span>
+              <p className="font-body text-body-sm text-on-surface">
+                [Registered Business Legal Name &amp; Address — update before
+                Stripe/GMC submission]
+              </p>
+              <p className="font-body text-body-sm text-on-surface-muted">
+                All apparel is printed to order and shipped directly from our US
+                fulfillment partners; do not send return packages to our mailing
+                address without contacting support first.
+              </p>
+            </section>
+
+            <section className="flex flex-col gap-3">
+              <h2 className="font-headline text-headline-md text-on-surface">
+                Helpful Quick Links
+              </h2>
+              <div className="flex flex-col gap-2">
+                <Link
+                  href="/track-order"
+                  className="rounded-sm border border-border bg-surface-card px-4 py-3 font-body text-body-sm font-semibold text-on-surface hover:border-primary hover:text-tertiary transition-colors duration-state-change"
+                >
+                  Track Your Order →
+                </Link>
+                <Link
+                  href="/shipping"
+                  className="rounded-sm border border-border bg-surface-card px-4 py-3 font-body text-body-sm font-semibold text-on-surface hover:border-primary hover:text-tertiary transition-colors duration-state-change"
+                >
+                  Shipping &amp; Delivery →
+                </Link>
+                <Link
+                  href="/returns"
+                  className="rounded-sm border border-border bg-surface-card px-4 py-3 font-body text-body-sm font-semibold text-on-surface hover:border-primary hover:text-tertiary transition-colors duration-state-change"
+                >
+                  Returns &amp; Quality Guarantee →
+                </Link>
+                <Link
+                  href="/size-guide"
+                  className="rounded-sm border border-border bg-surface-card px-4 py-3 font-body text-body-sm font-semibold text-on-surface hover:border-primary hover:text-tertiary transition-colors duration-state-change"
+                >
+                  Size &amp; Fabric Guide →
+                </Link>
+              </div>
+            </section>
+          </aside>
+        </div>
       </div>
     </article>
   );

@@ -9,6 +9,7 @@
     "lint": "eslint",
     "db:push": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs push",
     "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "db:clear-demo-reviews": "tsx --env-file=.env.local scripts/clear-demo-reviews.ts",
     "db:embed": "tsx --env-file=.env.local scripts/embed-catalog.ts",
     "printify:check": "tsx --env-file=.env.local scripts/check-printify.ts",
     "test:e2e": "playwright test",

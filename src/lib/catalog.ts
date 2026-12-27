@@ -23,11 +23,17 @@ import {
   type CollectionRow,
   type ProductRow,
   type ProductVariantRow,
-  type ReviewRow,
 } from "@/db/schema";
 import {
   ALL_SIZES,
+  COLLECTION_FILTER_COLORS,
+  type ArtStyle,
+  type CategoryDirectoryCard,
+  type CollectionDirectoryCard,
   type CollectionRecord,
+  type DesignFormat,
+  type HomepageFacetCounts,
+  type Mood,
   type ProductRecord,
   type ProductReview,
   type SearchResponse,
@@ -68,34 +74,52 @@ function mapCollectionRow(
   };
 }
 
-function mapReviewRow(row: ReviewRow): ProductReview {
+function mapReviewRow(row: {
+  id: string;
+  author: string;
+  location: string | null;
+  height: string | null;
+  sizePurchased: SizeCode;
+  fitLabel: string;
+  fitRating: "runs_small" | "true_to_size" | "runs_large";
+  rating: number;
+  quote: string;
+  photoSrc: string | null;
+  photoAlt: string | null;
+  verifiedBuyer: boolean;
+}): ProductReview {
   return {
     id: row.id,
     author: row.author,
-    location: row.location,
-    height: row.height,
+    location: row.location ?? undefined,
+    height: row.height ?? undefined,
     sizePurchased: row.sizePurchased,
     fitLabel: row.fitLabel,
     rating: row.rating,
     quote: row.quote,
-    photoSrc: row.photoSrc,
-    photoAlt: row.photoAlt,
-    verified: row.verified,
+    photoSrc: row.photoSrc ?? undefined,
+    photoAlt: row.photoAlt ?? undefined,
+    verifiedBuyer: row.verifiedBuyer,
   };
 }
 
 /**
  * Hydrates ProductRow[] into full ProductRecord[] using batched IN queries (0 N+1s).
+ * NEVER selects or exposes reviewerEmail or orderNumber on public DTOs.
  */
 async function hydrateProducts(rows: ProductRow[]): Promise<ProductRecord[]> {
   if (rows.length === 0) return [];
 
   const productIds = rows.map((r) => r.id);
 
-  const [joinRows, variantRows, reviewRows] = await Promise.all([
+  const [allCols, joinRows, variantRows, reviewRows] = await Promise.all([
+    db
+      .select({ id: collections.id, slug: collections.slug, parentId: collections.parentId })
+      .from(collections),
     db
       .select({
         productId: productCollections.productId,
+        collectionId: productCollections.collectionId,
         collectionSlug: collections.slug,
       })
       .from(productCollections)
@@ -109,17 +133,53 @@ async function hydrateProducts(rows: ProductRow[]): Promise<ProductRecord[]> {
       .from(productVariants)
       .where(inArray(productVariants.productId, productIds)),
     db
-      .select()
+      .select({
+        id: reviews.id,
+        productId: reviews.productId,
+        author: reviews.author,
+        location: reviews.location,
+        height: reviews.height,
+        sizePurchased: reviews.sizePurchased,
+        fitLabel: reviews.fitLabel,
+        fitRating: reviews.fitRating,
+        rating: reviews.rating,
+        quote: reviews.quote,
+        photoSrc: reviews.photoSrc,
+        photoAlt: reviews.photoAlt,
+        verifiedBuyer: reviews.verifiedBuyer,
+      })
       .from(reviews)
-      .where(inArray(reviews.productId, productIds))
+      .where(
+        and(
+          inArray(reviews.productId, productIds),
+          eq(reviews.status, "approved")
+        )
+      )
       .orderBy(asc(reviews.createdAt)),
   ]);
 
+  const colById = new Map(allCols.map((c) => [c.id, c]));
+
   const slugsByProduct = new Map<string, string[]>();
+  const categorySlugsByProduct = new Map<string, Set<string>>();
   for (const j of joinRows) {
     const list = slugsByProduct.get(j.productId) ?? [];
     list.push(j.collectionSlug);
     slugsByProduct.set(j.productId, list);
+
+    const catSet = categorySlugsByProduct.get(j.productId) ?? new Set<string>();
+    const colMeta = colById.get(j.collectionId);
+    if (colMeta) {
+      if (colMeta.parentId === null) {
+        catSet.add(colMeta.slug);
+      } else {
+        const parentMeta = colById.get(colMeta.parentId);
+        if (parentMeta) {
+          catSet.add(parentMeta.slug);
+        }
+      }
+    }
+    categorySlugsByProduct.set(j.productId, catSet);
   }
 
   const variantsByProduct = new Map<string, ProductVariantRow[]>();
@@ -129,11 +189,20 @@ async function hydrateProducts(rows: ProductRow[]): Promise<ProductRecord[]> {
     variantsByProduct.set(v.productId, list);
   }
 
-  const reviewsByProduct = new Map<string, ProductReview[]>();
+  const reviewsByProduct = new Map<
+    string,
+    { list: ProductReview[]; fitCounts: Record<"runs_small" | "true_to_size" | "runs_large", number>; ratingSum: number }
+  >();
   for (const r of reviewRows) {
-    const list = reviewsByProduct.get(r.productId) ?? [];
-    list.push(mapReviewRow(r));
-    reviewsByProduct.set(r.productId, list);
+    const entry = reviewsByProduct.get(r.productId) ?? {
+      list: [],
+      fitCounts: { runs_small: 0, true_to_size: 0, runs_large: 0 },
+      ratingSum: 0,
+    };
+    entry.list.push(mapReviewRow(r));
+    entry.fitCounts[r.fitRating] = (entry.fitCounts[r.fitRating] ?? 0) + 1;
+    entry.ratingSum += r.rating;
+    reviewsByProduct.set(r.productId, entry);
   }
 
   return rows.map((row) => {
@@ -167,6 +236,26 @@ async function hydrateProducts(rows: ProductRow[]): Promise<ProductRecord[]> {
           )
         : ALL_SIZES;
 
+    const revBundle = reviewsByProduct.get(row.id);
+    const approvedReviews = revBundle?.list ?? [];
+    const computedReviewCount = approvedReviews.length;
+    const computedRating =
+      computedReviewCount > 0 && revBundle
+        ? Number((revBundle.ratingSum / computedReviewCount).toFixed(1))
+        : 0;
+
+    let computedFitConsensus: ProductRecord["fitConsensus"] = row.fitConsensus;
+    if (computedReviewCount > 0 && revBundle) {
+      const { runs_small, true_to_size, runs_large } = revBundle.fitCounts;
+      if (runs_small > true_to_size && runs_small > runs_large) {
+        computedFitConsensus = "Runs Small";
+      } else if (runs_large > true_to_size && runs_large > runs_small) {
+        computedFitConsensus = "Runs Large";
+      } else {
+        computedFitConsensus = "True to Size";
+      }
+    }
+
     return {
       id: row.id,
       slug: row.slug,
@@ -174,6 +263,7 @@ async function hydrateProducts(rows: ProductRow[]): Promise<ProductRecord[]> {
       priceCents: row.priceCents,
       primaryCollectionSlug: row.primaryCollectionSlug,
       collectionSlugs: slugsByProduct.get(row.id) ?? [row.primaryCollectionSlug],
+      categorySlugs: Array.from(categorySlugsByProduct.get(row.id) ?? []),
       subThemeSlug: row.subThemeSlug ?? undefined,
       designFormat: row.designFormat,
       artStyle: row.artStyle,
@@ -188,9 +278,9 @@ async function hydrateProducts(rows: ProductRow[]): Promise<ProductRecord[]> {
       hoverImageAlt: row.hoverImageAlt,
       gallery: row.galleryJson,
       modelNote: row.modelNote,
-      rating: row.rating,
-      reviewCount: row.reviewCount,
-      fitConsensus: row.fitConsensus,
+      rating: computedRating,
+      reviewCount: computedReviewCount,
+      fitConsensus: computedFitConsensus,
       designConceptHeading: row.designConceptHeading,
       designConceptBody: row.designConceptBody,
       lookAndFeelHeading: row.lookAndFeelHeading ?? undefined,
@@ -198,7 +288,7 @@ async function hydrateProducts(rows: ProductRow[]): Promise<ProductRecord[]> {
       whoItsForHeading: row.whoItsForHeading,
       whoItsForBody: row.whoItsForBody,
       specs: row.specsJson,
-      reviews: reviewsByProduct.get(row.id) ?? [],
+      reviews: approvedReviews,
       similarSlugs: row.similarSlugs,
       createdAt: row.createdAt.toISOString().slice(0, 10),
       featuredRank: row.featuredRank,
@@ -331,6 +421,234 @@ export async function getLiveChildCollections(
 
   const live = await getLiveCollectionsWithCounts();
   return live.filter((c) => c.parentId === parentId);
+}
+
+/**
+ * Returns live Category directory cards with rolled-up active product counts
+ * and live child collection counts (for smart count display). Zero N+1 queries.
+ */
+export async function getCategoryDirectoryCards(): Promise<
+  CategoryDirectoryCard[]
+> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const live = await getLiveCollectionsWithCounts();
+  const liveChildCountByParent = new Map<string, number>();
+  for (const col of live) {
+    if (col.parentId !== null) {
+      liveChildCountByParent.set(
+        col.parentId,
+        (liveChildCountByParent.get(col.parentId) ?? 0) + 1
+      );
+    }
+  }
+
+  return live
+    .filter((c) => c.parentId === null)
+    .map((cat) => ({
+      id: cat.id,
+      slug: cat.slug,
+      name: cat.name,
+      navLabel: cat.navLabel,
+      tagline: cat.tagline,
+      description: cat.description,
+      heroImage: cat.heroImage,
+      heroAlt: cat.heroAlt,
+      liveChildCollectionCount: liveChildCountByParent.get(cat.id) ?? 0,
+      activeProductCount: cat.activeProductCount,
+    }));
+}
+
+/**
+ * Returns rich directory cards for all live child collections (>= 6 active products),
+ * enriched with parent category info, motifs, art styles, moods, and blank dye shades.
+ * Zero N+1 queries.
+ */
+export async function getCollectionDirectoryCards(): Promise<
+  CollectionDirectoryCard[]
+> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const [allCollections, activeLinks, variantColorRows] = await Promise.all([
+    db.select().from(collections).orderBy(asc(collections.sortOrder)),
+    db
+      .select({
+        collectionId: productCollections.collectionId,
+        productId: products.id,
+        artStyle: products.artStyle,
+        moods: products.moods,
+      })
+      .from(productCollections)
+      .innerJoin(products, eq(productCollections.productId, products.id))
+      .where(eq(products.status, "active")),
+    db
+      .select({
+        productId: productVariants.productId,
+        shirtColorFamily: productVariants.shirtColorFamily,
+      })
+      .from(productVariants)
+      .innerJoin(products, eq(productVariants.productId, products.id))
+      .where(eq(products.status, "active")),
+  ]);
+
+  const colById = new Map(allCollections.map((c) => [c.id, c]));
+
+  const colorsByProductId = new Map<string, Set<ShirtColorFamily>>();
+  for (const vc of variantColorRows) {
+    const set = colorsByProductId.get(vc.productId) ?? new Set<ShirtColorFamily>();
+    set.add(vc.shirtColorFamily);
+    colorsByProductId.set(vc.productId, set);
+  }
+
+  const aggByColId = new Map<
+    string,
+    {
+      productIds: Set<string>;
+      artStyles: Set<ArtStyle>;
+      moods: Set<Mood>;
+      colors: Set<ShirtColorFamily>;
+    }
+  >();
+
+  for (const link of activeLinks) {
+    const entry = aggByColId.get(link.collectionId) ?? {
+      productIds: new Set<string>(),
+      artStyles: new Set<ArtStyle>(),
+      moods: new Set<Mood>(),
+      colors: new Set<ShirtColorFamily>(),
+    };
+    entry.productIds.add(link.productId);
+    entry.artStyles.add(link.artStyle);
+    for (const m of link.moods) {
+      entry.moods.add(m);
+    }
+    for (const c of colorsByProductId.get(link.productId) ?? []) {
+      entry.colors.add(c);
+    }
+    aggByColId.set(link.collectionId, entry);
+  }
+
+  const colorOrder = new Map<ShirtColorFamily, number>(
+    COLLECTION_FILTER_COLORS.map((c, idx) => [c, idx])
+  );
+
+  const cards: CollectionDirectoryCard[] = [];
+  for (const col of allCollections) {
+    if (col.status !== "live" || col.parentId === null) continue;
+    const agg = aggByColId.get(col.id);
+    if (!agg || agg.productIds.size < MIN_LIVE_COLLECTION_PRODUCTS) continue;
+
+    const parent = colById.get(col.parentId);
+    cards.push({
+      id: col.id,
+      slug: col.slug,
+      name: col.name,
+      parentId: col.parentId,
+      parentSlug: parent?.slug,
+      parentName: parent?.navLabel ?? parent?.name,
+      tagline: col.tagline,
+      description: col.description,
+      heroImage: col.heroImage,
+      heroAlt: col.heroAlt,
+      activeProductCount: agg.productIds.size,
+      subThemes: col.subThemesJson ?? undefined,
+      artStyles: Array.from(agg.artStyles),
+      moods: Array.from(agg.moods),
+      colors: Array.from(agg.colors).sort(
+        (a, b) => (colorOrder.get(a) ?? 99) - (colorOrder.get(b) ?? 99)
+      ),
+    });
+  }
+
+  return cards;
+}
+
+export async function getLiveChildCollectionCards(
+  parentId: string
+): Promise<CollectionDirectoryCard[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const all = await getCollectionDirectoryCards();
+  return all.filter((c) => c.parentId === parentId);
+}
+
+/**
+ * Computes live homepage discovery facet counts across active products in 2 batched queries.
+ */
+export async function getHomepageFacetCounts(): Promise<HomepageFacetCounts> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const [activeProducts, variantColors] = await Promise.all([
+    db
+      .select({
+        id: products.id,
+        designFormat: products.designFormat,
+        moods: products.moods,
+      })
+      .from(products)
+      .where(eq(products.status, "active")),
+    db
+      .select({
+        productId: productVariants.productId,
+        shirtColorFamily: productVariants.shirtColorFamily,
+      })
+      .from(productVariants)
+      .innerJoin(products, eq(productVariants.productId, products.id))
+      .where(eq(products.status, "active")),
+  ]);
+
+  const formats: Record<DesignFormat, number> = {
+    graphic_only: 0,
+    graphic_and_text: 0,
+    text_only: 0,
+  };
+  const moods: Record<Mood, number> = {
+    "cozy-wholesome": 0,
+    "dry-humor": 0,
+    "dark-folklore": 0,
+  };
+  const colors: Record<ShirtColorFamily, number> = {
+    "washed-black": 0,
+    "warm-cream": 0,
+    "forest-green": 0,
+    navy: 0,
+    rust: 0,
+    "washed-charcoal": 0,
+    "faded-espresso": 0,
+  };
+
+  for (const prod of activeProducts) {
+    if (prod.designFormat in formats) {
+      formats[prod.designFormat] += 1;
+    }
+    const uniqueMoods = new Set(prod.moods);
+    for (const m of uniqueMoods) {
+      if (m in moods) {
+        moods[m] += 1;
+      }
+    }
+  }
+
+  const productSetsByColor = new Map<ShirtColorFamily, Set<string>>();
+  for (const row of variantColors) {
+    const set =
+      productSetsByColor.get(row.shirtColorFamily) ?? new Set<string>();
+    set.add(row.productId);
+    productSetsByColor.set(row.shirtColorFamily, set);
+  }
+  for (const colorKey of COLLECTION_FILTER_COLORS) {
+    colors[colorKey] = productSetsByColor.get(colorKey)?.size ?? 0;
+  }
+
+  return { formats, moods, colors };
 }
 
 export async function getLiveSiblingCollections(

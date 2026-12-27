@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CollectionView } from "@/components/collection/CollectionView";
 import {
   getCollectionBySlug,
-  getLiveChildCollections,
+  getLiveChildCollectionCards,
   getLiveCollectionsForStaticParams,
   getLiveSiblingCollections,
   getParentCollection,
@@ -102,11 +102,11 @@ async function CollectionPageContent({
     notFound();
   }
 
-  const [parentCollection, childCollections, products, siblingCollections] =
+  const [parentCollection, childCollectionCards, products, siblingCollections] =
     await Promise.all([
       getParentCollection(collection),
       collection.parentId === null
-        ? getLiveChildCollections(collection.id)
+        ? getLiveChildCollectionCards(collection.id)
         : Promise.resolve([]),
       getProductsByCollectionSlug(collection.slug),
       getLiveSiblingCollections(collection.siblingSlugs ?? []),
@@ -116,7 +116,7 @@ async function CollectionPageContent({
     <CollectionView
       collection={collection}
       parentCollection={parentCollection}
-      childCollections={childCollections}
+      childCollectionCards={childCollectionCards}
       siblingCollections={siblingCollections}
       products={products}
     />

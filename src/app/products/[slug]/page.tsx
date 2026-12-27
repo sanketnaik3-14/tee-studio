@@ -145,11 +145,15 @@ async function ProductPageContent({
       itemCondition: "https://schema.org/NewCondition",
       url: `${SITE_URL}/products/${product.slug}`,
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating,
-      reviewCount: product.reviewCount,
-    },
+    ...(product.reviewCount > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: product.rating,
+            reviewCount: product.reviewCount,
+          },
+        }
+      : {}),
   };
 
   const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, "\\u003c");

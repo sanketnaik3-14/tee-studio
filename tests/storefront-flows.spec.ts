@@ -75,9 +75,12 @@ test.describe("Storefront E2E Flows", () => {
     for (const route of [
       "/",
       "/collections",
+      "/shop",
       "/collections/bookish-shirts",
       "/products/point-pleasant-mothman-field-guide-tee",
       "/products/sunday-pour-over-paperback-tee",
+      "/contact",
+      "/track-order",
     ]) {
       const response = await page.goto(route, { waitUntil: "load" });
       expect(response?.status()).toBe(200);
@@ -126,18 +129,90 @@ test.describe("Storefront E2E Flows", () => {
     expect(issues).toEqual([]);
   });
 
-  test("Homepage Format pill navigates to /collections?format=... with active pill", async ({
+  test("Homepage 6-band visual cards navigate to /shop?format= and /shop?color=", async ({
     page,
   }) => {
     const issues = attachConsoleGuards(page);
 
     await page.goto("/", { waitUntil: "load" });
-    await page.getByRole("link", { name: "Graphic Only", exact: true }).click();
-    await page.waitForURL(/\/collections\?format=graphic_only/);
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Browse by Category" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Shop by Print Format" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Shop by Vibe" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Shop by Shirt Color" })
+    ).toBeVisible();
 
-    expect(page.url()).not.toContain("/collections/bookish-shirts");
+    await page
+      .getByRole("link", { name: /Graphic Only/i })
+      .first()
+      .click();
+    await page.waitForURL(/\/shop\?format=graphic_only/);
     await expect(
       page.getByText("Format: Graphic Only").locator("visible=true").first()
+    ).toBeVisible();
+
+    await page.goto("/", { waitUntil: "load" });
+    await page
+      .locator("#blank-standard")
+      .getByRole("link", { name: /Forest Green/i })
+      .click();
+    await page.waitForURL(/\/shop\?color=forest-green/);
+    await expect(
+      page.getByText("Color: Forest Green").locator("visible=true").first()
+    ).toBeVisible();
+
+    expect(issues).toEqual([]);
+  });
+
+  test("/collections visual directory omits product grid and /shop supports Category filter", async ({
+    page,
+    isMobile,
+  }) => {
+    const issues = attachConsoleGuards(page);
+
+    await page.goto("/collections", { waitUntil: "load" });
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Browse by Category" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", {
+        level: 2,
+        name: "Curated Collections Directory",
+      })
+    ).toBeVisible();
+    // Visual directory must NOT render an Add/Product Grid sort control
+    await expect(page.locator("#collection-sort-select")).toHaveCount(0);
+
+    await page
+      .getByRole("link", { name: /Shop All Designs/i })
+      .click();
+    await page.waitForURL(/\/shop/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Shop All Tees" })
+    ).toBeVisible();
+
+    if (isMobile) {
+      await page.getByRole("button", { name: /^Filters/i }).click();
+      const drawer = page.getByRole("dialog");
+      await expect(drawer).toBeVisible();
+      await drawer.getByLabel("Hobbies").click();
+      await drawer.getByRole("button", { name: /Show \d+ Designs/i }).click();
+    } else {
+      const sidebar = page.getByRole("complementary", {
+        name: "Filter collection",
+      });
+      await sidebar.getByLabel("Hobbies").click();
+    }
+
+    await page.waitForURL(/\/shop\?category=hobbies/);
+    await expect(
+      page.getByText("Category: Hobbies").locator("visible=true").first()
     ).toBeVisible();
 
     expect(issues).toEqual([]);
@@ -275,6 +350,27 @@ test.describe("Storefront E2E Flows", () => {
       })
       .click();
     await expect(reopenedDrawer).toContainText("Your bag is empty");
+
+    // Close empty cart drawer, then confirm 60/40 Specs card and Write a Review modal
+    await page.keyboard.press("Escape");
+    await expect(reopenedDrawer).toBeHidden();
+
+    await expect(
+      page.getByRole("heading", {
+        level: 2,
+        name: /Garment & Print Specifications/i,
+      })
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Write a Review" }).first().click();
+    const reviewDialog = page.locator("dialog[open]");
+    await expect(reviewDialog).toBeVisible();
+    await expect(
+      reviewDialog.getByRole("heading", { name: "Write a Review" })
+    ).toBeVisible();
+    await reviewDialog
+      .getByRole("button", { name: "Close review form" })
+      .click();
+    await expect(reviewDialog).toBeHidden();
 
     expect(issues).toEqual([]);
   });
