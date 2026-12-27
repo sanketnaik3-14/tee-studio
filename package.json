@@ -10,6 +10,7 @@
     "db:push": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs push",
     "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
     "db:embed": "tsx --env-file=.env.local scripts/embed-catalog.ts",
+    "printify:check": "tsx --env-file=.env.local scripts/check-printify.ts",
     "test:e2e": "playwright test",
     "test:e2e:desktop": "playwright test --project=desktop",
     "test:e2e:mobile": "playwright test --project=mobile",

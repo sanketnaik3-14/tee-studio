@@ -32,11 +32,11 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
   ),
   title: {
-    default: "Field & Press Studio — Original Illustrated Tees, Curated by Niche",
+    default: "Field & Press Studio — Original Graphic Tees, Curated by Theme",
     template: "%s — Field & Press Studio",
   },
   description:
-    "Small-batch original illustrated tees created with independent printmakers and screen-printed in the US on garment-dyed 240 GSM combed cotton.",
+    "Curated original graphic tees printed to order in the US with water-based DTG inks on garment-dyed 6.1 oz (207 GSM) ring-spun US cotton (Comfort Colors 1717).",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

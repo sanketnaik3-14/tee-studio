@@ -1,10 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DESIGN_FORMAT_OPTIONS, MOOD_OPTIONS } from "@/lib/catalog-types";
-import { getFlagshipCollections } from "@/lib/catalog";
+import { getFlagshipCollections, getParentHubs } from "@/lib/catalog";
 
 export default async function HomePage() {
-  const flagships = await getFlagshipCollections();
+  const [flagships, categories] = await Promise.all([
+    getFlagshipCollections(),
+    getParentHubs(),
+  ]);
 
   return (
     <>
@@ -16,18 +19,18 @@ export default async function HomePage() {
             <div className="lg:col-span-5 flex flex-col gap-6">
               <div className="flex flex-col gap-4">
                 <span className="font-label text-label-sm uppercase text-tertiary">
-                  INDEPENDENT PRINT STUDIO · HEAVYWEIGHT 240 GSM COTTON
+                  CURATED PRINT STUDIO · 6.1 OZ GARMENT-DYED US COTTON
                 </span>
 
                 <h1 className="font-headline text-headline-display-mobile lg:text-headline-display text-on-surface text-balance">
-                  Original Illustrated Tees, Curated by Niche
+                  Original Graphic Tees, Curated by Theme
                 </h1>
 
                 <p className="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
-                  Every edition features small-batch original artwork created
-                  with independent illustrators, never stock clip art. Each
-                  piece is screen-printed in the US on garment-dyed 240 GSM
-                  combed cotton built to soften with every wash.
+                  Original studio artwork curated across focused themes—never
+                  generic stock clip art. Each tee is printed to order in the US
+                  with water-based DTG inks on garment-dyed 6.1 oz (207 GSM)
+                  ring-spun US cotton (Comfort Colors 1717).
                 </p>
               </div>
 
@@ -36,14 +39,14 @@ export default async function HomePage() {
                   href="/collections"
                   className="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-tertiary hover:text-on-tertiary px-6 py-3.5 rounded-sm font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  Explore All Themes
+                  Browse All Collections
                 </Link>
 
                 <Link
-                  href="/#blank-standard"
+                  href="/size-guide"
                   className="inline-flex items-center justify-center bg-surface-card text-on-surface border border-border hover:border-primary hover:bg-surface-alt px-6 py-3.5 rounded-sm font-label text-label-md uppercase tracking-wider transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  Our Fabric Standard
+                  Size &amp; Fabric Guide
                 </Link>
               </div>
             </div>
@@ -91,16 +94,60 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Flagship Collections Section (Curated Exhibitions) */}
+      {/* Compact Shop by Category Strip (Level 1 Categories) */}
+      <section
+        aria-label="Shop by Category"
+        className="border-b border-border bg-surface-alt"
+      >
+        <div className="mx-auto max-w-studio px-4 lg:px-6 py-6">
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-2">
+                <h2 className="font-headline text-headline-md text-on-surface">
+                  Shop by Category
+                </h2>
+                <span className="font-label text-label-sm uppercase text-on-surface-muted">
+                  {categories.length} Categories
+                </span>
+              </div>
+              <Link
+                href="/collections"
+                className="font-label text-label-sm uppercase text-on-surface-muted hover:text-tertiary transition-colors duration-state-change"
+              >
+                Shop All →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+              {categories.map((category) => (
+                <Link
+                  key={category.id}
+                  href={`/collections/${category.slug}`}
+                  className="group flex items-center justify-between gap-2 rounded-sm border border-border bg-surface-card px-3 py-2.5 transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <span className="font-body text-body-sm font-medium text-on-surface group-hover:text-tertiary transition-colors duration-state-change truncate">
+                    {category.navLabel ?? category.name}
+                  </span>
+                  <span className="font-label text-label-sm tabular-nums text-on-surface-muted shrink-0">
+                    {category.displayCount ?? 6}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Collections Section (Level 2 Collections) */}
       <section id="collections" className="bg-surface">
         <div className="mx-auto max-w-studio px-4 lg:px-6 py-10 lg:py-16">
           <div className="flex flex-wrap items-baseline justify-between gap-4 mb-10">
             <div className="flex flex-col gap-1">
               <span className="font-label text-label-sm uppercase text-on-surface-muted">
-                Curated Exhibitions
+                Curated Collections
               </span>
               <h2 className="font-headline text-headline-lg text-on-surface">
-                Flagship Collections
+                Featured Collections
               </h2>
             </div>
 
@@ -108,7 +155,7 @@ export default async function HomePage() {
               href="/collections"
               className="font-label text-label-md uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change"
             >
-              Browse 100+ Niche Themes →
+              Browse All Collections →
             </Link>
           </div>
 
@@ -147,19 +194,19 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Browse by Design Format & Vibe Strip */}
+      {/* Filter by Print Style & Vibe Strip */}
       <section
-        aria-label="Browse by Design Format and Vibe"
+        aria-label="Filter by Print Style and Vibe"
         className="bg-surface-alt border-y border-border"
       >
         <div className="mx-auto max-w-studio px-4 lg:px-6 py-10">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col gap-1 shrink-0">
               <h2 className="font-headline text-headline-md text-on-surface">
-                Browse by Format &amp; Vibe
+                Filter by Print Style &amp; Vibe
               </h2>
               <p className="font-body text-body-sm text-on-surface-muted">
-                Filter across all 100+ niches in one tap.
+                Filter across every collection in one tap.
               </p>
             </div>
 
@@ -214,37 +261,37 @@ export default async function HomePage() {
                 01 · The Blank Standard
               </span>
               <h3 className="font-headline text-headline-md text-on-surface">
-                240 GSM Combed Cotton
+                6.1 oz Garment-Dyed US Cotton
               </h3>
               <p className="font-body text-body-sm text-on-surface-muted">
-                Pre-shrunk relaxed &amp; boxy fits cut from substantial
-                garment-dyed jersey.
+                Comfort Colors 1717 (207 GSM) pre-shrunk ring-spun cotton with a
+                relaxed unisex fit and soft broken-in feel.
               </p>
             </div>
 
             <div className="py-4 md:py-2 md:px-10 flex flex-col gap-1">
               <span className="font-label text-label-sm uppercase text-tertiary">
-                02 · Print Craft
+                02 · US Print &amp; Dispatch
               </span>
               <h3 className="font-headline text-headline-md text-on-surface">
-                Transparent US Printing
+                Water-Based US DTG Print
               </h3>
               <p className="font-body text-body-sm text-on-surface-muted">
-                Made to order in small runs, with real delivery dates shown
-                before checkout.
+                Made to order in the US (2–5 biz days production + 3–5 biz days
+                US transit; $4.95 flat or free over $50).
               </p>
             </div>
 
             <div className="py-4 md:py-2 md:pl-10 flex flex-col gap-1">
               <span className="font-label text-label-sm uppercase text-tertiary">
-                03 · Fit Guarantee
+                03 · Quality Guarantee
               </span>
               <h3 className="font-headline text-headline-md text-on-surface">
-                30-Day Hassle-Free Exchanges
+                30-Day Print &amp; Quality Guarantee
               </h3>
               <p className="font-body text-body-sm text-on-surface-muted">
-                Easy fit swaps with prepaid return labels and zero restocking
-                fees.
+                Free replacement or full refund on any misprint, damage, or
+                defect within 30 days of delivery.
               </p>
             </div>
           </div>

@@ -142,13 +142,13 @@ export function ProductDetailView({
         </div>
       </section>
 
-      {/* Structured Editorial Details Section */}
+      {/* 4-Part "Soul + Proof" Editorial Details Section */}
       <section className="bg-surface border-b border-border">
         <div className="mx-auto max-w-studio px-4 lg:px-6 py-10 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             <div className="flex flex-col gap-2">
               <span className="font-label text-label-sm uppercase text-tertiary">
-                01 · The Design Concept
+                01 · The Story &amp; Inspiration
               </span>
               <h2 className="font-headline text-headline-md text-on-surface">
                 {product.designConceptHeading}
@@ -160,7 +160,21 @@ export function ProductDetailView({
 
             <div className="flex flex-col gap-2">
               <span className="font-label text-label-sm uppercase text-tertiary">
-                02 · Who It&apos;s For &amp; Fit
+                02 · How It Looks &amp; Feels
+              </span>
+              <h2 className="font-headline text-headline-md text-on-surface">
+                {product.lookAndFeelHeading ??
+                  "Garment-Dyed 6.1 oz Cotton & Matte Water-Based Ink"}
+              </h2>
+              <p className="font-body text-body-md text-on-surface-muted text-pretty">
+                {product.lookAndFeelBody ??
+                  "Printed to order in the US on 6.1 oz (207 GSM) ring-spun US cotton (Comfort Colors 1717) with matte water-based DTG inks that settle into the cotton weave rather than sitting heavy on top."}
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-2 pt-6 lg:pt-8 border-t border-border">
+              <span className="font-label text-label-sm uppercase text-tertiary">
+                03 · Who It&apos;s For &amp; Styling
               </span>
               <h2 className="font-headline text-headline-md text-on-surface">
                 {product.whoItsForHeading}
@@ -170,35 +184,35 @@ export function ProductDetailView({
               </p>
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 pt-6 lg:pt-8 border-t border-border">
               <span className="font-label text-label-sm uppercase text-tertiary">
-                03 · Garment Specs &amp; Care
+                04 · Garment Specs &amp; Care
               </span>
               <h2 className="font-headline text-headline-md text-on-surface">
-                Technical Blank Specification
+                Comfort Colors 1717 Blank Specification
               </h2>
               <dl className="border-t border-border divide-y divide-border font-body text-body-sm">
-                <div className="py-2 grid grid-cols-2 gap-2">
+                <div className="py-2 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2">
                   <dt className="text-on-surface-muted">Fabric Weight</dt>
-                  <dd className="text-on-surface font-semibold">
+                  <dd className="sm:col-span-2 text-on-surface font-semibold">
                     {product.specs.fabricWeight}
                   </dd>
                 </div>
-                <div className="py-2 grid grid-cols-2 gap-2">
+                <div className="py-2 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2">
                   <dt className="text-on-surface-muted">Silhouette</dt>
-                  <dd className="text-on-surface font-semibold">
+                  <dd className="sm:col-span-2 text-on-surface font-semibold">
                     {product.specs.silhouette}
                   </dd>
                 </div>
-                <div className="py-2 grid grid-cols-2 gap-2">
+                <div className="py-2 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2">
                   <dt className="text-on-surface-muted">Print Method</dt>
-                  <dd className="text-on-surface font-semibold">
+                  <dd className="sm:col-span-2 text-on-surface font-semibold">
                     {product.specs.printMethod}
                   </dd>
                 </div>
-                <div className="py-2 grid grid-cols-2 gap-2">
+                <div className="py-2 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2">
                   <dt className="text-on-surface-muted">Care</dt>
-                  <dd className="text-on-surface font-semibold">
+                  <dd className="sm:col-span-2 text-on-surface font-semibold">
                     {product.specs.care}
                   </dd>
                 </div>

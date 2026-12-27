@@ -14,20 +14,20 @@ import {
 } from "@/lib/catalog";
 
 export const metadata: Metadata = {
-  title: "All Niche Themes & Collections",
+  title: "Shop All Graphic Tees & Collections",
   description:
-    "Browse all 7 subject hubs and small-batch graphic tee collections printed on 240 GSM combed cotton.",
+    "Browse all categories and curated graphic tee collections printed to order in the US on 6.1 oz (207 GSM) garment-dyed Comfort Colors 1717 cotton.",
 };
 
 const ALL_THEMES_COLLECTION: CollectionRecord = {
   id: "col-all",
   slug: "all",
-  name: "All Studio Editions",
+  name: "Shop All Editions",
   parentId: null,
   status: "live",
-  tagline: "Filter across every niche collection in one view",
+  tagline: "Filter across every collection in one tap",
   description:
-    "Explore small-batch original illustrations across Bookish Shirts, Western Graphic Tees, Mothman & Cryptids, Outdoors, and Food & Drink—all printed in the US on 240 GSM combed cotton.",
+    "Explore original studio artwork across Bookish Shirts, Western Graphic Tees, Mothman & Cryptids, Outdoors, and Food & Drink—all printed to order in the US with water-based DTG inks on 6.1 oz (207 GSM) ring-spun US cotton.",
   heroImage: "/images/demo/hero-bookshop-forest.webp",
   heroAlt: "Field and Press Studio illustrated tees",
   faqs: DEFAULT_COLLECTION_FAQS,
@@ -42,16 +42,16 @@ export default async function AllCollectionsPage() {
 
   return (
     <>
-      {/* Subject Hubs Directory Strip */}
+      {/* Categories Directory Strip */}
       <section className="border-b border-border bg-surface-alt">
         <div className="mx-auto max-w-studio px-4 lg:px-6 py-8 flex flex-col gap-4">
           <div className="flex items-baseline justify-between gap-4">
             <div>
               <span className="font-label text-label-sm uppercase text-tertiary">
-                {hubs.length} Subject Hubs
+                Categories
               </span>
               <h2 className="font-headline text-headline-md text-on-surface">
-                Browse by Subject Hub
+                Browse by Category
               </h2>
             </div>
           </div>

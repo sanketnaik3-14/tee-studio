@@ -193,6 +193,8 @@ async function hydrateProducts(rows: ProductRow[]): Promise<ProductRecord[]> {
       fitConsensus: row.fitConsensus,
       designConceptHeading: row.designConceptHeading,
       designConceptBody: row.designConceptBody,
+      lookAndFeelHeading: row.lookAndFeelHeading ?? undefined,
+      lookAndFeelBody: row.lookAndFeelBody ?? undefined,
       whoItsForHeading: row.whoItsForHeading,
       whoItsForBody: row.whoItsForBody,
       specs: row.specsJson,
@@ -318,6 +320,17 @@ export async function getParentCollection(
   if (!collection.parentId) return undefined;
   const live = await getLiveCollectionsWithCounts();
   return live.find((c) => c.id === collection.parentId);
+}
+
+export async function getLiveChildCollections(
+  parentId: string
+): Promise<CollectionRecord[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const live = await getLiveCollectionsWithCounts();
+  return live.filter((c) => c.parentId === parentId);
 }
 
 export async function getLiveSiblingCollections(

@@ -61,7 +61,7 @@ export async function GET() {
   <channel>
     <title>Field &amp; Press Studio — Product Feed</title>
     <link>${escapeXml(SITE_URL)}</link>
-    <description>Original small-batch illustrated tees printed on 240 GSM combed cotton.</description>
+    <description>Original curated graphic tees printed to order in the US with water-based DTG inks on 6.1 oz (207 GSM) garment-dyed ring-spun US cotton (Comfort Colors 1717).</description>
 ${itemsXml}
   </channel>
 </rss>`;

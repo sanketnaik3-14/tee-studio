@@ -32,7 +32,7 @@ export const SEED_COLLECTIONS: (CollectionRecord & {
     sortOrder: 1,
     tagline: "Bookish, analog craft, studio pastimes & quiet clubs",
     description:
-      "Original small-batch tees celebrating indie bookstores, tabletop clubs, botanical study, and slow weekend crafts on 240 GSM garment-dyed cotton.",
+      "Original studio graphic tees celebrating indie bookstores, tabletop clubs, botanical study, and slow weekend crafts on 6.1 oz (207 GSM) garment-dyed Comfort Colors 1717 US cotton.",
     heroImage: "/images/demo/collection-bookish-oatmeal.webp",
     heroAlt:
       "Model wearing an oatmeal botanical bookshop graphic tee near wooden bookshelves",
@@ -155,7 +155,7 @@ export const SEED_COLLECTIONS: (CollectionRecord & {
     sortOrder: 10,
     tagline: "Botanical, fantasy & indie bookstore art",
     description:
-      "Every edition features original botanical and literary illustration created with independent printmakers for indie bookstore regulars and fantasy readers. Screen-printed in small batches on garment-dyed 240 GSM combed cotton.",
+      "Every edition features curated original botanical and literary illustration designed for indie bookstore regulars and fantasy readers. Printed to order in the US with water-based DTG inks on garment-dyed 6.1 oz (207 GSM) ring-spun US cotton.",
     heroImage: "/images/demo/collection-bookish-oatmeal.webp",
     heroAlt:
       "Model wearing an oatmeal botanical bookshop graphic tee near wooden bookshelves",
@@ -204,7 +204,7 @@ export const SEED_COLLECTIONS: (CollectionRecord & {
     sortOrder: 11,
     tagline: "Desert Americana & vintage rodeo prints",
     description:
-      "Sun-faded heavyweight tees inspired by mid-century desert rodeo broadsides, canyon trail markers, and Southwest folklore engravings. Screen-printed in small runs on 240 GSM combed cotton.",
+      "Sun-faded heavyweight tees inspired by mid-century desert rodeo broadsides, canyon trail markers, and Southwest folklore engravings. Printed to order in the US with water-based DTG inks on 6.1 oz (207 GSM) ring-spun US cotton.",
     heroImage: "/images/demo/collection-western-rodeo.webp",
     heroAlt:
       "Model wearing a terracotta desert Americana vintage rodeo graphic tee in golden-hour light",
@@ -300,17 +300,19 @@ export const SEED_COLLECTIONS: (CollectionRecord & {
 ];
 
 const DEFAULT_SPECS_BOXY: ProductSpecs = {
-  fabricWeight: "240 GSM 100% Ring-Spun Combed Cotton",
-  silhouette: "Garment-Dyed Boxy Fit",
-  printMethod: "Water-Based DTG Print",
-  care: "Pre-Shrunk · Wash Cold Inside Out",
+  fabricWeight:
+    "6.1 oz (207 GSM) 100% Ring-Spun US Cotton (Comfort Colors 1717)",
+  silhouette: "Garment-Dyed Relaxed Unisex",
+  printMethod: "Water-Based US DTG Print",
+  care: "Cold wash max 30°C/90°F inside out · No bleach · Tumble dry low · Do not dry-clean",
 };
 
 const DEFAULT_SPECS_RELAXED: ProductSpecs = {
-  fabricWeight: "240 GSM 100% Ring-Spun Combed Cotton",
+  fabricWeight:
+    "6.1 oz (207 GSM) 100% Ring-Spun US Cotton (Comfort Colors 1717)",
   silhouette: "Garment-Dyed Relaxed Unisex",
-  printMethod: "Water-Based Screen Print",
-  care: "Pre-Shrunk · Wash Cold Inside Out",
+  printMethod: "Water-Based US DTG Print",
+  care: "Cold wash max 30°C/90°F inside out · No bleach · Tumble dry low · Do not dry-clean",
 };
 
 const MOTHMAN_REVIEWS: ProductReview[] = [
@@ -323,7 +325,7 @@ const MOTHMAN_REVIEWS: ProductReview[] = [
     fitLabel: "Size L · Boxy Fit",
     rating: 5,
     quote:
-      "The 240 GSM cotton has real heft without feeling stiff, and the linocut Mothman print looks like an actual field-guide etching up close.",
+      "The 6.1 oz Comfort Colors cotton has real heft without feeling stiff, and the linocut Mothman print looks like an actual field-guide etching up close.",
     photoSrc: "/images/demo/collection-mothman-slate.webp",
     photoAlt: "Customer Hannah R. wearing the heavyweight field guide tee outdoors",
     verified: true,
@@ -354,7 +356,7 @@ const BOOKISH_REVIEWS: ProductReview[] = [
     fitLabel: "Size M · True to Size",
     rating: 5,
     quote:
-      "Wore this to our Sunday book club and three people asked which indie press printed it. Substantial 240 GSM jersey with zero plastic feel.",
+      "Wore this to our Sunday book club and three people asked where I found it. Substantial garment-dyed cotton jersey with zero plastic feel.",
     photoSrc: "/images/demo/collection-bookish-oatmeal.webp",
     photoAlt: "Customer Claire M. wearing a bookish graphic tee near bookshelves",
     verified: true,
@@ -385,7 +387,7 @@ const WESTERN_OUTDOORS_REVIEWS: ProductReview[] = [
     fitLabel: "Size M · Boxy Fit",
     rating: 5,
     quote:
-      "The sun-washed garment dye looks vintage right out of the kraft paper wrap, and the heavyweight drape sits cleanly at the hip.",
+      "The sun-washed garment dye looks lived-in right out of the package, and the heavyweight drape sits cleanly at the hip.",
     photoSrc: "/images/demo/collection-western-rodeo.webp",
     photoAlt: "Customer Elena S. wearing a terracotta Western graphic tee outdoors",
     verified: true,
@@ -420,7 +422,7 @@ function makeEditorialGallery(
     },
     {
       src: "/images/demo/macro-water-based-ink.webp",
-      alt: "Close-up macro photograph of matte water-based chest print ink texture on 240 GSM combed cotton",
+      alt: "Close-up macro photograph of matte water-based DTG chest print ink texture on 6.1 oz ring-spun US cotton",
       kind: "macro",
     },
     {
@@ -450,7 +452,7 @@ function makeMothmanLoopGallery(
     },
     {
       src: "/images/demo/macro-water-based-ink.webp",
-      alt: "Close-up macro photograph of matte water-based chest print ink texture on 240 GSM combed cotton",
+      alt: "Close-up macro photograph of matte water-based DTG chest print ink texture on 6.1 oz ring-spun US cotton",
       kind: "macro",
     },
     {
@@ -470,7 +472,7 @@ export const SEED_PRODUCTS: (ProductRecord & {
     slug: "point-pleasant-mothman-field-guide-tee",
     title: "Point Pleasant Mothman Field Guide Tee",
     gmcTitle:
-      "Point Pleasant Mothman Field Guide Graphic Tee — 240 GSM Heavyweight Cotton",
+      "Point Pleasant Mothman Field Guide Graphic Tee — Comfort Colors 1717 Heavyweight Cotton",
     priceCents: 3200,
     primaryCollectionSlug: "mothman-shirts",
     collectionSlugs: ["mothman-shirts", "folklore-art", "outdoors", "animals"],
@@ -486,7 +488,7 @@ export const SEED_PRODUCTS: (ProductRecord & {
       "Model outdoors near misty pine trees wearing a washed-charcoal heavyweight tee with a cream linocut Mothman field-guide illustration",
     hoverImage: "/images/demo/macro-water-based-ink.webp",
     hoverImageAlt:
-      "Close-up macro photograph of matte water-based chest print ink texture on 240 GSM combed cotton",
+      "Close-up macro photograph of matte water-based DTG chest print ink texture on 6.1 oz ring-spun US cotton",
     gallery: makeMothmanLoopGallery(
       "/images/demo/mothman-pdp-model.webp",
       "Model outdoors near misty pine trees wearing a washed-charcoal heavyweight tee with a cream linocut Mothman field-guide illustration",
@@ -499,10 +501,13 @@ export const SEED_PRODUCTS: (ProductRecord & {
     fitConsensus: "True to Size",
     designConceptHeading: "Field Notes from Point Pleasant",
     designConceptBody:
-      "Inspired by 1960s West Virginia state-park trail pamphlets and regional natural-history plates. Our illustrator carved the original Mothman specimen study using fine linocut engraving linework before transferring it to screen. Every detail—from wing venation to the Silver Bridge horizon—is rendered in matte archival cream ink.",
+      "Inspired by 1960s West Virginia state-park trail pamphlets and regional natural-history plates. Our studio developed this Mothman specimen study using crisp linocut engraving linework—from wing venation to the Silver Bridge horizon—rendered in matte archival cream ink.",
+    lookAndFeelHeading: "Matte Archival Ink on Garment-Dyed Cotton",
+    lookAndFeelBody:
+      "Printed on the Comfort Colors 1717 6.1 oz (207 GSM) ring-spun US cotton blank, the pigment-dyed charcoal fabric already has a softly lived-in grain before its first wash. Water-based US DTG ink settles flat into the weave with zero glossy plastic stiffness, framed by a structured double-needle collar that stays flat.",
     whoItsForHeading: "Built for Lore Fans & Trail Days",
     whoItsForBody:
-      "Designed for Appalachian cryptid lore enthusiasts, weekend hikers, and collectors of substantial vintage-weight tees. The boxy garment-dyed silhouette sits cleanly at the hip with a structured ribbed collar that never bacon-necks. Size up one if you prefer an oversized drape.",
+      "Designed for Appalachian cryptid lore enthusiasts, weekend hikers, and collectors of substantial vintage-weight tees. The relaxed unisex Comfort Colors silhouette sits cleanly at the hip—true to size for everyday wear, or size up one for an oversized layered drape.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: MOTHMAN_REVIEWS,
     similarSlugs: [
@@ -545,9 +550,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Nocturnal Stacks & Lunar Botanicals",
     designConceptBody:
       "Drawn in fine stipple and woodblock crosshatching, this lunar apothecary bookshop plate pairs stacked leatherbound folios with pressed nightshade and crescent phases.",
+    lookAndFeelHeading: "Soft Pigment-Dyed Hand & Breathable Print",
+    lookAndFeelBody:
+      "Our Comfort Colors 1717 6.1 oz (207 GSM) ring-spun US cotton gives Washed Black a muted charcoal depth rather than harsh jet black. The water-based US DTG graphic feels matte and breathable against the chest, with twill-taped neck seams that soften even further over cold washes.",
     whoItsForHeading: "For Fantasy Readers & Late-Night Browsers",
     whoItsForBody:
-      "Cut from 240 GSM garment-dyed combed cotton with a relaxed dropped shoulder that layers cleanly under tweed, denim, or cardigan sleeves.",
+      "Cut in a relaxed unisex silhouette that layers cleanly under tweed, denim, or cardigan sleeves. True to size for a tailored casual look, or go one size up for a slouchy reading-chair fit.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -590,9 +598,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Herbarium Bookmarks",
     designConceptBody:
       "An archival botanical illustration of woodland maidenhair ferns and eucalyptus sprigs pressed between clothbound first editions.",
+    lookAndFeelHeading: "Sun-Warm Cream Jersey with Soft Botanical Ink",
+    lookAndFeelBody:
+      "Garment-dyed 6.1 oz (207 GSM) ring-spun US cotton gives this Warm Cream tee substantial opacity without bulk. Matte water-based olive and charcoal DTG inks sink cleanly into the cotton grain so the fern linework stays crisp and pliable.",
     whoItsForHeading: "For Quiet Weekends & Plant-Filled Shelves",
     whoItsForBody:
-      "Our Relaxed Unisex 240 GSM jersey gives a clean, non-boxy drape with breathable water-based olive and sage inks.",
+      "Easy relaxed unisex drape that pairs effortlessly with linen trousers, denim, or overalls. Great as a thoughtful gift for greenhouse regulars and weekend bookstore browsers.",
     specs: DEFAULT_SPECS_RELAXED,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -628,7 +639,7 @@ export const SEED_PRODUCTS: (ProductRecord & {
     primaryImage: "/images/demo/bookish-quiet-readers.webp",
     primaryImageAlt: "Model wearing Quiet Readers Club Woodblock Tee in Forest Green",
     hoverImage: "/images/demo/macro-water-based-ink.webp",
-    hoverImageAlt: "Close-up of water-based screen print ink texture",
+    hoverImageAlt: "Close-up of water-based DTG print ink texture",
     gallery: makeEditorialGallery(
       "/images/demo/bookish-quiet-readers.webp",
       "Model wearing Quiet Readers Club Woodblock Tee in Forest Green",
@@ -641,9 +652,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Carved Linoleum Emblem",
     designConceptBody:
       "Hand-carved botanical owl framing around an open hardcover volume, printed in warm unbleached cream ink on deep forest jersey.",
+    lookAndFeelHeading: "Dense Forest Dye & Crisp Ribbed Neckband",
+    lookAndFeelBody:
+      "Built on the Comfort Colors 1717 6.1 oz (207 GSM) US cotton blank, the deep forest dye softens gently along the double-needle hems after washing. Water-based DTG cream ink sits flat with a quiet gallery finish and zero plastisol sheen.",
     whoItsForHeading: "For Silent Book Clubs & Library Regulars",
     whoItsForBody:
-      "Heavyweight 240 GSM cotton with a thick 1-inch ribbed collar engineered to keep its shape wash after wash.",
+      "Relaxed unisex proportions with a sturdy ribbed collar engineered to hold its shape through seasons of weekend reading and bookstore errands.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -686,9 +700,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Illuminated Marginalia Plate",
     designConceptBody:
       "Drawn from archival scholar notebooks and medieval flora illustrations, printed in warm bone ink on garment-dyed deep navy.",
+    lookAndFeelHeading: "Broken-In Navy Cotton with Matte Bone Ink",
+    lookAndFeelBody:
+      "The 6.1 oz (207 GSM) ring-spun US cotton blank is pigment-dyed in rich weathered navy for a soft, broken-in hand from day one. Fine marginalia lines are applied via water-based US DTG so the chest stays airy and flexible.",
     whoItsForHeading: "For Pencil-in-Hand Annotators",
     whoItsForBody:
-      "Pre-shrunk boxy heavyweight blank with breathable ink that softens into a vintage studio tee.",
+      "A clean relaxed unisex tee ideal for studio workdays, coffee-shop writing sessions, or gifting to literature friends. Size up for an oversized sweater-layering drape.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -731,9 +748,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Victorian Glasshouse Architecture",
     designConceptBody:
       "Architectural line illustration of an ironwork glass conservatory brimming with potted palms and rare botanical reference volumes.",
+    lookAndFeelHeading: "Earthy Terracotta Wash & Fine Architectural Linework",
+    lookAndFeelBody:
+      "Garment-dyed in warm terracotta rust on 6.1 oz (207 GSM) Comfort Colors 1717 ring-spun US cotton, this blank carries subtle seam highs and lows right out of the mailer. Water-based DTG printing keeps every delicate ironwork pane breathable and matte.",
     whoItsForHeading: "For Greenhouse Visitors & Garden Readers",
     whoItsForBody:
-      "Garment-dyed in warm terracotta rust on our 240 GSM Relaxed Unisex blank for effortless daily wear.",
+      "Relaxed unisex fit that styles cleanly with indigo denim, canvas chore jackets, or summer shorts—true to size with a comfortable shoulder line.",
     specs: DEFAULT_SPECS_RELAXED,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -776,9 +796,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Corner Storefront in Drizzle",
     designConceptBody:
       "A nostalgic two-tone print of a glowing neighborhood bookshop awning, rain-slicked cobblestones, and a hot cup of coffee waiting inside.",
+    lookAndFeelHeading: "Substantial 6.1 oz Drape & Velvet-Matte Print",
+    lookAndFeelBody:
+      "Printed in the US with water-based DTG inks on garment-dyed Comfort Colors 1717 cotton, the storefront graphic settles seamlessly into the washed-black knit without heavy cracking. Expect a structured collar and softly tumbled ring-spun feel.",
     whoItsForHeading: "For Indie Bookstore Loyalists",
     whoItsForBody:
-      "Printed on our structured Boxy Heavyweight 240 GSM blank in washed black.",
+      "Easy relaxed unisex silhouette made for rainy Saturday walks, independent roasteries, and layering beneath flannel or wool overshirts.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -809,22 +832,25 @@ export const SEED_PRODUCTS: (ProductRecord & {
     primaryImageAlt:
       "Person wearing a forest-green illustrated bookshop graphic tee in warm window light",
     hoverImage: "/images/demo/macro-water-based-ink.webp",
-    hoverImageAlt: "Water-based screen print ink texture on cotton",
+    hoverImageAlt: "Water-based DTG print ink texture on cotton",
     gallery: makeEditorialGallery(
       "/images/demo/hero-bookshop-forest.webp",
       "Person wearing a forest-green illustrated bookshop graphic tee in warm window light",
-      'Model is 5\'9" wearing size L (Boxy Fit)'
+      'Model is 5\'9" wearing size L (Relaxed Unisex)'
     ),
-    modelNote: 'Model is 5\'9" wearing size L (Boxy Fit)',
+    modelNote: 'Model is 5\'9" wearing size L (Relaxed Unisex)',
     rating: 4.9,
     reviewCount: 31,
     fitConsensus: "True to Size",
     designConceptHeading: "Edition 014 · The Wilderness Bookshop",
     designConceptBody:
       "Our flagship Edition 014 print pairs hand-lettered serif typography with native Pacific flora for readers who pack paperbacks on every trip.",
+    lookAndFeelHeading: "Forest Pigment Dye & Crisp Matte Typography",
+    lookAndFeelBody:
+      "Cut from 6.1 oz (207 GSM) ring-spun US cotton (Comfort Colors 1717), the deep forest wash has a softly broken-in texture straight out of the parcel. Water-based US DTG inks bond into the yarn for a breathable matte finish that holds fine botanical stems wash after wash.",
     whoItsForHeading: "For Trail Readers & Bookshop Hunters",
     whoItsForBody:
-      "Garment-dyed forest green 240 GSM cotton with a soft matte hand feel from day one.",
+      "A relaxed unisex staple that transitions from weekend cabin trips to neighborhood bookshops. Fits true to size; size up one for a looser camp-shirt drape.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -855,22 +881,25 @@ export const SEED_PRODUCTS: (ProductRecord & {
     primaryImageAlt:
       "Model wearing an oatmeal botanical bookshop graphic tee near wooden bookshelves",
     hoverImage: "/images/demo/macro-water-based-ink.webp",
-    hoverImageAlt: "Close-up of ink texture on 240 GSM jersey",
+    hoverImageAlt: "Close-up of ink texture on 6.1 oz US cotton jersey",
     gallery: makeEditorialGallery(
       "/images/demo/collection-bookish-oatmeal.webp",
       "Model wearing an oatmeal botanical bookshop graphic tee near wooden bookshelves",
-      'Model is 5\'7" wearing size M (Boxy Fit)'
+      'Model is 5\'7" wearing size M (Relaxed Unisex)'
     ),
-    modelNote: 'Model is 5\'7" wearing size M (Boxy Fit)',
+    modelNote: 'Model is 5\'7" wearing size M (Relaxed Unisex)',
     rating: 4.9,
     reviewCount: 16,
     fitConsensus: "True to Size",
     designConceptHeading: "Archival Reading Room Plate",
     designConceptBody:
       "Inspired by vintage museum botanical folios, featuring hand-set Latin plant names beneath a blooming hardcover stack.",
+    lookAndFeelHeading: "Warm Cream 6.1 oz Cotton & Soft Earth-Tone Ink",
+    lookAndFeelBody:
+      "Comfort Colors 1717 garment-dyed 100% ring-spun US cotton gives this oatmeal cream tee heavyweight opacity and a smooth, dry hand. Matte water-based DTG inks soak cleanly into the surface with zero heavy vinyl layer.",
     whoItsForHeading: "For Botanical Collectors & Book Lovers",
     whoItsForBody:
-      "Warm cream 240 GSM combed jersey with crisp earth-tone water-based inks.",
+      "Relaxed unisex drape designed for museum afternoons, farmer's markets, and gifting to bookish friends. True to size with a sturdy ribbed neck.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -913,9 +942,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Morning Roast & Last Chapters",
     designConceptBody:
       "Retro 1970s neighborhood espresso bar typography paired with a steaming ceramic demitasse and dog-eared paperback.",
+    lookAndFeelHeading: "Softly Tumbled Cream Jersey & Matte Cafe Ink",
+    lookAndFeelBody:
+      "Printed on 6.1 oz (207 GSM) Comfort Colors 1717 ring-spun US cotton, the warm cream fabric feels substantial yet breathable through morning commutes. Water-based US DTG inks deliver crisp espresso-brown lettering with a vintage worn-in softness.",
     whoItsForHeading: "For Cafe Table Readers",
     whoItsForBody:
-      "Heavyweight garment-dyed cream blank built for cool morning walks to the roastery.",
+      "Easy relaxed unisex silhouette ideal for cool morning walks to the roastery or gifting to home-brew regulars.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -958,9 +990,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Archival Bookplate Engraving",
     designConceptBody:
       "Modeled after 19th-century Ex Libris bookplates with ornate serif banners and hand-cut gothic filigree.",
+    lookAndFeelHeading: "Weathered Black Cotton & Fine Cream Linework",
+    lookAndFeelBody:
+      "Garment-dyed Comfort Colors 1717 6.1 oz (207 GSM) ring-spun US cotton pairs a faded charcoal-black ground with matte archival cream water-based DTG ink. The structured double-needle collar and hem keep their crisp line through repeated cold washes.",
     whoItsForHeading: "For High-Fantasy Collectors",
     whoItsForBody:
-      "Substantial 240 GSM washed-black blank with soft archival cream print.",
+      "Relaxed unisex fit that layers easily under utility jackets or knitwear—fits true to size, or size up one for a dramatic oversized silhouette.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -991,7 +1026,7 @@ export const SEED_PRODUCTS: (ProductRecord & {
     primaryImageAlt:
       "Model wearing Sunday Pour-Over and Paperback Tee in Washed Black",
     hoverImage: "/images/demo/macro-water-based-ink.webp",
-    hoverImageAlt: "Close-up of water-based screen print ink",
+    hoverImageAlt: "Close-up of water-based DTG print ink",
     gallery: makeEditorialGallery(
       "/images/demo/bookish-rainy-bookshop.webp",
       "Model wearing Sunday Pour-Over and Paperback Tee in Washed Black",
@@ -1004,9 +1039,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Slow Brew Ritual Plate",
     designConceptBody:
       "Botanical coffee cherry branch paired with a gooseneck kettle diagram and understated editorial captions.",
+    lookAndFeelHeading: "Mid-Heavy 6.1 oz Jersey with Breathable Ink",
+    lookAndFeelBody:
+      "Built on Comfort Colors 1717 garment-dyed 100% ring-spun US cotton, this tee has a reassuringly solid drape without trapping heat. Water-based US DTG ink keeps the kettle line art matte and flexible across the chest.",
     whoItsForHeading: "For Slow Sunday Mornings",
     whoItsForBody:
-      "Relaxed Unisex 240 GSM combed cotton cut for an easy everyday silhouette.",
+      "Relaxed unisex fit crafted for slow-bar weekends, neighborhood bakery runs, and coffee-loving gift lists.",
     specs: DEFAULT_SPECS_RELAXED,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -1037,22 +1075,25 @@ export const SEED_PRODUCTS: (ProductRecord & {
     primaryImageAlt:
       "Model wearing Currently Between Chapters typographic tee in Washed Black",
     hoverImage: "/images/demo/mothman-pdp-collar-detail.webp",
-    hoverImageAlt: "Flat-lay collar detail of 240 GSM combed cotton blank",
+    hoverImageAlt: "Flat-lay collar detail of 6.1 oz ring-spun US cotton blank",
     gallery: makeEditorialGallery(
       "/images/demo/bookish-annotated-margins.webp",
       "Model wearing Currently Between Chapters typographic tee in Washed Black",
-      'Model is 5\'9" wearing size L (Boxy Fit)'
+      'Model is 5\'9" wearing size L (Relaxed Unisex)'
     ),
-    modelNote: 'Model is 5\'9" wearing size L (Boxy Fit)',
+    modelNote: 'Model is 5\'9" wearing size L (Relaxed Unisex)',
     rating: 4.8,
     reviewCount: 13,
     fitConsensus: "True to Size",
     designConceptHeading: "Letterpress Type Specimen",
     designConceptBody:
       "Clean editorial serif typography set like a vintage publisher colophon—minimal, dry-humored, and zero loud clip art.",
+    lookAndFeelHeading: "Soft Pigment-Dyed Black & Sharp Serif Print",
+    lookAndFeelBody:
+      "Comfort Colors 1717 6.1 oz (207 GSM) ring-spun US cotton gives this minimalist typographic tee a weighty, structured drape. Matte water-based US DTG ink prints clean letterforms directly into the weave without rubbery buildup.",
     whoItsForHeading: "For Minimalist Readers",
     whoItsForBody:
-      "Cut in our heavyweight Boxy Fit with a structured ribbed neckband.",
+      "Relaxed unisex silhouette with a structured ribbed neckband that pairs neatly with dark denim, chinos, or blazers.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -1096,9 +1137,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Archival Colophon Typography",
     designConceptBody:
       "Typeset in classic book-press proportions with tiny dagger and pilcrow editorial marks.",
+    lookAndFeelHeading: "Substantial 6.1 oz Ring-Spun Knit & Matte Ink",
+    lookAndFeelBody:
+      "Garment-dyed 6.1 oz (207 GSM) US cotton (Comfort Colors 1717) arrives pre-shrunk and softly tumbled so it feels like a longtime favorite on day one. Water-based DTG ink holds crisp serif punctuation without cracking.",
     whoItsForHeading: "For Editors, Writers & Footnote Enthusiasts",
     whoItsForBody:
-      "Garment-dyed 240 GSM combed cotton with breathable water-based ink.",
+      "An understated relaxed unisex tee suited for newsrooms, campus libraries, and literary gift exchanges.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -1140,10 +1184,13 @@ export const SEED_PRODUCTS: (ProductRecord & {
     fitConsensus: "True to Size",
     designConceptHeading: "Late-Night Cafe Typography",
     designConceptBody:
-      "Crisp editorial book-jacket lettering inspired by pocket penguin editions and midnight diner menus.",
+      "Crisp editorial book-jacket lettering inspired by pocket editions and midnight diner menus.",
+    lookAndFeelHeading: "Lived-In Garment-Dyed Feel & Soft Matte Print",
+    lookAndFeelBody:
+      "Printed in the US on 6.1 oz (207 GSM) ring-spun Comfort Colors 1717 cotton, this tee balances sturdy structure at the collar with soft comfort across the shoulders. Water-based DTG ink stays breathable and supple.",
     whoItsForHeading: "For Unapologetic Night Readers",
     whoItsForBody:
-      "Pre-shrunk Relaxed Unisex 240 GSM cotton built for all-day comfort.",
+      "Pre-shrunk relaxed unisex fit built for late-night reading marathons and early-morning espresso runs.",
     specs: DEFAULT_SPECS_RELAXED,
     reviews: BOOKISH_REVIEWS,
     similarSlugs: [
@@ -1186,9 +1233,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Cascade Range Specimen Study",
     designConceptBody:
       "Hand-drawn Douglas fir canopy framing a classic Pacific Northwest field-survey emblem in cream water-based ink.",
+    lookAndFeelHeading: "Deep Forest Wash & Crisp Field-Guide Ink",
+    lookAndFeelBody:
+      "Garment-dyed Comfort Colors 1717 6.1 oz (207 GSM) ring-spun US cotton delivers a weathered evergreen tone and sturdy shoulder seam. Matte water-based US DTG ink settles cleanly into the weave for trail-ready breathability.",
     whoItsForHeading: "For Rainy Trail Walkers & Lore Buffs",
     whoItsForBody:
-      "Garment-dyed 240 GSM forest green blank that pairs naturally with trail boots and flannel.",
+      "Relaxed unisex silhouette that pairs naturally with hiking boots, canvas pants, and unbuttoned flannel. True to size, or size up for a roomier camp fit.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: WESTERN_OUTDOORS_REVIEWS,
     similarSlugs: [
@@ -1230,9 +1280,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Sierra Nevada Conifer Plate",
     designConceptBody:
       "Carved Ponderosa pine silhouettes and granite cliffs inspired by 1930s National Park trail guidebooks.",
+    lookAndFeelHeading: "Opaque Warm Cream Cotton & Matte Pine Ink",
+    lookAndFeelBody:
+      "The 6.1 oz (207 GSM) Comfort Colors 1717 US cotton blank provides dependable drape and opacity in Warm Cream without feeling stiff. Water-based DTG printing keeps every needle and cliff ridge crisp and touch-soft.",
     whoItsForHeading: "For Backcountry Campers & Park Visitors",
     whoItsForBody:
-      "Soft pre-shrunk 240 GSM Warm Cream combed cotton printed in deep pine ink.",
+      "Easy relaxed unisex proportions ideal for road trips, trailheads, and national-park collectors.",
     specs: DEFAULT_SPECS_RELAXED,
     reviews: WESTERN_OUTDOORS_REVIEWS,
     similarSlugs: [
@@ -1280,9 +1333,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Blue Ridge Luna Moth Study",
     designConceptBody:
       "Entomology-grade illustration of the Appalachian Luna Moth flanked by woodland fern fronds and trail elevation notes.",
+    lookAndFeelHeading: "Weathered Navy Dye & Archival Cream DTG Print",
+    lookAndFeelBody:
+      "Printed to order in the US on 6.1 oz (207 GSM) garment-dyed Comfort Colors 1717 ring-spun cotton, the soft matte cream ink lets delicate wing shading show through with zero plastic stiffness and a durable ribbed neckband.",
     whoItsForHeading: "For Naturalists & Appalachian Hikers",
     whoItsForBody:
-      "Garment-dyed navy 240 GSM Boxy Heavyweight tee with breathable matte cream ink.",
+      "Relaxed unisex fit crafted for day hikes, botanical gardens, and natural-history fans who prefer substantial cotton.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: WESTERN_OUTDOORS_REVIEWS,
     similarSlugs: [
@@ -1317,22 +1373,25 @@ export const SEED_PRODUCTS: (ProductRecord & {
     primaryImage: "/images/demo/similar-desert-jackalope.webp",
     primaryImageAlt: "Model wearing Desert Jackalope Engraving Tee in Rust",
     hoverImage: "/images/demo/macro-water-based-ink.webp",
-    hoverImageAlt: "Close-up of screen print ink texture",
+    hoverImageAlt: "Close-up of water-based DTG print ink texture",
     gallery: makeEditorialGallery(
       "/images/demo/similar-desert-jackalope.webp",
       "Model wearing Desert Jackalope Engraving Tee in Rust",
-      'Model is 5\'8" wearing size M (Boxy Fit)'
+      'Model is 5\'8" wearing size M (Relaxed Unisex)'
     ),
-    modelNote: 'Model is 5\'8" wearing size M (Boxy Fit)',
+    modelNote: 'Model is 5\'8" wearing size M (Relaxed Unisex)',
     rating: 4.9,
     reviewCount: 14,
     fitConsensus: "True to Size",
     designConceptHeading: "High-Desert Mythical Plate",
     designConceptBody:
       "Vintage Western broadside engraving of the elusive desert jackalope surrounded by prickly pear and mesa silhouettes.",
+    lookAndFeelHeading: "Sun-Washed Terracotta Cotton & Soft Matte Print",
+    lookAndFeelBody:
+      "Comfort Colors 1717 garment-dyed 6.1 oz (207 GSM) ring-spun US cotton gives this rust blank a warm, sun-cured finish right out of the package. Water-based US DTG cream ink sits flush in the cotton fibers for breathable comfort in desert heat.",
     whoItsForHeading: "For Southwest Road-Trippers & Folklore Fans",
     whoItsForBody:
-      "Sun-washed terracotta rust 240 GSM combed cotton with soft cream ink.",
+      "Relaxed unisex silhouette that pairs effortlessly with washed denim, suede boots, or canvas shorts.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: WESTERN_OUTDOORS_REVIEWS,
     similarSlugs: [
@@ -1362,22 +1421,25 @@ export const SEED_PRODUCTS: (ProductRecord & {
     primaryImageAlt:
       "Model wearing a terracotta desert Americana vintage rodeo graphic tee in golden-hour light",
     hoverImage: "/images/demo/macro-water-based-ink.webp",
-    hoverImageAlt: "Close-up of water-based ink on 240 GSM jersey",
+    hoverImageAlt: "Close-up of water-based DTG ink on 6.1 oz US cotton jersey",
     gallery: makeEditorialGallery(
       "/images/demo/collection-western-rodeo.webp",
       "Model wearing a terracotta desert Americana vintage rodeo graphic tee in golden-hour light",
-      'Model is 5\'8" wearing size M (Boxy Fit)'
+      'Model is 5\'8" wearing size M (Relaxed Unisex)'
     ),
-    modelNote: 'Model is 5\'8" wearing size M (Boxy Fit)',
+    modelNote: 'Model is 5\'8" wearing size M (Relaxed Unisex)',
     rating: 4.9,
     reviewCount: 27,
     fitConsensus: "True to Size",
     designConceptHeading: "1974 Canyon Rodeo Poster",
     designConceptBody:
       "Hand-lettered desert Americana poster artwork inspired by mid-century Southwest county fair broadsides.",
+    lookAndFeelHeading: "Vintage-Dyed 6.1 oz Jersey & Sun-Softened Ink",
+    lookAndFeelBody:
+      "Garment-dyed in sun-baked terracotta on 6.1 oz (207 GSM) Comfort Colors 1717 ring-spun US cotton, this tee already carries the supple drape of a thrift-store grail. Water-based DTG ink keeps the poster typography matte and pliable.",
     whoItsForHeading: "For Vintage Americana & Desert Collectors",
     whoItsForBody:
-      "Garment-dyed terracotta 240 GSM cotton with a sun-softened matte finish.",
+      "Relaxed unisex cut built for concerts, road trips, and layering under denim jackets—true to size with a comfortable hip length.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: WESTERN_OUTDOORS_REVIEWS,
     similarSlugs: [
@@ -1426,9 +1488,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Misty Hollow Herbarium",
     designConceptBody:
       "Woodblock nocturnal moth illustration set over mountain ferns and weathered field-station typography.",
+    lookAndFeelHeading: "Slate-Charcoal Garment Dye & Structured Collar",
+    lookAndFeelBody:
+      "Built on 6.1 oz (207 GSM) Comfort Colors 1717 ring-spun US cotton, the pigment-dyed slate charcoal tone highlights crisp cream water-based DTG linework with zero glossy film. Twill neck taping and double-needle hems resist warping.",
     whoItsForHeading: "For Folklore Collectors & Forest Walkers",
     whoItsForBody:
-      "Substantial 240 GSM slate-charcoal jersey built for year-round layering.",
+      "Substantial relaxed unisex jersey built for year-round layering under flannels, hoodies, or waxed field coats.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: MOTHMAN_REVIEWS,
     similarSlugs: [
@@ -1470,9 +1535,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Sonoran Flora Field Plate",
     designConceptBody:
       "Architectural saguaro and desert ironwood engraving inspired by botanical desert surveys.",
+    lookAndFeelHeading: "Breathable 6.1 oz US Cotton & Matte Desert Ink",
+    lookAndFeelBody:
+      "Comfort Colors 1717 garment-dyed ring-spun US cotton balances substantial 6.1 oz (207 GSM) weight with open-weave breathability. Water-based US DTG inks sink cleanly into the Warm Cream knit with no sticky chest feel.",
     whoItsForHeading: "For Desert Hikers & Southwest Travelers",
     whoItsForBody:
-      "Breathable 240 GSM combed cotton with soft water-based desert inks.",
+      "Easy relaxed unisex silhouette made for warm-weather trails, roadside stops, and desert botanical fans.",
     specs: DEFAULT_SPECS_RELAXED,
     reviews: WESTERN_OUTDOORS_REVIEWS,
     similarSlugs: [
@@ -1514,9 +1582,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Vintage Trailhead Crest",
     designConceptBody:
       "Classic Western letterpress badge with canyon sun rays and arched wood-type lettering.",
+    lookAndFeelHeading: "Washed-Black Pigment Dye & Matte Lettering",
+    lookAndFeelBody:
+      "Printed in the US on 6.1 oz (207 GSM) Comfort Colors 1717 ring-spun cotton, the washed-black blank offers an effortless vintage hand feel and structured collar. Water-based DTG ink maintains crisp wood-type edges without cracking.",
     whoItsForHeading: "For Heritage Americana Enthusiasts",
     whoItsForBody:
-      "Heavyweight Boxy Fit 240 GSM combed jersey with zero plastic sheen.",
+      "Relaxed unisex fit that styles cleanly on its own or tucked with a leather belt—fits true to size.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: WESTERN_OUTDOORS_REVIEWS,
     similarSlugs: [
@@ -1558,9 +1629,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "Highway Outpost Lettering",
     designConceptBody:
       "Minimalist desert motel and national-monument signage lettering printed in warm parchment ink.",
+    lookAndFeelHeading: "Sun-Faded Rust Cotton & Soft Water-Based Print",
+    lookAndFeelBody:
+      "Garment-dyed 6.1 oz (207 GSM) Comfort Colors 1717 ring-spun US cotton softens gracefully over years of wear while holding a clean collar line. Matte parchment water-based DTG ink keeps the typography quiet and breathable.",
     whoItsForHeading: "For Minimalist Road-Trippers",
     whoItsForBody:
-      "Garment-dyed rust cotton that softens gracefully over years of wear.",
+      "Relaxed unisex cut built for long highway drives, desert motels, and understated everyday wear.",
     specs: DEFAULT_SPECS_RELAXED,
     reviews: WESTERN_OUTDOORS_REVIEWS,
     similarSlugs: [
@@ -1602,9 +1676,12 @@ export const SEED_PRODUCTS: (ProductRecord & {
     designConceptHeading: "1966 Twilight Silhouette",
     designConceptBody:
       "Wordless linocut study of an Appalachian suspension bridge beneath a winged shadow—subtle enough for everyday wear.",
+    lookAndFeelHeading: "Dense 6.1 oz Washed Black & Zero-Shine DTG Ink",
+    lookAndFeelBody:
+      "Comfort Colors 1717 6.1 oz (207 GSM) garment-dyed US cotton anchors the moody bridge engraving with a broken-in hand feel and structured ribbed neckband. Matte water-based US DTG ink stays soft and breathable from the first wear.",
     whoItsForHeading: "For Subtle Cryptid Enthusiasts",
     whoItsForBody:
-      "Heavyweight 240 GSM combed cotton with zero plastisol stiffness.",
+      "Relaxed unisex silhouette tailored for fans of quiet, wordless folklore art—true to size, or size up one for a looser fit.",
     specs: DEFAULT_SPECS_BOXY,
     reviews: MOTHMAN_REVIEWS,
     similarSlugs: [

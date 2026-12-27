@@ -31,6 +31,18 @@ test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
       )
     ).toBe(true);
 
+    for (const staticPath of [
+      "/size-guide",
+      "/shipping",
+      "/returns",
+      "/about",
+      "/contact",
+      "/privacy",
+      "/terms",
+    ]) {
+      expect(locs.some((u) => u.endsWith(staticPath))).toBe(true);
+    }
+
     for (const draftSlug of [
       "mahjong-shirts",
       "birding-shirts",
@@ -136,6 +148,27 @@ test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
       "/collections/bookish-shirts?format=graphic_only&color=forest-green"
     );
     expect(filteredRes.status()).toBe(200);
+
+    // Parent category page renders Level 2 child collections strip
+    const hobbiesRes = await request.get("/collections/hobbies");
+    expect(hobbiesRes.status()).toBe(200);
+    const hobbiesHtml = await hobbiesRes.text();
+    expect(hobbiesHtml).toContain("Collections in Hobbies &amp; Craft");
+    expect(hobbiesHtml).toContain("Bookish Shirts");
+
+    // All 7 static info & policy pages return HTTP 200
+    for (const infoRoute of [
+      "/size-guide",
+      "/shipping",
+      "/returns",
+      "/about",
+      "/contact",
+      "/privacy",
+      "/terms",
+    ]) {
+      const res = await request.get(infoRoute);
+      expect(res.status()).toBe(200);
+    }
 
     // Draft collection & missing slugs must return real HTTP 404 with branded UI
     for (const missingRoute of [

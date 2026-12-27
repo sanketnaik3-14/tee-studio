@@ -146,8 +146,8 @@ export function CartDrawer() {
                   Your bag is empty
                 </p>
                 <p className="font-body text-body-sm text-on-surface-muted">
-                  Explore small-batch illustrated tees printed on 240 GSM combed
-                  cotton.
+                  Explore original graphic tees printed to order in the US on
+                  6.1 oz garment-dyed Comfort Colors 1717 cotton.
                 </p>
               </div>
               <Link
@@ -316,7 +316,7 @@ export function CartDrawer() {
             </div>
 
             <p className="text-center font-body text-body-sm text-on-surface-muted">
-              30-day easy returns &amp; free size exchanges
+              30-Day Print &amp; Quality Guarantee · US printed to order
             </p>
           </div>
         )}

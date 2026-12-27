@@ -119,6 +119,8 @@ export interface ProductRecord {
   fitConsensus: "Runs Small" | "True to Size" | "Runs Large";
   designConceptHeading: string;
   designConceptBody: string;
+  lookAndFeelHeading?: string;
+  lookAndFeelBody?: string;
   whoItsForHeading: string;
   whoItsForBody: string;
   specs: ProductSpecs;
@@ -167,8 +169,8 @@ export interface SubjectHubNavItem {
 }
 
 /**
- * Single source of truth for top-level Subject Hub navigation
- * shared across Header and /collections.
+ * Single source of truth for top-level Category navigation
+ * shared across Header, Homepage, and /collections.
  */
 export const SUBJECT_HUB_NAV: readonly SubjectHubNavItem[] = [
   {
@@ -220,21 +222,23 @@ export const STANDARD_SHIPPING_CENTS = 495;
 
 export const ALL_SIZES: SizeCode[] = ["S", "M", "L", "XL", "2XL"];
 
+export const COMFORT_COLORS_1717_MEASUREMENTS: SizeMeasurement[] = [
+  { size: "S", chestIn: '18.25"', chestCm: 46, lengthIn: '26.62"', lengthCm: 68 },
+  { size: "M", chestIn: '20.25"', chestCm: 51, lengthIn: '28.00"', lengthCm: 71 },
+  { size: "L", chestIn: '22.00"', chestCm: 56, lengthIn: '29.37"', lengthCm: 75 },
+  { size: "XL", chestIn: '24.00"', chestCm: 61, lengthIn: '30.75"', lengthCm: 78 },
+  { size: "2XL", chestIn: '26.00"', chestCm: 66, lengthIn: '31.62"', lengthCm: 80 },
+];
+
+export const GARMENT_CARE_SUMMARY =
+  "Cold wash max 30°C/90°F inside out · No bleach · Tumble dry low · Do not dry-clean";
+
+export const GARMENT_TOLERANCE_NOTE =
+  "Measurements are flat garment dimensions for Comfort Colors 1717 relaxed unisex tees (allow ±1.5\" standard garment-dyed production tolerance).";
+
 export const SIZE_GUIDE_MEASUREMENTS: Record<BlankFit, SizeMeasurement[]> = {
-  "boxy-heavyweight": [
-    { size: "S", chestIn: '20.5"', chestCm: 52, lengthIn: '27.5"', lengthCm: 70 },
-    { size: "M", chestIn: '22.0"', chestCm: 56, lengthIn: '28.5"', lengthCm: 72 },
-    { size: "L", chestIn: '23.5"', chestCm: 60, lengthIn: '29.5"', lengthCm: 75 },
-    { size: "XL", chestIn: '25.0"', chestCm: 64, lengthIn: '30.5"', lengthCm: 77 },
-    { size: "2XL", chestIn: '26.5"', chestCm: 67, lengthIn: '31.5"', lengthCm: 80 },
-  ],
-  "relaxed-unisex": [
-    { size: "S", chestIn: '19.5"', chestCm: 50, lengthIn: '27.0"', lengthCm: 69 },
-    { size: "M", chestIn: '21.0"', chestCm: 53, lengthIn: '28.0"', lengthCm: 71 },
-    { size: "L", chestIn: '22.5"', chestCm: 57, lengthIn: '29.0"', lengthCm: 74 },
-    { size: "XL", chestIn: '24.0"', chestCm: 61, lengthIn: '30.0"', lengthCm: 76 },
-    { size: "2XL", chestIn: '25.5"', chestCm: 65, lengthIn: '31.0"', lengthCm: 79 },
-  ],
+  "boxy-heavyweight": COMFORT_COLORS_1717_MEASUREMENTS,
+  "relaxed-unisex": COMFORT_COLORS_1717_MEASUREMENTS,
 };
 
 export const COLOR_SWATCHES: Record<ShirtColorFamily, ColorSwatchMeta> = {
@@ -297,21 +301,21 @@ export const COLLECTION_FILTER_COLORS: ShirtColorFamily[] = [
 export const DEFAULT_COLLECTION_FAQS: CollectionFaq[] = [
   {
     id: "faq-fit",
-    question: "How do your heavyweight tees fit?",
+    question: "How do your Comfort Colors 1717 heavyweight tees fit?",
     answer:
-      "Our 240 GSM combed cotton blanks are pre-shrunk and cut in either a slightly dropped-shoulder Boxy Heavyweight fit or a classic Relaxed Unisex silhouette. Both run true to size; size up only if you prefer an oversized drape.",
+      "Every edition is printed on 6.1 oz (207 GSM) garment-dyed 100% ring-spun US cotton (Comfort Colors 1717) with a relaxed unisex silhouette. Tees are pre-shrunk and run true to size; size up one if you prefer a roomier, oversized drape (allow ±1.5\" standard garment-dyed tolerance).",
   },
   {
     id: "faq-print",
-    question: "Will the graphic print crack after washing?",
+    question: "How does the water-based DTG print hold up after washing?",
     answer:
-      "No. We cure water-based screen-print inks directly into the cotton fibers rather than sitting heavy plastic on top, so the artwork stays breathable and softens naturally over years of cold-water washes.",
+      "We print each shirt to order in the US using matte water-based DTG inks that bond directly into the cotton fibers without heavy plastic shine. Cold wash (max 30°C/90°F) inside out, use no bleach, tumble dry low, and do not dry-clean to keep the print crisp.",
   },
   {
     id: "faq-gift",
-    question: "Do you offer gift-ready packaging for group gifts or clubs?",
+    question: "What is your shipping timeline and quality guarantee?",
     answer:
-      "Yes. Every order ships wrapped in archival kraft tissue with a studio edition card—zero price tags inside—and you can add a printed gift note at checkout.",
+      "Each tee is printed to order in the US (2–5 business days production plus 3–5 business days standard US transit; $4.95 flat or free over $50). Every order is backed by our 30-Day Print & Quality Guarantee—if an item arrives damaged, misprinted, or defective, we replace or refund it free of charge.",
   },
 ];
 

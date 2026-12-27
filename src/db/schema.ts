@@ -91,6 +91,8 @@ export const products = pgTable(
       .default("True to Size"),
     designConceptHeading: text("design_concept_heading").notNull(),
     designConceptBody: text("design_concept_body").notNull(),
+    lookAndFeelHeading: text("look_and_feel_heading"),
+    lookAndFeelBody: text("look_and_feel_body"),
     whoItsForHeading: text("who_its_for_heading").notNull(),
     whoItsForBody: text("who_its_for_body").notNull(),
     specsJson: jsonb("specs_json").$type<ProductSpecs>().notNull(),

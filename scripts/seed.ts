@@ -149,7 +149,9 @@ async function main() {
     id: prod.id,
     slug: prod.slug,
     title: prod.title,
-    gmcTitle: prod.gmcTitle ?? `${prod.title} — 240 GSM Heavyweight Cotton`,
+    gmcTitle:
+      prod.gmcTitle ??
+      `${prod.title} — Comfort Colors 1717 6.1 oz Garment-Dyed US Cotton`,
     priceCents: prod.priceCents,
     primaryCollectionSlug: prod.primaryCollectionSlug,
     subThemeSlug: prod.subThemeSlug ?? null,
@@ -170,6 +172,8 @@ async function main() {
     fitConsensus: prod.fitConsensus,
     designConceptHeading: prod.designConceptHeading,
     designConceptBody: prod.designConceptBody,
+    lookAndFeelHeading: prod.lookAndFeelHeading ?? null,
+    lookAndFeelBody: prod.lookAndFeelBody ?? null,
     whoItsForHeading: prod.whoItsForHeading,
     whoItsForBody: prod.whoItsForBody,
     specsJson: prod.specs,
@@ -208,6 +212,8 @@ async function main() {
         fitConsensus: sql`excluded.fit_consensus`,
         designConceptHeading: sql`excluded.design_concept_heading`,
         designConceptBody: sql`excluded.design_concept_body`,
+        lookAndFeelHeading: sql`excluded.look_and_feel_heading`,
+        lookAndFeelBody: sql`excluded.look_and_feel_body`,
         whoItsForHeading: sql`excluded.who_its_for_heading`,
         whoItsForBody: sql`excluded.who_its_for_body`,
         specsJson: sql`excluded.specs_json`,

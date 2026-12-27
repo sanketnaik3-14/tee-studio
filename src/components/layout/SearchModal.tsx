@@ -14,15 +14,15 @@ interface SearchModalProps {
 const POPULAR_THEMES = [
   {
     href: "/collections/bookish-shirts",
-    label: "Bookish Shirts · 14 Designs",
+    label: "Bookish Shirts",
   },
   {
     href: "/collections/western-graphic-tees",
-    label: "Western Graphic Tees · 12 Designs",
+    label: "Western Graphic Tees",
   },
   {
     href: "/collections/mothman-shirts",
-    label: "Mothman & Cryptids · 10 Designs",
+    label: "Mothman & Cryptids",
   },
 ];
 
@@ -132,7 +132,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search Field & Press prints"
-            placeholder="Search 100+ niche themes (e.g. Bookish, Mothman, Rodeo)..."
+            placeholder="Search collections & designs (e.g. Bookish, Mothman, Rodeo)..."
             className="w-full border-none bg-transparent px-3 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-0"
           />
           {query && (

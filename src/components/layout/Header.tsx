@@ -65,7 +65,7 @@ export function Header() {
             </Link>
           </div>
 
-          {/* Center: 7 Top-Level Subject Hubs + All Themes */}
+          {/* Center: 7 Top-Level Categories + Shop All */}
           <nav
             aria-label="Primary Collections"
             className="hidden lg:flex items-center gap-5 xl:gap-6"
@@ -98,7 +98,7 @@ export function Header() {
                   : "text-on-surface hover:text-tertiary"
               }`}
             >
-              All Themes
+              Shop All
             </Link>
           </nav>
 
@@ -142,7 +142,7 @@ export function Header() {
               Field &amp; Press
             </SheetTitle>
             <SheetDescription className="font-label text-label-sm uppercase text-on-surface-muted">
-              Browse Subject Hubs
+              Browse Categories
             </SheetDescription>
           </SheetHeader>
 
@@ -173,34 +173,34 @@ export function Header() {
                   : "font-semibold text-on-surface hover:bg-surface-alt hover:text-tertiary"
               }`}
             >
-              All Themes
+              Shop All
             </Link>
           </nav>
 
           <div className="mt-auto border-t border-border bg-surface-alt p-4 flex flex-col gap-2">
             <span className="font-label text-label-sm uppercase text-on-surface-muted">
-              Flagship Exhibitions
+              Featured Collections
             </span>
             <Link
               href="/collections/bookish-shirts"
               onClick={() => setMobileMenuOpen(false)}
               className="font-body text-body-sm text-on-surface hover:text-tertiary"
             >
-              Bookish Shirts (14)
+              Bookish Shirts
             </Link>
             <Link
               href="/collections/western-graphic-tees"
               onClick={() => setMobileMenuOpen(false)}
               className="font-body text-body-sm text-on-surface hover:text-tertiary"
             >
-              Western Graphic Tees (12)
+              Western Graphic Tees
             </Link>
             <Link
               href="/collections/mothman-shirts"
               onClick={() => setMobileMenuOpen(false)}
               className="font-body text-body-sm text-on-surface hover:text-tertiary"
             >
-              Mothman &amp; Cryptids (10)
+              Mothman &amp; Cryptids
             </Link>
           </div>
         </SheetContent>

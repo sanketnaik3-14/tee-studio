@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeftRight, Truck } from "lucide-react";
+import Link from "next/link";
+import { ShieldCheck, Truck } from "lucide-react";
 import { useEstimatedDeliveryRange } from "@/components/shared/useEstimatedDeliveryRange";
 import {
   COLOR_SWATCHES,
@@ -205,7 +206,7 @@ export function ProductBuyBox({
         </p>
       </div>
 
-      {/* Upfront Shipping & Returns Box */}
+      {/* Upfront Shipping & Quality Guarantee Box */}
       <div className="bg-surface-alt border border-border rounded-sm p-4 flex flex-col gap-2.5">
         <div className="flex items-start gap-2.5">
           <Truck
@@ -221,18 +222,28 @@ export function ProductBuyBox({
               Estimated Delivery:{" "}
               <span className="font-semibold">{estimatedDelivery}</span>{" "}
               <span className="text-on-surface-muted">
-                (Printed to order in the US)
+                (2–5 biz days US print + 3–5 biz days transit)
               </span>
             </p>
           </div>
         </div>
 
-        <div className="pt-2.5 border-t border-border flex items-center gap-2.5 font-body text-body-sm text-on-surface">
-          <ArrowLeftRight
-            className="h-4 w-4 text-on-surface shrink-0"
+        <div className="pt-2.5 border-t border-border flex items-start gap-2.5 font-body text-body-sm text-on-surface">
+          <ShieldCheck
+            className="h-4 w-4 mt-0.5 text-on-surface shrink-0"
             aria-hidden="true"
           />
-          <span>30-Day Easy Returns &amp; Free Size Exchanges</span>
+          <span>
+            <Link
+              href="/returns"
+              className="font-semibold underline underline-offset-4 hover:text-tertiary transition-colors duration-state-change"
+            >
+              30-Day Print &amp; Quality Guarantee
+            </Link>{" "}
+            <span className="text-on-surface-muted">
+              — free replacement or refund on any misprint, damage, or defect.
+            </span>
+          </span>
         </div>
       </div>
     </div>

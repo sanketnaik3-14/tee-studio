@@ -12,14 +12,14 @@ export default function NotFound() {
         </h1>
         <p className="font-body text-body-lg text-on-surface-muted text-pretty">
           The collection or shirt you requested may have been archived, drafted,
-          or moved. Explore our live small-batch exhibitions below.
+          or moved. Explore our live studio collections below.
         </p>
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <Link
             href="/collections"
             className="inline-flex items-center justify-center rounded-sm bg-primary px-6 py-3.5 font-label text-label-md uppercase tracking-wider text-on-primary transition-colors duration-state-change hover:bg-tertiary hover:text-on-tertiary"
           >
-            Browse All Themes
+            Shop All Collections
           </Link>
           <Link
             href="/"

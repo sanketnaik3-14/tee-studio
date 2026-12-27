@@ -6,10 +6,10 @@ export function Footer() {
       <div className="mx-auto max-w-studio px-4 lg:px-6 py-10 lg:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-border">
           <div className="flex flex-col gap-2">
-            <h4 className="font-label text-label-md uppercase text-on-surface">
-              Collections Directory
-            </h4>
-            <ul className="flex flex-col gap-1 font-body text-body-sm text-on-surface-muted">
+            <h2 className="font-label text-label-md uppercase text-on-surface">
+              Shop
+            </h2>
+            <ul className="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-muted">
               <li>
                 <Link
                   href="/collections/bookish-shirts"
@@ -39,111 +39,95 @@ export function Footer() {
                   href="/collections"
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
-                  All 100+ Niche Themes
+                  Shop All
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2">
-            <h4 className="font-label text-label-md uppercase text-on-surface">
-              Fabric &amp; Sizing
-            </h4>
-            <ul className="flex flex-col gap-1 font-body text-body-sm text-on-surface-muted">
+            <h2 className="font-label text-label-md uppercase text-on-surface">
+              Fit &amp; Studio
+            </h2>
+            <ul className="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-muted">
               <li>
                 <Link
-                  href="/#blank-standard"
+                  href="/size-guide"
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
-                  240 GSM Combed Jersey
+                  Size &amp; Fit Guide
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/products/point-pleasant-mothman-field-guide-tee"
+                  href="/size-guide#care"
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
-                  Flat Garment Measurements
+                  Fabric &amp; Print Care
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/collections/bookish-shirts?fit=boxy-heavyweight"
+                  href="/about"
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
-                  Relaxed vs. Boxy Fit Guide
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collections/bookish-shirts#studio-notes"
-                  className="hover:text-tertiary transition-colors duration-state-change"
-                >
-                  Water-Based Ink Care
+                  About the Studio
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2">
-            <h4 className="font-label text-label-md uppercase text-on-surface">
-              Shipping &amp; 30-Day Returns
-            </h4>
-            <ul className="flex flex-col gap-1 font-body text-body-sm text-on-surface-muted">
+            <h2 className="font-label text-label-md uppercase text-on-surface">
+              Customer Care
+            </h2>
+            <ul className="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-muted">
               <li>
                 <Link
-                  href="/#blank-standard"
+                  href="/shipping"
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
-                  US Production &amp; Dispatch
+                  Shipping &amp; Delivery
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/products/point-pleasant-mothman-field-guide-tee"
+                  href="/returns"
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
-                  Estimated Delivery Dates
+                  Returns &amp; Quality Guarantee
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#blank-standard"
+                  href="/contact"
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
-                  30-Day Fit Exchanges
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collections"
-                  className="hover:text-tertiary transition-colors duration-state-change"
-                >
-                  Track an Edition
+                  Contact Us
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="flex flex-col gap-2">
-            <h4 className="font-label text-label-md uppercase text-on-surface">
-              About the Studio
-            </h4>
-            <ul className="flex flex-col gap-1 font-body text-body-sm text-on-surface-muted">
+            <h2 className="font-label text-label-md uppercase text-on-surface">
+              Policies
+            </h2>
+            <ul className="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-muted">
               <li>
                 <Link
-                  href="/collections"
+                  href="/privacy"
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
-                  Independent Illustrators
+                  Privacy Policy
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#blank-standard"
+                  href="/terms"
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
-                  Our Print Studio
+                  Terms of Service
                 </Link>
               </li>
               <li>
@@ -161,7 +145,7 @@ export function Footer() {
         {/* Bottom Bar: Copyright & Express Checkout Trust Strip */}
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="font-body text-body-sm text-on-surface-muted">
-            © 2026 Field &amp; Press Studio. Independent Print Apparel.
+            © 2026 Field &amp; Press Studio. Printed to Order in the US.
           </p>
 
           <div

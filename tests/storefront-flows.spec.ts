@@ -226,9 +226,9 @@ test.describe("Storefront E2E Flows", () => {
     const sizeDialog = page.locator("dialog[open]");
     await expect(sizeDialog).toBeVisible();
     await sizeDialog.getByRole("button", { name: "in", exact: true }).click();
-    await expect(sizeDialog).toContainText('22.0"');
+    await expect(sizeDialog).toContainText('20.25"');
     await sizeDialog.getByRole("button", { name: "cm", exact: true }).click();
-    await expect(sizeDialog).toContainText("56 cm");
+    await expect(sizeDialog).toContainText("51 cm");
     await sizeDialog
       .getByRole("button", { name: "in / cm", exact: true })
       .click();

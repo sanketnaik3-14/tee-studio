@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { X } from "lucide-react";
 import {
+  GARMENT_CARE_SUMMARY,
+  GARMENT_TOLERANCE_NOTE,
   SIZE_GUIDE_MEASUREMENTS,
-  formatBlankFitLabel,
   type BlankFit,
 } from "@/lib/catalog-types";
 
@@ -60,7 +62,7 @@ export function SizeGuideModal({
             id="size-guide-title"
             className="font-headline text-headline-md text-on-surface"
           >
-            {formatBlankFitLabel(blankFit)} Size Guide (in / cm)
+            Comfort Colors 1717 Size Guide (in / cm)
           </h3>
           <button
             type="button"
@@ -139,11 +141,23 @@ export function SizeGuideModal({
           </tbody>
         </table>
 
-        <p className="rounded-sm bg-surface-alt px-3 py-2 font-body text-body-sm text-on-surface-muted">
-          Flat garment measurements taken 1&quot; below the armhole and from top
-          shoulder seam to hem. Pre-shrunk 240 GSM combed cotton runs true to
-          size; size up one for an oversized drape.
-        </p>
+        <div className="rounded-sm bg-surface-alt px-3 py-2.5 font-body text-body-sm text-on-surface-muted flex flex-col gap-1.5">
+          <p>
+            {GARMENT_TOLERANCE_NOTE} Pre-shrunk 6.1 oz (207 GSM) ring-spun US
+            cotton runs true to size; size up one for an oversized drape.
+          </p>
+          <p className="text-on-surface">
+            <strong className="font-semibold">Care:</strong>{" "}
+            {GARMENT_CARE_SUMMARY}.
+          </p>
+          <Link
+            href="/size-guide"
+            onClick={onClose}
+            className="self-start font-label text-label-sm uppercase text-tertiary hover:underline underline-offset-4"
+          >
+            Full Size &amp; Care Guide →
+          </Link>
+        </div>
       </div>
     </dialog>
   );

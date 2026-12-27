@@ -41,6 +41,7 @@ type FilterFacetKey = "subtheme" | "color" | "format" | "style" | "mood" | "fit"
 interface CollectionViewProps {
   collection: CollectionRecord;
   parentCollection?: CollectionRecord;
+  childCollections?: CollectionRecord[];
   siblingCollections: CollectionRecord[];
   products: ProductRecord[];
 }
@@ -62,6 +63,7 @@ function parseListParam<T extends string>(
 export function CollectionView({
   collection,
   parentCollection,
+  childCollections,
   siblingCollections,
   products,
 }: CollectionViewProps) {
@@ -434,7 +436,7 @@ export function CollectionView({
                     href="/collections"
                     className="hover:text-tertiary transition-colors duration-state-change"
                   >
-                    All Themes
+                    Shop All
                   </Link>
                   <span aria-hidden="true">/</span>
                 </>
@@ -458,6 +460,57 @@ export function CollectionView({
               {collection.description}
             </p>
           </div>
+
+          {/* Level 2 Child Collections Strip on Parent Category Pages */}
+          {childCollections && childCollections.length > 0 && (
+            <div
+              className="flex flex-col gap-3 pt-2 border-t border-border"
+              role="region"
+              aria-label={`Collections in ${collection.name}`}
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <h2 className="font-headline text-headline-md text-on-surface">
+                  Collections in {collection.name}
+                </h2>
+                <span className="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">
+                  {childCollections.length}{" "}
+                  {childCollections.length === 1 ? "Collection" : "Collections"}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {childCollections.map((child) => (
+                  <Link
+                    key={child.id}
+                    href={`/collections/${child.slug}`}
+                    className="group flex items-center gap-4 rounded-sm border border-border bg-surface-card p-3 transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-sm border border-border bg-surface-alt">
+                      <Image
+                        src={child.heroImage}
+                        alt={child.heroAlt}
+                        fill
+                        sizes="56px"
+                        className="object-cover transition-transform duration-surface-enter group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="font-headline text-body-md font-semibold text-on-surface group-hover:text-tertiary transition-colors duration-state-change truncate">
+                          {child.name}
+                        </span>
+                        <span className="font-label text-label-sm uppercase text-on-surface-muted tabular-nums shrink-0">
+                          {child.displayCount ?? 6} designs
+                        </span>
+                      </div>
+                      <p className="font-body text-body-sm text-on-surface-muted line-clamp-1">
+                        {child.tagline}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Visual Sub-Theme Strip */}
           {collection.subThemes && collection.subThemes.length > 0 && (
