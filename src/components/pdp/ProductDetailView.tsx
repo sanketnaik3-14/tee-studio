@@ -14,6 +14,7 @@ import {
   COLOR_SWATCHES,
   formatArtStyleLabel,
   formatPrice,
+  getCollectionHref,
   type CollectionRecord,
   type ProductRecord,
   type ShirtColorFamily,
@@ -97,7 +98,7 @@ export function ProductDetailView({
           {parentCollection && (
             <>
               <Link
-                href={`/collections/${parentCollection.slug}`}
+                href={`/categories/${parentCollection.slug}`}
                 className="hover:text-tertiary transition-colors duration-state-change"
               >
                 {parentCollection.name}
@@ -108,7 +109,7 @@ export function ProductDetailView({
           {primaryCollection && (
             <>
               <Link
-                href={`/collections/${primaryCollection.slug}`}
+                href={getCollectionHref(primaryCollection)}
                 className="hover:text-tertiary transition-colors duration-state-change"
               >
                 {primaryCollection.name}
@@ -280,9 +281,11 @@ export function ProductDetailView({
               </h2>
             </div>
             <Link
-              href={`/collections/${
-                primaryCollection?.slug ?? "mothman-shirts"
-              }?style=${product.artStyle}`}
+              href={
+                primaryCollection
+                  ? `${getCollectionHref(primaryCollection)}?style=${product.artStyle}`
+                  : `/shop?style=${product.artStyle}`
+              }
               className="font-label text-label-md uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change"
             >
               View All {artStyleLabel} →

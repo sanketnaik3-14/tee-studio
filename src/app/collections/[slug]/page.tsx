@@ -3,9 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CollectionView } from "@/components/collection/CollectionView";
 import {
-  getCollectionBySlug,
-  getLiveChildCollectionCards,
-  getLiveCollectionsForStaticParams,
+  getChildCollectionBySlug,
+  getLiveChildCollectionsForStaticParams,
   getLiveSiblingCollections,
   getParentCollection,
   getProductsByCollectionSlug,
@@ -13,29 +12,21 @@ import {
 
 interface CollectionPageProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 export async function generateStaticParams() {
-  return getLiveCollectionsForStaticParams();
+  return getLiveChildCollectionsForStaticParams();
 }
 
 export async function generateMetadata({
   params,
-  searchParams,
 }: CollectionPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const collection = await getCollectionBySlug(slug);
+  const collection = await getChildCollectionBySlug(slug);
 
   if (!collection) {
     notFound();
   }
-
-  const resolvedSearch = await searchParams;
-  const filterKeys = ["color", "format", "style", "mood", "fit", "subtheme"];
-  const hasActiveFilters = filterKeys.some((key) =>
-    Boolean(resolvedSearch[key])
-  );
 
   return {
     title: collection.name,
@@ -43,7 +34,6 @@ export async function generateMetadata({
     alternates: {
       canonical: `/collections/${collection.slug}`,
     },
-    ...(hasActiveFilters ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -96,27 +86,22 @@ async function CollectionPageContent({
   paramsPromise: Promise<{ slug: string }>;
 }) {
   const { slug } = await paramsPromise;
-  const collection = await getCollectionBySlug(slug);
+  const collection = await getChildCollectionBySlug(slug);
 
   if (!collection) {
     notFound();
   }
 
-  const [parentCollection, childCollectionCards, products, siblingCollections] =
-    await Promise.all([
-      getParentCollection(collection),
-      collection.parentId === null
-        ? getLiveChildCollectionCards(collection.id)
-        : Promise.resolve([]),
-      getProductsByCollectionSlug(collection.slug),
-      getLiveSiblingCollections(collection.siblingSlugs ?? []),
-    ]);
+  const [parentCollection, products, siblingCollections] = await Promise.all([
+    getParentCollection(collection),
+    getProductsByCollectionSlug(collection.slug),
+    getLiveSiblingCollections(collection.siblingSlugs ?? []),
+  ]);
 
   return (
     <CollectionView
       collection={collection}
       parentCollection={parentCollection}
-      childCollectionCards={childCollectionCards}
       siblingCollections={siblingCollections}
       products={products}
     />

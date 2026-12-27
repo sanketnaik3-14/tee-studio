@@ -12,26 +12,10 @@ export function Footer() {
             <ul className="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-muted">
               <li>
                 <Link
-                  href="/collections/bookish-shirts"
+                  href="/categories"
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
-                  Bookish Shirts
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collections/western-graphic-tees"
-                  className="hover:text-tertiary transition-colors duration-state-change"
-                >
-                  Western Graphic Tees
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/collections/mothman-shirts"
-                  className="hover:text-tertiary transition-colors duration-state-change"
-                >
-                  Mothman &amp; Cryptids
+                  All Categories
                 </Link>
               </li>
               <li>
@@ -40,6 +24,30 @@ export function Footer() {
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
                   All Collections
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/colors"
+                  className="hover:text-tertiary transition-colors duration-state-change"
+                >
+                  Shop by Color
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/moods"
+                  className="hover:text-tertiary transition-colors duration-state-change"
+                >
+                  Shop by Mood
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/styles"
+                  className="hover:text-tertiary transition-colors duration-state-change"
+                >
+                  Shop by Art Style
                 </Link>
               </li>
               <li>

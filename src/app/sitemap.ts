@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getCollectionHref } from "@/lib/catalog-types";
 import {
   getAllActiveProducts,
   getLiveCollectionsWithCounts,
@@ -21,6 +22,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
+      url: `${SITE_URL}/categories`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${SITE_URL}/collections`,
       changeFrequency: "weekly",
       priority: 0.9,
@@ -29,6 +35,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/shop`,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/colors`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/moods`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/styles`,
+      changeFrequency: "weekly",
+      priority: 0.8,
     },
     {
       url: `${SITE_URL}/size-guide`,
@@ -72,13 +93,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const collectionEntries: MetadataRoute.Sitemap = liveCollections.map(
-    (col) => ({
-      url: `${SITE_URL}/collections/${col.slug}`,
+  const categoryAndCollectionEntries: MetadataRoute.Sitemap =
+    liveCollections.map((col) => ({
+      url: `${SITE_URL}${getCollectionHref(col)}`,
       changeFrequency: "weekly",
       priority: col.parentId === null ? 0.85 : 0.8,
-    })
-  );
+    }));
 
   const productEntries: MetadataRoute.Sitemap = activeProducts.map(
     (product) => ({
@@ -89,5 +109,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  return [...staticEntries, ...collectionEntries, ...productEntries];
+  return [
+    ...staticEntries,
+    ...categoryAndCollectionEntries,
+    ...productEntries,
+  ];
 }

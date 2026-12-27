@@ -3,10 +3,14 @@ import { expect, test } from "@playwright/test";
 
 const AXE_ROUTES = [
   "/",
+  "/categories",
+  "/categories/hobbies",
   "/collections",
-  "/shop",
-  "/collections/hobbies",
   "/collections/bookish-shirts",
+  "/colors",
+  "/moods",
+  "/styles",
+  "/shop",
   "/products/point-pleasant-mothman-field-guide-tee",
   "/contact",
   "/track-order",

@@ -4,7 +4,11 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
-import { formatPrice, type SearchResponse } from "@/lib/catalog-types";
+import {
+  formatPrice,
+  getCollectionHref,
+  type SearchResponse,
+} from "@/lib/catalog-types";
 
 interface SearchModalProps {
   open: boolean;
@@ -178,7 +182,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 {results.collections.map((col) => (
                   <Link
                     key={col.id}
-                    href={`/collections/${col.slug}`}
+                    href={getCollectionHref(col)}
                     onClick={onClose}
                     className="group flex items-center justify-between gap-3 rounded-sm border border-border bg-surface p-2 transition-colors duration-state-change hover:border-primary"
                   >

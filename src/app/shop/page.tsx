@@ -11,29 +11,14 @@ import {
   getParentHubs,
 } from "@/lib/catalog";
 
-interface ShopPageProps {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}
-
-export async function generateMetadata({
-  searchParams,
-}: ShopPageProps): Promise<Metadata> {
-  const resolvedSearch = await searchParams;
-  const filterKeys = ["category", "color", "format", "style", "mood", "fit"];
-  const hasActiveFilters = filterKeys.some((key) =>
-    Boolean(resolvedSearch[key])
-  );
-
-  return {
-    title: "Shop All Graphic Tees",
-    description:
-      "Browse every Field & Press Studio tee in one scalable catalog. Filter by category, garment shade, print format, art style, and mood on Comfort Colors 1717 cotton.",
-    alternates: {
-      canonical: "/shop",
-    },
-    ...(hasActiveFilters ? { robots: { index: false, follow: true } } : {}),
-  };
-}
+export const metadata: Metadata = {
+  title: "Shop All Graphic Tees",
+  description:
+    "Browse every Field & Press Studio tee in one scalable catalog. Filter by category, garment shade, print format, art style, and mood on Comfort Colors 1717 cotton.",
+  alternates: {
+    canonical: "/shop",
+  },
+};
 
 const SHOP_ALL_COLLECTION: CollectionRecord = {
   id: "col-all",

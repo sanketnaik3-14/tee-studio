@@ -186,10 +186,10 @@ export default async function HomePage() {
               </h2>
             </div>
             <Link
-              href="/collections"
+              href="/categories"
               className="font-label text-label-md uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change"
             >
-              View Directory →
+              All Categories →
             </Link>
           </div>
 
@@ -197,7 +197,7 @@ export default async function HomePage() {
             {categories.map((cat) => (
               <Link
                 key={cat.id}
-                href={`/collections/${cat.slug}`}
+                href={`/categories/${cat.slug}`}
                 className="group flex flex-col overflow-hidden rounded-sm border border-border bg-surface-card transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary h-full"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-surface-alt">
@@ -356,10 +356,10 @@ export default async function HomePage() {
                 </h2>
               </div>
               <Link
-                href="/shop"
-                className="font-label text-label-sm uppercase text-on-surface-muted hover:text-tertiary transition-colors duration-state-change"
+                href="/moods"
+                className="font-label text-label-sm uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change"
               >
-                All Vibes →
+                Explore All Moods →
               </Link>
             </div>
 
@@ -466,16 +466,24 @@ export default async function HomePage() {
 
             {/* Right Column: Shop by Shirt Color */}
             <div className="lg:col-span-6 flex flex-col gap-5 rounded-sm border border-border bg-surface-card p-6">
-              <div className="flex flex-col gap-1">
-                <span className="font-label text-label-sm uppercase text-tertiary">
-                  Pigment-Dyed Palette
-                </span>
-                <h2 className="font-headline text-headline-lg text-on-surface">
-                  Shop by Shirt Color
-                </h2>
-                <p className="font-body text-body-sm text-on-surface-muted">
-                  Pick a garment-dyed blank shade to filter every matching tee.
-                </p>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="flex flex-col gap-1">
+                  <span className="font-label text-label-sm uppercase text-tertiary">
+                    Pigment-Dyed Palette
+                  </span>
+                  <h2 className="font-headline text-headline-lg text-on-surface">
+                    Shop by Shirt Color
+                  </h2>
+                  <p className="font-body text-body-sm text-on-surface-muted">
+                    Pick a garment-dyed blank shade to filter every matching tee.
+                  </p>
+                </div>
+                <Link
+                  href="/colors"
+                  className="font-label text-label-sm uppercase text-on-surface hover:text-tertiary transition-colors duration-state-change shrink-0"
+                >
+                  Explore All Colors →
+                </Link>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

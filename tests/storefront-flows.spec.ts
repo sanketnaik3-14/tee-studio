@@ -74,7 +74,12 @@ test.describe("Storefront E2E Flows", () => {
 
     for (const route of [
       "/",
+      "/categories",
+      "/categories/hobbies",
       "/collections",
+      "/colors",
+      "/moods",
+      "/styles",
       "/shop",
       "/collections/bookish-shirts",
       "/products/point-pleasant-mothman-field-guide-tee",
@@ -170,23 +175,50 @@ test.describe("Storefront E2E Flows", () => {
     expect(issues).toEqual([]);
   });
 
-  test("/collections visual directory omits product grid and /shop supports Category filter", async ({
+  test("Header categories route to /categories/[slug], /collections directory omits product grid, and /shop supports Category filter", async ({
     page,
     isMobile,
   }) => {
     const issues = attachConsoleGuards(page);
 
+    // 1. Header Category navigation -> /categories/hobbies -> /collections/bookish-shirts
+    await page.goto("/", { waitUntil: "load" });
+    if (isMobile) {
+      await page.getByRole("button", { name: "Open navigation menu" }).click();
+      await page
+        .getByRole("navigation", { name: "Mobile Collections" })
+        .getByRole("link", { name: "Hobbies", exact: true })
+        .click();
+    } else {
+      await page
+        .getByRole("navigation", { name: "Primary Collections" })
+        .getByRole("link", { name: "Hobbies", exact: true })
+        .click();
+    }
+    await page.waitForURL(/\/categories\/hobbies$/);
+    await expect(
+      page.getByRole("heading", { level: 2, name: /Collections in Hobbies/i })
+    ).toBeVisible();
+    await page
+      .getByRole("link", { name: /Bookish Shirts/i })
+      .first()
+      .click();
+    await page.waitForURL(/\/collections\/bookish-shirts$/);
+
+    // 1b. Category with 0 live child collections shows calm studio note
+    await page.goto("/categories/outdoors", { waitUntil: "load" });
+    await expect(
+      page.getByText(/Dedicated themed collections for Outdoors are in progress/i)
+    ).toBeVisible();
+
+    // 2. /collections visual directory omits product grid
     await page.goto("/collections", { waitUntil: "load" });
     await expect(
-      page.getByRole("heading", { level: 2, name: "Browse by Category" })
-    ).toBeVisible();
-    await expect(
       page.getByRole("heading", {
-        level: 2,
+        level: 1,
         name: "Curated Collections Directory",
       })
     ).toBeVisible();
-    // Visual directory must NOT render an Add/Product Grid sort control
     await expect(page.locator("#collection-sort-select")).toHaveCount(0);
 
     await page
@@ -213,6 +245,37 @@ test.describe("Storefront E2E Flows", () => {
     await page.waitForURL(/\/shop\?category=hobbies/);
     await expect(
       page.getByText("Category: Hobbies").locator("visible=true").first()
+    ).toBeVisible();
+
+    // 3. Lookbook CTAs on /colors, /moods, /styles route cleanly into filtered /shop views
+    await page.goto("/colors", { waitUntil: "load" });
+    await page
+      .getByRole("link", { name: /Shop all Washed Black tees/i })
+      .click();
+    await page.waitForURL(/\/shop\?color=washed-black/);
+    await expect(
+      page.getByText("Color: Washed Black").locator("visible=true").first()
+    ).toBeVisible();
+
+    await page.goto("/moods", { waitUntil: "load" });
+    await page
+      .getByRole("link", { name: /Shop all Dark & Folklore tees/i })
+      .click();
+    await page.waitForURL(/\/shop\?mood=dark-folklore/);
+    await expect(
+      page.getByText("Mood: Dark & Folklore").locator("visible=true").first()
+    ).toBeVisible();
+
+    await page.goto("/styles", { waitUntil: "load" });
+    await page
+      .getByRole("link", { name: /Shop all Woodblock Engraving tees/i })
+      .click();
+    await page.waitForURL(/\/shop\?style=woodblock-engraving/);
+    await expect(
+      page
+        .getByText("Style: Woodblock Engraving")
+        .locator("visible=true")
+        .first()
     ).toBeVisible();
 
     expect(issues).toEqual([]);

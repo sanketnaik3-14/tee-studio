@@ -198,10 +198,50 @@ export interface SizeMeasurement {
 export interface SearchCollectionSummary {
   id: string;
   slug: string;
+  parentId: string | null;
   name: string;
   tagline: string;
   heroImage: string;
   heroAlt: string;
+}
+
+/**
+ * Single source of truth for routing a Category (parentId === null) vs.
+ * a Collection (parentId !== null) to its canonical URL.
+ */
+export function getCollectionHref(item: {
+  slug: string;
+  parentId: string | null;
+}): string {
+  return item.parentId === null
+    ? `/categories/${item.slug}`
+    : `/collections/${item.slug}`;
+}
+
+export interface ColorLookbookSection {
+  color: ShirtColorFamily;
+  label: string;
+  hex: string;
+  lightSwatch?: boolean;
+  description: string;
+  count: number;
+  products: ProductRecord[];
+}
+
+export interface MoodLookbookSection {
+  mood: Mood;
+  label: string;
+  description: string;
+  count: number;
+  products: ProductRecord[];
+}
+
+export interface StyleLookbookSection {
+  style: ArtStyle;
+  label: string;
+  description: string;
+  count: number;
+  products: ProductRecord[];
 }
 
 export interface SearchProductSummary {
@@ -233,46 +273,81 @@ export const SUBJECT_HUB_NAV: readonly SubjectHubNavItem[] = [
   {
     slug: "hobbies",
     label: "Hobbies",
-    href: "/collections/hobbies",
+    href: "/categories/hobbies",
     childSlugs: ["bookish-shirts", "mahjong-shirts"],
   },
   {
     slug: "outdoors",
     label: "Outdoors",
-    href: "/collections/outdoors",
+    href: "/categories/outdoors",
     childSlugs: [],
   },
   {
     slug: "animals",
     label: "Animals",
-    href: "/collections/animals",
+    href: "/categories/animals",
     childSlugs: ["birding-shirts"],
   },
   {
     slug: "folklore-art",
     label: "Folklore & Art",
-    href: "/collections/folklore-art",
+    href: "/categories/folklore-art",
     childSlugs: ["mothman-shirts"],
   },
   {
     slug: "food-drink",
     label: "Food & Drink",
-    href: "/collections/food-drink",
+    href: "/categories/food-drink",
     childSlugs: ["coffee-shirts", "sourdough-shirts"],
   },
   {
     slug: "identity",
     label: "Identity",
-    href: "/collections/identity",
+    href: "/categories/identity",
     childSlugs: [],
   },
   {
     slug: "americana",
     label: "Americana",
-    href: "/collections/americana",
+    href: "/categories/americana",
     childSlugs: ["western-graphic-tees"],
   },
 ] as const;
+
+export const COLOR_LOOKBOOK_DESCRIPTIONS: Record<ShirtColorFamily, string> = {
+  "washed-black":
+    "Pigment-dyed carbon black with softened seams and a broken-in archival finish that makes matte cream and bone inks pop.",
+  "warm-cream":
+    "Sun-warm oatmeal ivory with substantial 6.1 oz opacity—ideal for fine botanical linework and earth-tone field plates.",
+  "forest-green":
+    "Deep Pacific pine pigment dye that softens along the double-needle hems and pairs naturally with woodblock cream artwork.",
+  navy: "Weathered maritime navy with subtle garment-dyed highs and lows for classic library, trail, and natural-history prints.",
+  rust: "Sun-baked desert terracotta inspired by Southwest canyons, vintage rodeo broadsides, and warm canyon clay.",
+  "washed-charcoal":
+    "Muted slate-graphite wash sitting right between black and heather grey—our signature base for misty Appalachian folklore editions.",
+  "faded-espresso":
+    "Rich roasted-bean brown with a sun-softened vintage patina tailored for coffee rituals and nocturnal woodland illustrations.",
+};
+
+export const MOOD_LOOKBOOK_DESCRIPTIONS: Record<Mood, string> = {
+  "cozy-wholesome":
+    "Warm indie bookshops, pressed botanicals, national park trails, and slow Sunday coffee rituals—gentle everyday graphics.",
+  "dry-humor":
+    "Understated wit, quiet clubs, and deadpan letterpress emblems designed for people who hate loud novelty tees.",
+  "dark-folklore":
+    "Appalachian cryptid field guides, nocturnal engravings, lunar apothecaries, and mysterious regional legends.",
+};
+
+export const STYLE_LOOKBOOK_DESCRIPTIONS: Record<ArtStyle, string> = {
+  "botanical-field-guide":
+    "Museum-plate flora, Latin specimen captions, and detailed natural-history linework inspired by vintage herbarium folios.",
+  "woodblock-engraving":
+    "High-contrast carved linocut textures, stippled shading, and bold printmaker silhouettes rendered in matte water-based ink.",
+  "retro-70s-90s":
+    "Sun-faded county fair posters, heritage road-trip signage, and nostalgic neighborhood storefront typography.",
+  "minimalist-line-art":
+    "Restrained single-weight contour illustrations and quiet studio geometry with generous breathing room.",
+};
 
 export const FREE_SHIPPING_THRESHOLD_CENTS = 5000;
 export const STANDARD_SHIPPING_CENTS = 495;

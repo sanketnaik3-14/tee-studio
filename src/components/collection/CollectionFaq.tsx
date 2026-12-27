@@ -3,7 +3,11 @@
 import * as React from "react";
 import Link from "next/link";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import type { CollectionFaq, CollectionRecord } from "@/lib/catalog-types";
+import {
+  getCollectionHref,
+  type CollectionFaq,
+  type CollectionRecord,
+} from "@/lib/catalog-types";
 
 interface CollectionFaqProps {
   faqs: CollectionFaq[];
@@ -79,7 +83,7 @@ export function CollectionFaq({
               {siblingCollections.map((sibling) => (
                 <Link
                   key={sibling.id}
-                  href={`/collections/${sibling.slug}`}
+                  href={getCollectionHref(sibling)}
                   className="px-4 py-2 rounded-sm border border-border bg-surface-card hover:border-primary hover:text-tertiary font-body text-body-sm text-on-surface transition-colors duration-state-change"
                 >
                   {sibling.name}

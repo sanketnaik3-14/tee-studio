@@ -36,10 +36,13 @@ test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
     const locs = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
 
     expect(locs.some((u) => /https?:\/\/[^/]+\/$/.test(u))).toBe(true);
+    expect(locs.some((u) => u.endsWith("/categories"))).toBe(true);
+    expect(locs.some((u) => u.endsWith("/categories/hobbies"))).toBe(true);
     expect(locs.some((u) => u.endsWith("/collections"))).toBe(true);
     expect(locs.some((u) => u.endsWith("/collections/bookish-shirts"))).toBe(
       true
     );
+    expect(locs.some((u) => u.endsWith("/collections/hobbies"))).toBe(false);
     expect(
       locs.some((u) =>
         u.endsWith("/products/point-pleasant-mothman-field-guide-tee")
@@ -47,6 +50,11 @@ test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
     ).toBe(true);
 
     for (const staticPath of [
+      "/categories",
+      "/collections",
+      "/colors",
+      "/moods",
+      "/styles",
       "/shop",
       "/size-guide",
       "/shipping",
@@ -160,21 +168,38 @@ test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
       expect(headers["permissions-policy"]).toContain("camera=()");
     }
 
-    // Filtered collection URL must stay HTTP 200
-    const filteredRes = await request.get(
-      "/collections/bookish-shirts?format=graphic_only&color=forest-green"
-    );
-    expect(filteredRes.status()).toBe(200);
+    // Filtered URLs must stay HTTP 200 and emit X-Robots-Tag: noindex, follow
+    for (const filteredRoute of [
+      "/shop?color=forest-green",
+      "/categories/hobbies?color=washed-black",
+      "/collections/bookish-shirts?format=graphic_only&color=forest-green",
+    ]) {
+      const filteredRes = await request.get(filteredRoute);
+      expect(filteredRes.status()).toBe(200);
+      expect(filteredRes.headers()["x-robots-tag"]).toBe("noindex, follow");
+    }
 
-    // Parent category page renders Level 2 child collections strip
-    const hobbiesRes = await request.get("/collections/hobbies");
+    // Parent category pages return HTTP 200 without X-Robots-Tag when unfiltered
+    const hobbiesRes = await request.get("/categories/hobbies");
     expect(hobbiesRes.status()).toBe(200);
+    expect(hobbiesRes.headers()["x-robots-tag"]).toBeUndefined();
     const hobbiesHtml = await hobbiesRes.text();
-    expect(hobbiesHtml).toContain("Collections in Hobbies &amp; Craft");
     expect(hobbiesHtml).toContain("Bookish Shirts");
+    expect(hobbiesHtml).toContain("isCategoryPage");
 
-    // All static info, policy & track-order pages return HTTP 200
+    const outdoorsRes = await request.get("/categories/outdoors");
+    expect(outdoorsRes.status()).toBe(200);
+    expect(outdoorsRes.headers()["x-robots-tag"]).toBeUndefined();
+    const outdoorsHtml = await outdoorsRes.text();
+    expect(outdoorsHtml).toContain("Outdoors");
+
+    // All static directory, lookbook, info & policy pages return HTTP 200
     for (const infoRoute of [
+      "/categories",
+      "/collections",
+      "/colors",
+      "/moods",
+      "/styles",
       "/shop",
       "/size-guide",
       "/shipping",
@@ -189,8 +214,11 @@ test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
       expect(res.status()).toBe(200);
     }
 
-    // Draft collection & missing slugs must return real HTTP 404 with branded UI
+    // Strict 2-tier 404 boundaries: child slug on /categories, parent slug on /collections, draft & unknown slugs
     for (const missingRoute of [
+      "/categories/bookish-shirts",
+      "/categories/does-not-exist",
+      "/collections/hobbies",
       "/collections/mahjong-shirts",
       "/collections/does-not-exist",
       "/products/does-not-exist",
@@ -202,47 +230,66 @@ test.describe("SEO, API Contracts, Security Headers & Real 404s", () => {
     }
   });
 
-  test("Canonical URLs, faceted noindex, and valid Product JSON-LD", async ({
+  test("Canonical URLs, X-Robots-Tag faceted noindex, and valid Product JSON-LD", async ({
     request,
   }) => {
-    // Clean collection: canonical without noindex
+    // Clean collection: canonical without X-Robots-Tag noindex
     const cleanColRes = await request.get("/collections/bookish-shirts");
     expect(cleanColRes.status()).toBe(200);
+    expect(cleanColRes.headers()["x-robots-tag"]).toBeUndefined();
     const cleanHtml = await cleanColRes.text();
     expect(cleanHtml).toMatch(
       /<link[^>]*rel="canonical"[^>]*href="[^"]*\/collections\/bookish-shirts"/
     );
-    expect(cleanHtml).not.toMatch(/<meta[^>]*name="robots"[^>]*noindex/);
 
-    // Filtered collection: noindex + clean canonical
+    // Filtered collection: X-Robots-Tag noindex, follow + clean canonical
     const filteredColRes = await request.get(
       "/collections/bookish-shirts?format=graphic_only&color=forest-green"
     );
     expect(filteredColRes.status()).toBe(200);
+    expect(filteredColRes.headers()["x-robots-tag"]).toBe("noindex, follow");
     const filteredHtml = await filteredColRes.text();
     expect(filteredHtml).toMatch(
       /<link[^>]*rel="canonical"[^>]*href="[^"]*\/collections\/bookish-shirts"/
     );
-    expect(filteredHtml).toMatch(/<meta[^>]*name="robots"[^>]*noindex/);
 
-    // /shop clean canonical vs filtered noindex
+    // Clean vs filtered /categories/hobbies
+    const cleanCatRes = await request.get("/categories/hobbies");
+    expect(cleanCatRes.status()).toBe(200);
+    expect(cleanCatRes.headers()["x-robots-tag"]).toBeUndefined();
+    const cleanCatHtml = await cleanCatRes.text();
+    expect(cleanCatHtml).toMatch(
+      /<link[^>]*rel="canonical"[^>]*href="[^"]*\/categories\/hobbies"/
+    );
+
+    const filteredCatRes = await request.get(
+      "/categories/hobbies?color=washed-black"
+    );
+    expect(filteredCatRes.status()).toBe(200);
+    expect(filteredCatRes.headers()["x-robots-tag"]).toBe("noindex, follow");
+    const filteredCatHtml = await filteredCatRes.text();
+    expect(filteredCatHtml).toMatch(
+      /<link[^>]*rel="canonical"[^>]*href="[^"]*\/categories\/hobbies"/
+    );
+
+    // /shop clean canonical vs filtered X-Robots-Tag noindex, follow
     const cleanShopRes = await request.get("/shop");
     expect(cleanShopRes.status()).toBe(200);
+    expect(cleanShopRes.headers()["x-robots-tag"]).toBeUndefined();
     const cleanShopHtml = await cleanShopRes.text();
     expect(cleanShopHtml).toMatch(
       /<link[^>]*rel="canonical"[^>]*href="[^"]*\/shop"/
     );
-    expect(cleanShopHtml).not.toMatch(/<meta[^>]*name="robots"[^>]*noindex/);
 
     const filteredShopRes = await request.get(
       "/shop?format=graphic_only&color=forest-green"
     );
     expect(filteredShopRes.status()).toBe(200);
+    expect(filteredShopRes.headers()["x-robots-tag"]).toBe("noindex, follow");
     const filteredShopHtml = await filteredShopRes.text();
     expect(filteredShopHtml).toMatch(
       /<link[^>]*rel="canonical"[^>]*href="[^"]*\/shop"/
     );
-    expect(filteredShopHtml).toMatch(/<meta[^>]*name="robots"[^>]*noindex/);
 
     // PDP JSON-LD schema check
     const pdpRes = await request.get(

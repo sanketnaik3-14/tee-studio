@@ -57,6 +57,7 @@ interface CollectionViewProps {
   siblingCollections: CollectionRecord[];
   products: ProductRecord[];
   compactHeader?: boolean;
+  isCategoryPage?: boolean;
 }
 
 function parseListParam<T extends string>(
@@ -81,6 +82,7 @@ export function CollectionView({
   siblingCollections,
   products,
   compactHeader = false,
+  isCategoryPage = false,
 }: CollectionViewProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -505,10 +507,27 @@ export function CollectionView({
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            {parentCollection ? (
+            {isCategoryPage ? (
               <>
                 <Link
-                  href={`/collections/${parentCollection.slug}`}
+                  href="/categories"
+                  className="hover:text-tertiary transition-colors duration-state-change"
+                >
+                  Categories
+                </Link>
+                <span aria-hidden="true">/</span>
+              </>
+            ) : parentCollection ? (
+              <>
+                <Link
+                  href="/categories"
+                  className="hover:text-tertiary transition-colors duration-state-change"
+                >
+                  Categories
+                </Link>
+                <span aria-hidden="true">/</span>
+                <Link
+                  href={`/categories/${parentCollection.slug}`}
                   className="hover:text-tertiary transition-colors duration-state-change"
                 >
                   {parentCollection.name}
@@ -554,7 +573,7 @@ export function CollectionView({
           </div>
 
           {/* Level 2 Child Collections Strip on Parent Category Pages */}
-          {childCollectionCards && childCollectionCards.length > 0 && (
+          {childCollectionCards && childCollectionCards.length > 0 ? (
             <div
               className="flex flex-col gap-4 pt-4 border-t border-border"
               role="region"
@@ -577,6 +596,13 @@ export function CollectionView({
                 ))}
               </div>
             </div>
+          ) : (
+            isCategoryPage && (
+              <p className="rounded-sm border border-border bg-surface-alt px-4 py-3 font-body text-body-sm text-on-surface-muted">
+                Dedicated themed collections for {collection.name} are in
+                progress — browse all current {collection.name} tees below.
+              </p>
+            )
           )}
 
           {/* Visual Sub-Theme Strip */}
@@ -633,7 +659,8 @@ export function CollectionView({
       {/* Main 2-Column Catalog Layout */}
       <section className="bg-surface border-b border-border">
         <div className="mx-auto max-w-studio px-4 lg:px-6 py-8 lg:py-10 flex flex-col gap-6">
-          {childCollectionCards && childCollectionCards.length > 0 && (
+          {(isCategoryPage ||
+            (childCollectionCards && childCollectionCards.length > 0)) && (
             <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4">
               <h2 className="font-headline text-headline-lg text-on-surface">
                 All {collection.name} Designs

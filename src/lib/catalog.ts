@@ -26,19 +26,28 @@ import {
 } from "@/db/schema";
 import {
   ALL_SIZES,
+  ART_STYLE_OPTIONS,
   COLLECTION_FILTER_COLORS,
+  COLOR_LOOKBOOK_DESCRIPTIONS,
+  COLOR_SWATCHES,
+  MOOD_LOOKBOOK_DESCRIPTIONS,
+  MOOD_OPTIONS,
+  STYLE_LOOKBOOK_DESCRIPTIONS,
   type ArtStyle,
   type CategoryDirectoryCard,
   type CollectionDirectoryCard,
   type CollectionRecord,
+  type ColorLookbookSection,
   type DesignFormat,
   type HomepageFacetCounts,
   type Mood,
+  type MoodLookbookSection,
   type ProductRecord,
   type ProductReview,
   type SearchResponse,
   type ShirtColorFamily,
   type SizeCode,
+  type StyleLookbookSection,
 } from "@/lib/catalog-types";
 
 const MIN_LIVE_COLLECTION_PRODUCTS = 6;
@@ -389,6 +398,28 @@ export async function getLiveCollectionsForStaticParams(): Promise<
   return live.map((c) => ({ slug: c.slug }));
 }
 
+export async function getLiveCategoriesForStaticParams(): Promise<
+  { slug: string }[]
+> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const live = await getLiveCollectionsWithCounts();
+  return live.filter((c) => c.parentId === null).map((c) => ({ slug: c.slug }));
+}
+
+export async function getLiveChildCollectionsForStaticParams(): Promise<
+  { slug: string }[]
+> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const live = await getLiveCollectionsWithCounts();
+  return live.filter((c) => c.parentId !== null).map((c) => ({ slug: c.slug }));
+}
+
 export async function getCollectionBySlug(
   slug: string
 ): Promise<CollectionRecord | undefined> {
@@ -398,6 +429,28 @@ export async function getCollectionBySlug(
 
   const live = await getLiveCollectionsWithCounts();
   return live.find((c) => c.slug === slug);
+}
+
+export async function getCategoryBySlug(
+  slug: string
+): Promise<CollectionRecord | undefined> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const live = await getLiveCollectionsWithCounts();
+  return live.find((c) => c.slug === slug && c.parentId === null);
+}
+
+export async function getChildCollectionBySlug(
+  slug: string
+): Promise<CollectionRecord | undefined> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const live = await getLiveCollectionsWithCounts();
+  return live.find((c) => c.slug === slug && c.parentId !== null);
 }
 
 export async function getParentCollection(
@@ -651,6 +704,88 @@ export async function getHomepageFacetCounts(): Promise<HomepageFacetCounts> {
   return { formats, moods, colors };
 }
 
+/**
+ * Returns grouped lookbook sections for /colors (up to 4 representative tees per active shade).
+ */
+export async function getColorLookbookSections(): Promise<
+  ColorLookbookSection[]
+> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const activeProducts = await getAllActiveProducts();
+
+  return COLLECTION_FILTER_COLORS.map((colorId) => {
+    const matching = activeProducts.filter((p) => p.colors.includes(colorId));
+    // Prefer tees whose defaultColor is this shade first for visual accuracy
+    const sorted = [...matching].sort((a, b) => {
+      const aDefault = a.defaultColor === colorId ? 0 : 1;
+      const bDefault = b.defaultColor === colorId ? 0 : 1;
+      if (aDefault !== bDefault) return aDefault - bDefault;
+      return a.featuredRank - b.featuredRank;
+    });
+    const meta = COLOR_SWATCHES[colorId];
+    return {
+      color: colorId,
+      label: meta.label,
+      hex: meta.hex,
+      lightSwatch: meta.lightSwatch,
+      description: COLOR_LOOKBOOK_DESCRIPTIONS[colorId],
+      count: matching.length,
+      products: sorted.slice(0, 4),
+    };
+  }).filter((section) => section.count > 0);
+}
+
+/**
+ * Returns grouped lookbook sections for /moods (up to 4 representative tees per active mood).
+ */
+export async function getMoodLookbookSections(): Promise<
+  MoodLookbookSection[]
+> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const activeProducts = await getAllActiveProducts();
+
+  return MOOD_OPTIONS.map((opt) => {
+    const matching = activeProducts.filter((p) => p.moods.includes(opt.value));
+    return {
+      mood: opt.value,
+      label: opt.shortLabel,
+      description: MOOD_LOOKBOOK_DESCRIPTIONS[opt.value],
+      count: matching.length,
+      products: matching.slice(0, 4),
+    };
+  }).filter((section) => section.count > 0);
+}
+
+/**
+ * Returns grouped lookbook sections for /styles (only styles with >= 1 active design).
+ */
+export async function getStyleLookbookSections(): Promise<
+  StyleLookbookSection[]
+> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+
+  const activeProducts = await getAllActiveProducts();
+
+  return ART_STYLE_OPTIONS.map((opt) => {
+    const matching = activeProducts.filter((p) => p.artStyle === opt.value);
+    return {
+      style: opt.value,
+      label: opt.label,
+      description: STYLE_LOOKBOOK_DESCRIPTIONS[opt.value],
+      count: matching.length,
+      products: matching.slice(0, 4),
+    };
+  }).filter((section) => section.count > 0);
+}
+
 export async function getLiveSiblingCollections(
   siblingSlugs: string[]
 ): Promise<CollectionRecord[]> {
@@ -890,6 +1025,7 @@ export async function searchCatalog(query: string): Promise<SearchResponse> {
       collections: flagships.slice(0, 4).map((c) => ({
         id: c.id,
         slug: c.slug,
+        parentId: c.parentId,
         name: c.name,
         tagline: c.tagline,
         heroImage: c.heroImage,
@@ -906,6 +1042,7 @@ export async function searchCatalog(query: string): Promise<SearchResponse> {
       .select({
         id: collections.id,
         slug: collections.slug,
+        parentId: collections.parentId,
         name: collections.name,
         tagline: collections.tagline,
         heroImage: collections.heroImage,
