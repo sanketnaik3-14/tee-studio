@@ -45,3 +45,8 @@ next-env.d.ts
 playwright-report/
 test-results/
 blob-report/
+
+# studio-cli generated runs and python virtualenv
+studio-cli/runs/
+studio-cli/.venv/
+studio-cli/node_modules/

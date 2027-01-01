@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "engine": "Printify Choice Water-Based DTG",
+  "rules": {
+    "max_spot_inks": 3,
+    "min_spot_inks": 1,
+    "color_economy_ratio": "60% bare fabric ground / 30% structural ink mass / 10% accent ink",
+    "min_lightness_contrast_gap_pct": 40,
+    "analog_desaturation_pct": "20-30% (prefer warm bone #EFECE6 over stark #FFFFFF unless unacceptable_color_override=true)",
+    "alpha_policy": "Strict 100% binary alpha (0 or 255 only). Zero soft glows, outer blurs, lens flares, or translucent smoke.",
+    "min_positive_stroke_mm": {
+      "dark_garment_white_underbase": 1.6,
+      "light_garment": 1.4
+    },
+    "min_negative_knockout_gap_mm": 1.0,
+    "closure_rule": "Keep interior letter counters (A, B, e, o, R, a, d) and fine negative knockout channels >= 1.0 mm wide so underbase choke never plugs them shut.",
+    "master_dpi": 300,
+    "color_space": "sRGB",
+    "export_format": "Lossless non-interlaced PNG-24"
+  },
+  "banned_specialty_inks": [
+    "puff",
+    "puff ink",
+    "foil",
+    "gold foil",
+    "silver foil",
+    "glitter",
+    "metallic",
+    "metallic ink",
+    "hd silicone",
+    "silicone",
+    "discharge",
+    "discharge ink",
+    "glow-in-the-dark",
+    "glow in the dark",
+    "rhinestone",
+    "flocking",
+    "embossed foil",
+    "plastisol sheen",
+    "neon glow",
+    "outer glow",
+    "drop shadow"
+  ]
+}

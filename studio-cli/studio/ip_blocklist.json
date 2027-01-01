@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "policy": "Strict IP, trade dress, trademark parody (post-Jack Daniel's v. VIP Products), celebrity publicity, and living-artist firewall.",
+  "banned_categories": [
+    "Borrowed commercial brand trade dress (bottle shapes, candy wrappers, soda cans, sneaker stripes, corporate logos)",
+    "Trademark source-identifier parodies (no brand-name puns styled as logos per Jack Daniel's Properties v. VIP Products)",
+    "Celebrity likenesses, living public figures, musicians, actors, athletes, and politicians",
+    "Living artist names or style-mimicry prompts referencing living illustrators",
+    "Copyrighted film, TV, anime, video game, comic, or book-franchise characters and titles"
+  ],
+  "blocked_terms": [
+    "disney",
+    "marvel",
+    "star wars",
+    "pokemon",
+    "nintendo",
+    "harry potter",
+    "hogwarts",
+    "coca-cola",
+    "coca cola",
+    "pepsi",
+    "starbucks",
+    "nike",
+    "adidas",
+    "supreme",
+    "patagonia",
+    "carhartt",
+    "jack daniel",
+    "taylor swift",
+    "studio ghibli",
+    "totoro",
+    "banksy",
+    "shepard fairey",
+    "kaws",
+    "takashi murakami",
+    "lego",
+    "barbie",
+    "sanrio",
+    "hello kitty"
+  ]
+}

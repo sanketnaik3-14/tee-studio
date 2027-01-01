@@ -1,0 +1,25 @@
+{
+  "name": "tee-studio-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stateless 7-stage autonomous graphic t-shirt design, QA, prepress, and staging CLI for Field & Press Studio.",
+  "bin": {
+    "tee-studio": "./src/cli.ts"
+  },
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/test.ts",
+    "smoke": "tsx src/cli.ts run --niche \"indie bookshop regulars\" --slots 2 --dry-run"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "blank_id": "comfort_colors_1717",
+  "display_name": "Comfort Colors 1717 Heavyweight Garment-Dyed Tee",
+  "printify_blueprint_id": 706,
+  "printify_provider_id": 99,
+  "printify_provider_name": "Printify Choice",
+  "fabric_spec": "6.1 oz (207 GSM) 100% Ring-Spun US Cotton (Comfort Colors 1717)",
+  "silhouette": "Garment-Dyed Relaxed Unisex",
+  "blank_fit_default": "relaxed-unisex",
+  "print_method": "Water-Based US DTG Print",
+  "care_instructions": "Cold wash max 30°C/90°F inside out · No bleach · Tumble dry low · Do not dry-clean",
+  "default_price_cents": 3200,
+  "sizes": ["S", "M", "L", "XL", "2XL"],
+  "supported_placements": ["front", "back"],
+  "placements": {
+    "front": {
+      "label": "Front Chest",
+      "master_width_px": 4494,
+      "master_height_px": 5097,
+      "dpi": 300,
+      "size_placeholders_px": {
+        "S": { "width": 3703, "height": 4200 },
+        "M": { "width": 4107, "height": 4658 },
+        "L": { "width": 4494, "height": 5097 },
+        "XL": { "width": 4494, "height": 5097 },
+        "2XL": { "width": 4494, "height": 5097 }
+      },
+      "max_print_width_in": 12.0,
+      "max_print_height_in": 16.0,
+      "recommended_width_in": { "min": 9.5, "max": 11.5 },
+      "collar_drop_in": {
+        "standard_front": { "min": 2.5, "max": 3.5 },
+        "dropped_chest": { "min": 4.0, "max": 5.0 }
+      },
+      "allowed_aspect_ratios": ["1:1", "3:4", "4:5"]
+    },
+    "back": {
+      "label": "Full Back",
+      "master_width_px": 4494,
+      "master_height_px": 5097,
+      "dpi": 300,
+      "size_placeholders_px": {
+        "S": { "width": 3703, "height": 4200 },
+        "M": { "width": 4107, "height": 4658 },
+        "L": { "width": 4494, "height": 5097 },
+        "XL": { "width": 4494, "height": 5097 },
+        "2XL": { "width": 4494, "height": 5097 }
+      },
+      "max_print_width_in": 13.5,
+      "max_print_height_in": 16.0,
+      "recommended_width_in": { "min": 10.5, "max": 13.0 },
+      "collar_drop_in": {
+        "standard_back": { "min": 3.0, "max": 4.0 }
+      },
+      "allowed_aspect_ratios": ["3:4", "4:5", "1:1"]
+    }
+  },
+  "colorways": [
+    {
+      "id": "washed-black",
+      "label": "Washed Black",
+      "sku_code": "BLK",
+      "hex": "#18181B",
+      "polarity": "dark",
+      "knockout_bg_hex": "#000000",
+      "surface_notes": "Pigment-dyed carbon black with softened seams; matte bone/cream inks read with high tactile contrast."
+    },
+    {
+      "id": "washed-charcoal",
+      "label": "Washed Charcoal",
+      "sku_code": "CHAR",
+      "hex": "#27272A",
+      "polarity": "dark",
+      "knockout_bg_hex": "#000000",
+      "surface_notes": "Muted slate-graphite wash; ideal for misty folklore plates and cool-warm archival ink pairs."
+    },
+    {
+      "id": "warm-cream",
+      "label": "Warm Cream",
+      "sku_code": "CRM",
+      "hex": "#F2EFE9",
+      "polarity": "light",
+      "knockout_bg_hex": "#F2EFE9",
+      "surface_notes": "Oatmeal ivory ring-spun cotton; no white underbase needed—deep espresso, forest, and ink-black lines sit crisp and airy."
+    },
+    {
+      "id": "forest-green",
+      "label": "Forest Green",
+      "sku_code": "GRN",
+      "hex": "#166534",
+      "polarity": "dark",
+      "knockout_bg_hex": "#000000",
+      "surface_notes": "Deep Pacific pine garment dye; warm parchment and ochre accents pop naturally."
+    },
+    {
+      "id": "navy",
+      "label": "Navy",
+      "sku_code": "NVY",
+      "hex": "#1E293B",
+      "polarity": "dark",
+      "knockout_bg_hex": "#000000",
+      "surface_notes": "Weathered maritime navy; crisp warm bone and terracotta spot inks hold clean hierarchy."
+    },
+    {
+      "id": "rust",
+      "label": "Rust",
+      "sku_code": "RST",
+      "hex": "#8C3B2B",
+      "polarity": "dark",
+      "knockout_bg_hex": "#000000",
+      "surface_notes": "Sun-baked canyon terracotta; cream and deep charcoal inks give vintage broadside warmth."
+    },
+    {
+      "id": "faded-espresso",
+      "label": "Faded Espresso",
+      "sku_code": "ESP",
+      "hex": "#6B3A2C",
+      "polarity": "dark",
+      "knockout_bg_hex": "#000000",
+      "surface_notes": "Roasted-bean brown patina; unbleached cream and muted sage spot inks feel grounded and tactile."
+    }
+  ]
+}

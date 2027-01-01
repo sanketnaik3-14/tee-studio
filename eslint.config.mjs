@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "playwright-report/**",
     "test-results/**",
     "blob-report/**",
+    // Self-contained design & prepress CLI subpackage:
+    "studio-cli/**",
   ]),
 ]);
 

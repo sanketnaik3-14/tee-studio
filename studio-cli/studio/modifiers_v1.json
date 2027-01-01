@@ -1,0 +1,136 @@
+{
+  "version": "1.0",
+  "description": "Deterministic Stage 1 modifier pool with cooldown_group and conflicts_with guards.",
+  "modifiers": [
+    {
+      "id": "mod_container_none_float",
+      "name": "Unboxed Floating Mass",
+      "category": "container",
+      "cooldown_group": "container_none",
+      "conflicts_with": ["mod_container_arch", "mod_container_bento", "mod_container_stamp"],
+      "allowed_lanes": ["quiet_craft", "unboxed_collision", "urban_streetwear", "minimalist_type"],
+      "sets_container_null": true,
+      "description": "Zero borders, zero boxes, zero enclosing frames; silhouette floats freely on bare cotton."
+    },
+    {
+      "id": "mod_container_arch",
+      "name": "Botanical Archway Framing",
+      "category": "container",
+      "cooldown_group": "arched_frame",
+      "conflicts_with": ["mod_container_none_float", "mod_container_bento", "mod_container_stamp"],
+      "allowed_lanes": ["quiet_craft"],
+      "sets_container_null": false,
+      "description": "Open architectural or botanical arch that earns its ink by framing a single focal subject."
+    },
+    {
+      "id": "mod_container_bento",
+      "name": "Archival Bento Specimen Grid",
+      "category": "container",
+      "cooldown_group": "bento_grid",
+      "conflicts_with": ["mod_container_none_float", "mod_container_arch", "mod_container_stamp"],
+      "allowed_lanes": ["quiet_craft", "urban_streetwear"],
+      "sets_container_null": false,
+      "description": "Crisp 2-to-4-cell archival plate grid strictly for deliberate specimen or field-note mandates."
+    },
+    {
+      "id": "mod_container_stamp",
+      "name": "Broken Wax/Library Stamp Crest",
+      "category": "container",
+      "cooldown_group": "stamp_crest",
+      "conflicts_with": ["mod_container_none_float", "mod_container_arch", "mod_container_bento"],
+      "allowed_lanes": ["quiet_craft", "minimalist_type"],
+      "sets_container_null": false,
+      "description": "Open-ended ex-libris or park-ranger stamp contour with generous negative-space breaks."
+    },
+    {
+      "id": "mod_craft_woodblock",
+      "name": "Carved Linocut Relief",
+      "category": "surface_craft",
+      "cooldown_group": "linocut_relief",
+      "conflicts_with": ["mod_craft_technical_blueprint", "mod_craft_brutalist_type"],
+      "allowed_lanes": ["quiet_craft", "unboxed_collision"],
+      "description": "Bold carved gouge marks and high-contrast positive/negative woodblock shapes with >=1.6mm strokes."
+    },
+    {
+      "id": "mod_craft_field_plate",
+      "name": "Natural-History Specimen Plate",
+      "category": "surface_craft",
+      "cooldown_group": "field_plate",
+      "conflicts_with": ["mod_craft_brutalist_type", "mod_craft_halftone_zine"],
+      "allowed_lanes": ["quiet_craft", "unboxed_collision"],
+      "description": "Museum-grade botanical or field-guide ink illustration with restrained plate numerals."
+    },
+    {
+      "id": "mod_craft_halftone_zine",
+      "name": "Coarse Risograph / Zine Halftone",
+      "category": "surface_craft",
+      "cooldown_group": "zine_halftone",
+      "conflicts_with": ["mod_craft_field_plate", "mod_craft_technical_blueprint"],
+      "allowed_lanes": ["unboxed_collision", "urban_streetwear"],
+      "description": "Chunky binary-dot screen halftone (zero soft alpha) evoking 1990s indie press zines."
+    },
+    {
+      "id": "mod_craft_technical_blueprint",
+      "name": "Patent & Diagram Isometric Cut",
+      "category": "surface_craft",
+      "cooldown_group": "technical_diagram",
+      "conflicts_with": ["mod_craft_woodblock", "mod_craft_halftone_zine"],
+      "allowed_lanes": ["quiet_craft", "unboxed_collision", "urban_streetwear"],
+      "description": "Clean orthographic or cross-section mechanical diagram with bold >=1.6mm line weights."
+    },
+    {
+      "id": "mod_craft_brutalist_type",
+      "name": "Swiss Editorial & Anti-Grid Type",
+      "category": "surface_craft",
+      "cooldown_group": "swiss_type",
+      "conflicts_with": ["mod_craft_woodblock", "mod_craft_field_plate"],
+      "allowed_lanes": ["urban_streetwear", "minimalist_type"],
+      "description": "Razor-clean neo-grotesque or editorial serif lockup breaking at most 1-2 alignment rules with meaning."
+    },
+    {
+      "id": "mod_mechanic_bouba_kiki",
+      "name": "Orthogonal Bouba x Kiki Contrast",
+      "category": "mechanic",
+      "cooldown_group": "bouba_kiki",
+      "conflicts_with": ["mod_mechanic_pure_wordless"],
+      "allowed_lanes": ["unboxed_collision", "urban_streetwear"],
+      "description": "Pair one soft organic form with one sharp angular or geometric counterpoint in a unified fusion."
+    },
+    {
+      "id": "mod_mechanic_pure_wordless",
+      "name": "Wordless Visual Metaphor",
+      "category": "mechanic",
+      "cooldown_group": "wordless_pure",
+      "conflicts_with": ["mod_mechanic_bouba_kiki", "mod_type_colophon_stack"],
+      "allowed_lanes": ["quiet_craft", "unboxed_collision"],
+      "description": "Zero words on the garment; 100% visual storytelling through Phillips-McQuarrie object fusion."
+    },
+    {
+      "id": "mod_type_colophon_stack",
+      "name": "Publisher Colophon Type Lockup",
+      "category": "typography",
+      "cooldown_group": "colophon_type",
+      "conflicts_with": ["mod_mechanic_pure_wordless", "mod_type_wavy_baseline"],
+      "allowed_lanes": ["quiet_craft", "minimalist_type"],
+      "description": "Understated vintage book-press hierarchy using 1-5 crisp words with open letter counters."
+    },
+    {
+      "id": "mod_type_wavy_baseline",
+      "name": "Subtle Ribbon Baseline Arc",
+      "category": "typography",
+      "cooldown_group": "wavy_lines",
+      "conflicts_with": ["mod_type_colophon_stack", "mod_craft_brutalist_type"],
+      "allowed_lanes": ["unboxed_collision", "urban_streetwear"],
+      "description": "Gentle single-curve display baseline keeping letters upright, legible, and widely kerned."
+    },
+    {
+      "id": "mod_accent_unacceptable_pop",
+      "name": "Unacceptable Scroll-Stop Accent",
+      "category": "color_lever",
+      "cooldown_group": "accent_override",
+      "conflicts_with": [],
+      "allowed_lanes": ["unboxed_collision", "urban_streetwear"],
+      "description": "Deliberate high-chroma 10% spot-ink accent interrupting muted tonal harmony for 0.8s mobile stop."
+    }
+  ]
+}

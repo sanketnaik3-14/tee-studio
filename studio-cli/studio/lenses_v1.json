@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "description": "22 pure behavioral and observational lenses for Stage 0 Lens Mode excavation (zero art styles, zero layouts).",
+  "lenses": [
+    { "id": "lens_01_micro_chore", "name": "The Unseen Prep Chore", "prompt_angle": "What repetitive physical setup happens 10 minutes before the main activity starts?" },
+    { "id": "lens_02_wear_pattern", "name": "Honest Wear & Patina", "prompt_angle": "Where does the main tool, surface, or garment physically wear down first after 5 years of real use?" },
+    { "id": "lens_03_pocket_inventory", "name": "Pocket & Bench Inventory", "prompt_angle": "What odd, hyper-specific small objects end up on the table, pocket, or workbench?" },
+    { "id": "lens_04_sensory_tell", "name": "Sensory Diagnostic Tell", "prompt_angle": "What tiny sound, smell, temperature shift, or texture tells an insider something is ready or wrong?" },
+    { "id": "lens_05_silent_etiquette", "name": "Unwritten Etiquette", "prompt_angle": "What silent social rule do regulars follow without ever saying it aloud?" },
+    { "id": "lens_06_threshold_moment", "name": "The 6 AM / Midnight Threshold", "prompt_angle": "What happens in the quietest hour when nobody else is watching?" },
+    { "id": "lens_07_minor_catastrophe", "name": "Benign Everyday Mishap", "prompt_angle": "What small, survivable mistake happens to everyone at least once a month?" },
+    { "id": "lens_08_improvised_fix", "name": "Field-Expedient Workaround", "prompt_angle": "What humble hack (rubber band, masking tape, bent clip) secretly holds the workflow together?" },
+    { "id": "lens_09_measurement_obsession", "name": "Precision & Ratio Ritual", "prompt_angle": "What exact unit, ratio, formula, or threshold do insiders argue over lovingly?" },
+    { "id": "lens_10_waiting_posture", "name": "The Waiting Pause", "prompt_angle": "What does a practitioner physically do during the mandatory waiting phase?" },
+    { "id": "lens_11_receipt_ephemera", "name": "Paper Trail & Ephemera", "prompt_angle": "What handwritten tags, tally sheets, stamps, or margin notes accumulate over time?" },
+    { "id": "lens_12_weather_dependency", "name": "Weather & Light Shift", "prompt_angle": "How does barometric pressure, rain, humidity, or golden-hour light change the craft?" },
+    { "id": "lens_13_storage_taxonomy", "name": "Sorting & Storage System", "prompt_angle": "How do insiders categorize, stack, jar, or label their supplies?" },
+    { "id": "lens_14_rookie_vs_veteran", "name": "Rookie vs. Veteran Habit", "prompt_angle": "What single physical gesture separates a ten-year regular from a first-week newcomer?" },
+    { "id": "lens_15_cleanup_aftermath", "name": "The Aftermath & Reset", "prompt_angle": "What does the room look like five minutes after a great session finishes?" },
+    { "id": "lens_16_regional_artifact", "name": "Place-Bound Artifact", "prompt_angle": "What specific geography, climate, or local landmark anchors this subculture?" },
+    { "id": "lens_17_false_economy", "name": "Lovable Over-Investment", "prompt_angle": "What laughably meticulous tool do insiders buy to solve a tiny problem?" },
+    { "id": "lens_18_inherited_wisdom", "name": "Passed-Down Rule of Thumb", "prompt_angle": "What physical law, mnemonic, or rule-of-thumb gets passed between practitioners?" },
+    { "id": "lens_19_container_boundary", "name": "Vessel & Boundary", "prompt_angle": "What vessel, case, sleeve, or pack protects the prized object in transit?" },
+    { "id": "lens_20_crowd_signal", "name": "Subtle Tribal Signal", "prompt_angle": "What quiet detail lets two strangers recognize each other from across a coffee shop?" },
+    { "id": "lens_21_seasonal_cycle", "name": "Seasonal Cadence", "prompt_angle": "How does the rhythm change between winter hibernation and peak season?" },
+    { "id": "lens_22_mastery_joy", "name": "The Flow-State Click", "prompt_angle": "What exact physical moment feels effortlessly right when everything aligns?" }
+  ]
+}

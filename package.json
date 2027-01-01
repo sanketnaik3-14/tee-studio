@@ -16,7 +16,12 @@
     "test:e2e:desktop": "playwright test --project=desktop",
     "test:e2e:mobile": "playwright test --project=mobile",
     "test:e2e:ui": "playwright test --ui",
-    "test:all": "npx tsc --noEmit && npm run lint && npm run build && npm run test:e2e"
+    "test:all": "npx tsc --noEmit && npm run lint && npm run build && npm run test:e2e",
+    "cli:run": "npm --prefix studio-cli run cli -- run",
+    "cli:triage": "npm --prefix studio-cli run cli -- triage",
+    "cli:prep": "npm --prefix studio-cli run cli -- prep",
+    "cli:stage": "npm --prefix studio-cli run cli -- stage",
+    "cli:reel": "npm --prefix studio-cli run cli -- reel"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
